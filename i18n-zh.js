@@ -353,7 +353,7 @@ window.NF_I18N.zh = {
   rec4_t: "企业 AI 项目",
   rec4_d: "因 RAG 项目，被选为参与企业 AI 解决方案项目的 6 名 InfoCamere 员工之一。",
   rec5_t: "CEO 顾问",
-  rec5_d: "DABO：为 CEO 提供咨询，随后加入国际申报团队。",
+  rec5_d: "DABO：为 CEO 提供咨询，随后加入团队，参与中国一项科技竞赛“Sprint Forward in Golden Boots Innovation & Entrepreneurship Competition”的申请。",
   nt_sources: "来源",
   nt_date: "2026 年 11 月 29 日",
   nt_min: "阅读约 2 分钟",
