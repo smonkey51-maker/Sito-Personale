@@ -154,7 +154,7 @@ window.NF_I18N.zh = {
   ],
   stats_label: "数据一览",
   stat1_v: "36",
-  stat1_k: "位同事获得帮助与培训",
+  stat1_k: "位专业人员获得帮助与培训",
   stat2_v: "14",
   stat2_k: "位企业 RAG 用户",
   stat3_v: "1",
