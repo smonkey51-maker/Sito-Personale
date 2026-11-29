@@ -342,6 +342,7 @@ window.NF_I18N.zh = {
   note_title: "笔记",
   note_lead: "我对组织中 AI 的看法，从我看到有效和无效的地方出发。",
   note_all: "全部笔记",
+  note_read: "阅读笔记",
   nt_sources: "来源",
   nt_date: "2026 年 11 月 29 日",
   nt_min: "阅读约 2 分钟",

@@ -27,7 +27,7 @@ for(const viewport of sizes){
   });
   test('home leads to the Note list and each article',async({page})=>{
    await page.goto('/');
-   await expect(page.locator('.home-notes-list a')).toHaveCount(3);
+   await expect(page.locator('.home-notes .home-project')).toHaveCount(3);
    await page.locator('.home-notes > .wrap > a[href="note.html"]').click();
    await expect(page).toHaveURL(/note\.html$/);
    await expect(page.locator('.nt-item')).toHaveCount(3);
