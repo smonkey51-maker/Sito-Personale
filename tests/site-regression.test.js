@@ -129,6 +129,7 @@ for (const note of ['note-prima-i-dati-poi-il-rag.html', 'note-ai-locale-e-cloud
   for (const [tag] of art.matchAll(/<a href="https?:[^>]*>/g)) assert(tag.includes('target="_blank"') && tag.includes('rel="noopener noreferrer"'), note + ': external links must open in a new tab');
 }
 assert(read('index.html').includes('href="note.html"') && read('sitemap.xml').includes('https://nforcolin.eu/note.html'), 'Home and sitemap must reach the Note list');
+assert(!read('index.html').includes('home-how-n') && !read('home-editorial.css').includes('home-how-n'), 'The three steps of "Come lavoro" carry no decorative numerals');
 console.log('Site regression checks passed');
 
 /* Cinese: stesse chiavi dell'inglese, stessi segnaposto, nessuno strumento interno. */
