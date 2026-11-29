@@ -27,7 +27,7 @@ for(const viewport of sizes){
   });
   test('home leads to the Note list and each article',async({page})=>{
    await page.goto('/');
-   await expect(page.locator('.home-notes-list a')).toHaveCount(3);
+   await expect(page.locator('.home-notes .home-project')).toHaveCount(3);
    await page.locator('.home-notes > .wrap > a[href="note.html"]').click();
    await expect(page).toHaveURL(/note\.html$/);
    await expect(page.locator('.nt-item')).toHaveCount(3);
@@ -125,8 +125,8 @@ for(const viewport of sizes){
    await page.goto('/');
    await expect(page.locator('.home-proof')).toHaveCount(0);
    await expect(page.locator('.home-areas')).toHaveCount(1);
-   await expect(page.locator('.home-project')).toHaveCount(4);
-   await expect(page.locator('.home-project h3')).toHaveText(['Consulenza AI','Sistemi AI','Formazione','Governance']);
+   await expect(page.locator('.home-areas .home-project')).toHaveCount(4);
+   await expect(page.locator('.home-areas .home-project h3')).toHaveText(['Consulenza AI','Sistemi AI','Formazione','Governance']);
    await expect(page.locator('.home-project a[href="rag-aziendale.html"]')).toBeVisible();
    await expect(page.locator('.home-project a[href="ai-in-locale.html"]')).toBeVisible();
    await expect(page.locator('.home-services')).toHaveCount(0);
