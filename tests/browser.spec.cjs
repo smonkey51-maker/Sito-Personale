@@ -1,7 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const fs=require('node:fs');
 const sizes=[{name:'mobile',width:375,height:812},{name:'tablet',width:768,height:1024},{name:'desktop',width:1440,height:900}];
-const pages=['/','/rag-aziendale.html','/ai-in-locale.html','/progetti.html','/percorso.html','/privacy.html','/contatti.html','/404.html'];
+const pages=['/','/rag-aziendale.html','/ai-in-locale.html','/progetti.html','/percorso.html','/privacy.html','/contatti.html','/note.html','/note-prima-i-dati-poi-il-rag.html','/note-ai-locale-e-cloud-nella-pa.html','/note-la-potenza-e-nulla-senza-controllo.html','/404.html'];
 for(const viewport of sizes){
  test.describe(viewport.name,()=>{
   test.use({viewport:{width:viewport.width,height:viewport.height}});
@@ -24,6 +24,18 @@ for(const viewport of sizes){
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),url).toBeTruthy();
    }
    expect(errors).toEqual([]);
+  });
+  test('home leads to the Note list and each article',async({page})=>{
+   await page.goto('/');
+   await expect(page.locator('.home-notes-list a')).toHaveCount(3);
+   await page.locator('.home-notes > .wrap > a[href="note.html"]').click();
+   await expect(page).toHaveURL(/note\.html$/);
+   await expect(page.locator('.nt-item')).toHaveCount(3);
+   await page.locator('.nt-item h2 a').first().click();
+   await expect(page.locator('h1')).toHaveText('Prima i dati, poi il RAG');
+   await expect(page.locator('.nt-sources a')).toHaveCount(2);
+   await page.locator('.page-back').click();
+   await expect(page).toHaveURL(/note\.html$/);
   });
   test('hero link opens the projects and initiatives page',async({page})=>{
    await page.goto('/');

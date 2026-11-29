@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const pages = ['index.html', 'rag-aziendale.html', 'ai-in-locale.html', 'progetti.html', 'percorso.html', 'fuori-dal-lavoro.html', 'privacy.html', 'contatti.html', '404.html'];
+const pages = ['index.html', 'rag-aziendale.html', 'ai-in-locale.html', 'progetti.html', 'percorso.html', 'fuori-dal-lavoro.html', 'privacy.html', 'contatti.html', 'note.html', 'note-prima-i-dati-poi-il-rag.html', 'note-ai-locale-e-cloud-nella-pa.html', 'note-la-potenza-e-nulla-senza-controllo.html', '404.html'];
 const js = read('script.js');
 const config = JSON.parse(read('vercel.json'));
 assert(config.headers.some(group => group.headers.some(h => h.key === 'Content-Security-Policy')), 'Missing CSP');
@@ -119,6 +119,16 @@ const send = read('api/contact/send.js');
 assert(send.includes('process.env.TELEGRAM_BOT_TOKEN') && !/\d{8,10}:[A-Za-z0-9_-]{30,}/.test(send), 'Telegram token must come from the environment');
 assert(!send.includes('parse_mode'), 'Telegram messages are plain text, so the sender cannot inject formatting');
 assert(read('privacy.html').includes('Telegram'), 'The privacy notice must mention the Telegram forwarding');
+// Note (29 novembre 2026): elenco, tre articoli, link dalla home e sitemap; le fonti esterne si aprono in una nuova scheda.
+for (const note of ['note-prima-i-dati-poi-il-rag.html', 'note-ai-locale-e-cloud-nella-pa.html', 'note-la-potenza-e-nulla-senza-controllo.html']) {
+  assert(read('note.html').includes('href="' + note + '"'), 'Note list must link ' + note);
+  assert(read('index.html').includes('href="' + note + '"'), 'Home must link ' + note);
+  assert(read('sitemap.xml').includes('https://nforcolin.eu/' + note), 'Sitemap missing ' + note);
+  const art = read(note);
+  assert(art.includes('class="page-back" href="note.html"') && art.includes('class="nt-sources"'), note + ': back link and sources missing');
+  for (const [tag] of art.matchAll(/<a href="https?:[^>]*>/g)) assert(tag.includes('target="_blank"') && tag.includes('rel="noopener noreferrer"'), note + ': external links must open in a new tab');
+}
+assert(read('index.html').includes('href="note.html"') && read('sitemap.xml').includes('https://nforcolin.eu/note.html'), 'Home and sitemap must reach the Note list');
 console.log('Site regression checks passed');
 
 /* Cinese: stesse chiavi dell'inglese, stessi segnaposto, nessuno strumento interno. */
