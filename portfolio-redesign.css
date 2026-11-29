@@ -6,7 +6,7 @@ html{color-scheme:dark;-webkit-print-color-adjust:exact;print-color-adjust:exact
  --serif:"IBM Plex Mono","Courier New",monospace;
  --wide-w:1240px;
 }
-body{font-size:1.03rem;line-height:1.6}
+body{font-size:1rem;line-height:1.6}
 h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-0.02em}
 .topbar-inner{gap:32px}
 .site-name{font-family:var(--signature);font-weight:400;font-size:1.75rem;line-height:1.6;color:var(--accent)}
