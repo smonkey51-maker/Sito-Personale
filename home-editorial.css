@@ -38,8 +38,7 @@ body[data-page="home"] .site-name{font-size:2rem}
 .hero-portrait{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
 
 /* Sezioni: spazio generoso tra l'una e l'altra, molto più piccolo all'interno. */
-.home-problem,.home-stats,.home-section,.home-collab{padding:var(--sect) 0}
-.home-problem p{margin:0;max-width:21em;font-family:var(--serif);font-weight:500;font-size:var(--t4);line-height:1.18;letter-spacing:-0.045em;color:var(--ink);text-wrap:balance}
+.home-stats,.home-section,.home-collab{padding:var(--sect) 0}
 
 /* Tre numeri sull'unico blocco chiaro della pagina. */
 .home-stats{background:var(--ink);color:var(--bg)}
