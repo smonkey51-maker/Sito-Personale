@@ -129,7 +129,13 @@ body[data-page="home"] .colophon{padding-bottom:24px}
  .hero-intro p:first-child{margin-bottom:20px}
  .hero-intro p:nth-child(2){margin-bottom:28px}
  .hero-photo-frame{min-height:260px;margin-top:36px}
- body[data-page="home"]{--t2:1.125rem}
+ body[data-page="home"]{--t2:1.125rem;--sect:64px}
+ .home-stats-list{gap:20px}
+ .home-stats-list li{display:grid;grid-template-columns:3rem minmax(0,1fr);column-gap:12px;align-items:baseline}
+ .home-stats-list strong{display:block;margin:0;font-size:var(--t4);line-height:1}
+ .home-stats-list span{max-width:none;font-size:var(--t1)}
+ .home-collab .home-email{flex-wrap:nowrap;gap:0;align-items:baseline;font-size:var(--t2);letter-spacing:-0.03em}
+ .home-collab .home-email .copy-btn{margin-left:4px;flex:none}
  .home-collab h2{font-size:1.5rem}
 }
 @media(max-width:360px){
