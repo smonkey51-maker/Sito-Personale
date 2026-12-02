@@ -150,7 +150,7 @@ window.NF_I18N.zh = {
   hero_intro: [
     [{ t: "我认识不少人，谈具体的事，也把事做成。" }],
     [{ t: "面向公共机构和企业的 IT 人员，我讲解 AI，并把它带进业务流程。" }],
-    [{ t: "我们喝杯咖啡，彼此认识一下吧。", href: "contatti.html" }]
+    [{ t: "我们喝杯咖啡，彼此认识一下吧", href: "contatti.html", cta: true }]
   ],
   stats_label: "数据一览",
   stat1_v: "36",
