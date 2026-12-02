@@ -39,26 +39,23 @@ body[data-page="home"] .site-name{font-size:2rem}
 
 /* Desktop: testo a sinistra e ritratto intero a destra, così la foto sta tutta nella prima schermata. */
 @media(min-width:901px){
- .hero-inner{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,4vw,64px);align-items:end;text-align:left;min-height:calc(100svh - 96px);padding-block:0}
+ .hero-inner{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,4vw,64px);align-items:end;text-align:left;height:calc(100svh - 79px);min-height:560px;padding-block:0}
  .hero-overlay{align-self:center;padding-block:clamp(24px,4vw,64px)}
  .hero-intro{align-items:flex-start}
- .hero-intro p:first-child{font-size:clamp(2.5rem,4.2vw,4.5rem)}
+ .hero-intro p:first-child{font-size:clamp(2.5rem,4.2vw,3.75rem)}
  .hero-intro p:first-child,.hero-intro p:nth-child(2){margin-inline:0}
- .hero-photo-frame{width:100%;height:calc(100svh - 96px);min-height:420px;max-height:780px;margin:0;justify-self:end}
+ .hero-photo-frame{width:100%;height:calc(100svh - 79px);min-height:420px;max-height:920px;margin:0;justify-self:end}
  .hero-portrait{object-position:50% 0}
 }
 
-/* Invito a scendere: linea e pallino arancioni in fondo alla prima schermata, sotto i 900 px (dove il ritratto occupa tutta l'altezza). */
-.hero-more{display:none}
-@media(max-width:900px){
- .hero{position:relative}
- .hero-more{position:absolute;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));z-index:2;display:flex;align-items:center;justify-content:center;width:48px;height:56px;margin-left:-24px;color:var(--accent)}
- .hero-more-mark{display:flex;flex-direction:column;align-items:center}
- .hero-more-line{width:1.5px;height:22px;border-radius:1px;background:currentColor;animation:hero-line 280ms ease-out both}
- .hero-more-dot{width:6px;height:6px;margin-top:4px;border-radius:50%;background:currentColor;animation:hero-dot 160ms ease-out 240ms both}
- .hero-more:active .hero-more-mark{transform:scale(.97)}
- .hero-more:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
-}
+/* Invito a scendere: linea e pallino arancioni in fondo alla prima schermata, su telefono e su desktop. */
+.hero{position:relative}
+.hero-more{position:absolute;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));z-index:2;display:flex;align-items:center;justify-content:center;width:48px;height:56px;margin-left:-24px;color:var(--accent)}
+.hero-more-mark{display:flex;flex-direction:column;align-items:center}
+.hero-more-line{width:1.5px;height:22px;border-radius:1px;background:currentColor;animation:hero-line 280ms ease-out both}
+.hero-more-dot{width:6px;height:6px;margin-top:4px;border-radius:50%;background:currentColor;animation:hero-dot 160ms ease-out 240ms both}
+.hero-more:active .hero-more-mark{transform:scale(.97)}
+.hero-more:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 @keyframes hero-line{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @keyframes hero-dot{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hero-more-line,.hero-more-dot{animation:none}}
