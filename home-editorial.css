@@ -100,6 +100,11 @@ body[data-page="home"] .site-name{font-size:2rem}
 .home-how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,64px)}
 .home-how-steps li{display:grid;gap:12px;align-content:start}
 .home-how-steps h3{margin:0}
+.home-reach,.home-how{background:var(--ink)}
+.home-reach p.home-career-lead,.home-how h3,.home-reach .home-text-link{color:var(--bg)}
+.home-how p{color:#4A474D}
+body[data-page="home"] .colophon{background:var(--ink);padding-top:32px}
+body[data-page="home"] .footer-note,body[data-page="home"] .footer-note a{color:#4A474D}
 
 /* Contatti e domande frequenti. */
 .home-collab{padding-bottom:calc(var(--sect) * .7)}
@@ -121,10 +126,12 @@ body[data-page="home"] .site-name{font-size:2rem}
 .faq-item h3{margin:0 0 10px;font-family:var(--sans);font-size:var(--t2);font-weight:500;line-height:1.4;letter-spacing:0;color:var(--ink)}
 .faq-item p{margin:0;font-size:var(--t2);line-height:1.5;color:var(--ink-soft);max-width:46ch}
 body[data-page="home"] .colophon-inner{display:block}
-body[data-page="home"] .footer-note{font-size:1rem;padding-top:20px;line-height:1.5}
+body[data-page="home"] .footer-note{font-size:1rem;line-height:1.5;padding-top:0}
 body[data-page="home"] .colophon{padding-bottom:24px}
 @media(hover:hover) and (pointer:fine){
  .home-text-link:hover,.home-collab-faq summary:hover{color:var(--accent)}
+ .home-reach .home-text-link:hover{color:var(--bg);text-decoration-thickness:2px}
+ body[data-page="home"] .footer-note a:hover{color:var(--bg)}
 }
 
 @media(max-width:900px){
