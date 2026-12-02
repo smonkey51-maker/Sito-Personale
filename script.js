@@ -1000,5 +1000,13 @@
     });
   });
 
+  // Informativa privacy: la sezione indicata nell'indirizzo (es. #modulo) si apre da sola.
+  function openPrivacyTarget(){
+    var t = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if(t && t.tagName === "DETAILS"){ t.open = true; t.scrollIntoView(); }
+  }
+  openPrivacyTarget();
+  window.addEventListener("hashchange", openPrivacyTarget);
+
   setLang(lang);
 })();
