@@ -290,10 +290,11 @@
 
 /* Glossario: una riga per termine, in fondo alle pagine tecniche. */
 .glossary { margin-top: clamp(56px, 8vw, 96px); }
-.glossary-list { display: grid; gap: 16px 48px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+.glossary-list { columns: 2; column-gap: clamp(40px, 6vw, 96px); margin: 0; }
+.glossary-list > div { break-inside: avoid; margin: 0 0 24px; }
 .glossary-list dt { font-size: 1rem; font-weight: 500; color: var(--ink); }
 .glossary-list dd { margin: 2px 0 0; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); max-width: 46ch; }
-@media (max-width: 820px) { .glossary-list { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .glossary-list { columns: 1; } }
 
 
 /* Su schermi touch i link isolati (piè di pagina, link sotto le voci, email, 404)
@@ -361,6 +362,7 @@
 .nt-art p { margin: 0 0 16px; font-size: var(--t2); line-height: 1.6; color: var(--ink); max-width: 62ch; }
 .nt-art p.nt-meta { font-size: 1rem; color: var(--ink-soft); margin: 0 0 48px; }
 .nt-art p.nt-lead { font-size: var(--t3); }
+@media (max-width: 700px) { .nt-art p.nt-lead { font-size: var(--t2); } }
 .nt-art h2 { margin: 56px 0 16px; font-family: var(--serif); font-size: var(--t3); font-weight: 500; line-height: 1.25; color: var(--accent); text-wrap: balance; }
 .nt-sources { margin: 0; padding-left: 1.2em; }
 .nt-sources li { margin-bottom: 4px; font-size: var(--t2); line-height: 1.6; color: var(--ink-soft); }

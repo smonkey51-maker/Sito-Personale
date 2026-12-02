@@ -48,7 +48,7 @@ body[data-page="home"] .site-name{font-size:2rem}
 .home-stats-list span{display:block;max-width:13em;font-size:var(--t2);line-height:1.4;color:#4A474D}
 
 /* Sezioni aperte, senza card o numerazioni decorative; i toni si alternano. */
-.home-areas,.home-notes,.home-how{background:var(--bg2)}
+.home-areas,.home-notes,.home-collab{background:var(--bg2)}
 .home-section h2,.home-collab h2{margin:0 0 var(--head) -0.06em;font-family:var(--serif);font-size:var(--t4);font-weight:500;line-height:1.1;letter-spacing:-0.045em;color:var(--accent);text-wrap:balance}
 .home-section h3{font-size:var(--t3);line-height:1.15;margin:0;font-weight:500;letter-spacing:-0.04em;color:var(--ink)}
 .home-section p{font-size:var(--t2);line-height:1.5;color:var(--ink-soft);max-width:34em;margin:0}
@@ -59,6 +59,8 @@ body[data-page="home"] .site-name{font-size:2rem}
 /* Righe: titolo a sinistra, descrizione e risultato a destra. */
 .home-project-list{display:grid;gap:clamp(48px,6vw,88px);margin:0 0 clamp(28px,3vw,40px)}
 .home-recog .home-project-list{gap:clamp(32px,4vw,56px);margin:0}
+.home-recog h3{font-family:var(--serif);font-size:var(--t4);line-height:1.1;letter-spacing:-0.045em}
+.home-recog .home-project p{font-size:var(--t2)}
 .home-project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,5vw,72px);align-items:baseline}
 .home-section .home-project p.home-project-res{font-size:var(--t1);line-height:1.5;margin-top:14px}
 .home-section .home-project p.home-project-res + p.home-project-res{margin-top:6px}
