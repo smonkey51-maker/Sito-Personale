@@ -145,11 +145,11 @@ for(const viewport of sizes){
   test('home has a strip of four numbers under the portrait, translated',async({page})=>{
    await page.goto('/');
    await expect(page.locator('.home-stats-list li')).toHaveCount(4);
-   await expect(page.locator('.home-stats-list li').nth(0)).toContainText('36 colleghi affiancati');
+   await expect(page.locator('.home-stats-list li').nth(0)).toContainText('36 professionisti affiancati');
    await expect(page.locator('.home-stats-list li').nth(1)).toContainText('80%');
    await expect(page.locator('.home-stats-list li').nth(2)).toContainText('88%');
    await pickLang(page,'en');
-   await expect(page.locator('.home-stats-list li').first()).toContainText('colleagues supported');
+   await expect(page.locator('.home-stats-list li').first()).toContainText('professionals supported');
   });
   test('home lists who I worked with and shows the email under the numbers',async({page})=>{
    await page.goto('/');
