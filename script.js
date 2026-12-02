@@ -151,7 +151,7 @@
       hero_intro:[
         [{t:"Conosco persone, parlo di cose, le faccio."}],
         [{t:"Informatico per PA e imprese, racconto l’AI e la porto nei processi aziendali."}],
-        [{t:"Conosciamoci con un caffè.",href:"contatti.html"}]
+        [{t:"Conosciamoci con un caffè",href:"contatti.html",cta:true}]
       ],
       stats_label:"In numeri",
       stat1_v:"36",
@@ -557,7 +557,7 @@
       hero_intro:[
         [{t:"I know people, I talk about things, I get them done."}],
         [{t:"IT specialist for public administrations and companies, I talk about AI and bring it into business processes."}],
-        [{t:"Let’s get to know each other over a coffee.",href:"contatti.html"}]
+        [{t:"Let’s get to know each other over a coffee",href:"contatti.html",cta:true}]
       ],
       stats_label:"In numbers",
       stat1_v:"36",
@@ -943,12 +943,12 @@
         if(seg.href){
           var a = document.createElement("a");
           a.href = seg.href;
-          /* Link esterni in una nuova scheda; quelli interni restano nella stessa e prendono lo stile dei link della home. */
+          /* Link esterni in una nuova scheda; quelli interni restano nella stessa e prendono lo stile dei link della home, o del bottone principale se segnati con cta. */
           if(/^https?:/.test(seg.href)){
             a.target = "_blank";
             a.rel = "noopener noreferrer";
           }else{
-            a.className = "home-text-link";
+            a.className = seg.cta ? "cta-button" : "home-text-link";
           }
           a.textContent = seg.t;
           para.appendChild(a);

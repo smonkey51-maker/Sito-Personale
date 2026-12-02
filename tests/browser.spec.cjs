@@ -165,7 +165,8 @@ for(const viewport of sizes){
    await expect(page.locator('h1#hero-name')).toHaveText('Nicolò Forcolin');
    await expect(page.locator('#heroIntro')).toContainText('Informatico per PA e imprese');
    await expect(page.locator('#heroIntro')).toContainText('Conosco persone, parlo di cose, le faccio.');
-   await expect(page.locator('#heroIntro a')).toHaveText('Conosciamoci con un caffè.');
+   await expect(page.locator('#heroIntro a')).toHaveText('Conosciamoci con un caffè');
+   await expect(page.locator('#heroIntro a')).toHaveClass(/cta-button/);
    await expect(page.locator('#heroIntro a')).toHaveAttribute('href','contatti.html');
    await expect(page.locator('#heroIntro a')).not.toHaveAttribute('target','_blank');
    await expect(page.locator('#heroIntro')).not.toContainText('Ho il vizio');
@@ -207,12 +208,14 @@ for(const viewport of sizes){
     await expect(page.locator('.m-entry')).toHaveCount(0);
     await expect(page.locator('#hero-name')).toBeVisible();
     const photo=await page.locator('.hero-photo-frame').boundingBox();
-    // L'h1 è nascosto alla vista (lo legge chi usa lo screen reader). Il titolo sale sulla parte sfumata in basso del ritratto,
-    // senza coprire il volto, e tutta l'introduzione sta nella prima schermata.
+    // L'h1 è nascosto alla vista (lo legge chi usa lo screen reader). Il titolo e il bottone stanno in cima, nella prima schermata,
+    // e il ritratto comincia subito sotto, già visibile in parte.
     const intro=await page.locator('#heroIntro').boundingBox();
-    expect(intro.y).toBeGreaterThanOrEqual(photo.y+photo.height*0.6);
-    expect(intro.y+intro.height).toBeLessThanOrEqual(page.viewportSize().height);
-    expect(photo.height).toBeGreaterThanOrEqual(180);
+    const vh=page.viewportSize().height;
+    expect(intro.y+intro.height).toBeLessThanOrEqual(vh);
+    expect(photo.y).toBeGreaterThanOrEqual(intro.y+intro.height);
+    expect(photo.y).toBeLessThan(vh-120);
+    expect(photo.height).toBeGreaterThanOrEqual(260);
     await expect(page.locator('.hero-cta-row')).toHaveCount(0);
    });
   }
