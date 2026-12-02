@@ -59,8 +59,12 @@ body[data-page="home"] .site-name{font-size:2rem}
 /* Righe: titolo a sinistra, descrizione e risultato a destra. */
 .home-project-list{display:grid;gap:clamp(48px,6vw,88px);margin:0 0 clamp(28px,3vw,40px)}
 .home-recog .home-project-list{gap:clamp(32px,4vw,56px);margin:0}
-.home-recog h3{font-family:var(--serif);font-size:var(--t4);line-height:1.1;letter-spacing:-0.045em}
+.home-recog h3{color:var(--bg);font-family:var(--serif);font-size:var(--t4);line-height:1.1;letter-spacing:-0.045em}
 .home-recog .home-project p{font-size:var(--t2)}
+/* Riconoscimenti sul fondo chiaro, uniti al blocco dei numeri: i due si leggono come un'unica fascia. */
+.home-recog{background:var(--ink);padding-top:0}
+.home-recog .home-project p{color:#4A474D}
+.home-stats{padding-bottom:clamp(64px,8vw,112px)}
 .home-project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,5vw,72px);align-items:baseline}
 .home-section .home-project p.home-project-res{font-size:var(--t1);line-height:1.5;margin-top:14px}
 .home-section .home-project p.home-project-res + p.home-project-res{margin-top:6px}
