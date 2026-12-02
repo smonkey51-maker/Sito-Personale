@@ -48,6 +48,21 @@ body[data-page="home"] .site-name{font-size:2rem}
  .hero-portrait{object-position:50% 0}
 }
 
+/* Invito a scendere: linea e pallino arancioni in fondo alla prima schermata, sotto i 900 px (dove il ritratto occupa tutta l'altezza). */
+.hero-more{display:none}
+@media(max-width:900px){
+ .hero{position:relative}
+ .hero-more{position:absolute;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));z-index:2;display:flex;align-items:center;justify-content:center;width:48px;height:56px;margin-left:-24px;color:var(--accent)}
+ .hero-more-mark{display:flex;flex-direction:column;align-items:center}
+ .hero-more-line{width:1.5px;height:22px;border-radius:1px;background:currentColor;animation:hero-line 280ms ease-out both}
+ .hero-more-dot{width:6px;height:6px;margin-top:4px;border-radius:50%;background:currentColor;animation:hero-dot 160ms ease-out 240ms both}
+ .hero-more:active .hero-more-mark{transform:scale(.97)}
+ .hero-more:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+}
+@keyframes hero-line{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes hero-dot{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-more-line,.hero-more-dot{animation:none}}
+
 /* Sezioni: spazio generoso tra l'una e l'altra, molto più piccolo all'interno. */
 .home-stats,.home-section,.home-collab{padding:var(--sect) 0}
 
@@ -125,7 +140,7 @@ body[data-page="home"] .colophon{padding-bottom:24px}
 @media(max-width:700px){
  body[data-page="home"] .topbar-inner{padding-block:8px;min-height:68px}
  body[data-page="home"] .site-name{font-size:1.75rem}
- .hero-inner{min-height:calc(100svh - 68px - 120px);padding-block:20px 0}
+ .hero-inner{min-height:calc(100svh - 68px);padding-block:20px 0}
  .hero-intro p:first-child{margin-bottom:20px}
  .hero-intro p:nth-child(2){margin-bottom:28px}
  .hero-photo-frame{min-height:260px;margin-top:36px}
