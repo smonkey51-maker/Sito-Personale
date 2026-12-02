@@ -142,12 +142,14 @@ for(const viewport of sizes){
    await expect(page.locator('.search-btn')).toHaveCount(0);
    await expect(page.locator('.home-contact')).toHaveCount(0);
   });
-  test('home has a strip of three numbers under the portrait, translated',async({page})=>{
+  test('home has a strip of four numbers under the portrait, translated',async({page})=>{
    await page.goto('/');
-   await expect(page.locator('.home-stats-list li')).toHaveCount(3);
-   await expect(page.locator('.home-stats-list li').first()).toContainText('professionisti affiancati');
+   await expect(page.locator('.home-stats-list li')).toHaveCount(4);
+   await expect(page.locator('.home-stats-list li').nth(0)).toContainText('36 colleghi affiancati');
+   await expect(page.locator('.home-stats-list li').nth(1)).toContainText('80%');
+   await expect(page.locator('.home-stats-list li').nth(2)).toContainText('88%');
    await pickLang(page,'en');
-   await expect(page.locator('.home-stats-list li').first()).toContainText('professionals supported');
+   await expect(page.locator('.home-stats-list li').first()).toContainText('colleagues supported');
   });
   test('home lists who I worked with and shows the email under the numbers',async({page})=>{
    await page.goto('/');
