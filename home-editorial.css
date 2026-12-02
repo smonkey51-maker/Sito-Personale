@@ -125,7 +125,7 @@ body[data-page="home"] .colophon{padding-bottom:24px}
 @media(max-width:700px){
  body[data-page="home"] .topbar-inner{padding-block:8px;min-height:68px}
  body[data-page="home"] .site-name{font-size:1.75rem}
- .hero-inner{min-height:calc(100svh - 68px);padding-block:20px 0}
+ .hero-inner{min-height:calc(100svh - 68px - 120px);padding-block:20px 0}
  .hero-intro p:first-child{margin-bottom:20px}
  .hero-intro p:nth-child(2){margin-bottom:28px}
  .hero-photo-frame{min-height:260px;margin-top:36px}
