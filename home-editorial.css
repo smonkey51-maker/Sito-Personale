@@ -93,15 +93,14 @@ body[data-page="home"] .site-name{font-size:2rem}
 .home-section .home-project p.home-project-res + p.home-project-res{margin-top:6px}
 .home-project-res b{font-weight:500;color:var(--ink)}
 .home-project .home-text-link{margin-top:10px}
-.home-section p.home-career-lead{font-size:var(--t3);line-height:1.3;letter-spacing:-0.03em;color:var(--ink);max-width:22em;margin:0 0 12px}
-.home-reach p+p{max-width:46ch}
+.home-stats p.home-stats-clients{max-width:36em;margin:clamp(40px,5vw,64px) 0 0;font-size:var(--t3);line-height:1.3;letter-spacing:-0.03em;color:var(--bg)}
 
 /* Come lavoro: tre passi. */
 .home-how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,64px)}
 .home-how-steps li{display:grid;gap:12px;align-content:start}
 .home-how-steps h3{margin:0}
 .home-reach,.home-how{background:var(--ink)}
-.home-reach p.home-career-lead,.home-how h3,.home-reach .home-text-link{color:var(--bg)}
+.home-how h3,.home-reach .home-text-link{color:var(--bg)}
 .home-how p{color:#4A474D}
 body[data-page="home"] .colophon{background:var(--ink);padding-top:32px}
 body[data-page="home"] .footer-note,body[data-page="home"] .footer-note a{color:#4A474D}
