@@ -353,6 +353,8 @@ window.NF_I18N.zh = {
   rec5_d: "DABO：为 CEO 提供咨询，随后加入团队，参与中国一项科技竞赛“Sprint Forward in Golden Boots Innovation & Entrepreneurship Competition”的申请。",
   recog_photo_alt: "Nicolò Forcolin 在办公室",
   recog_photo_cap: "在办公室，向公司的外部客户介绍办公室之前。",
+  recog_photo2_alt: "Nicolò Forcolin 与同事们在 IC Talks 屏幕前展开一块红色大布",
+  recog_photo2_cap: "作为社交大使，参加反对针对女性暴力日活动，2026 年 11 月 25 日。",
   nt_sources: "来源",
   nt_date: "2026 年 11 月 29 日",
   nt_min: "阅读约 2 分钟",
