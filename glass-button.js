@@ -26,13 +26,13 @@
     ' for(int i=0;i<3;i++){vec3 rf=refract(vec3(0.,0.,-1.),n,1./iors[i]);\n' +
     '  vec2 off=rf.xy/max(-rf.z,.2)*thick; col[i]=tap(fc+vec2(mar)+off,frost)[i];}\n' +
     ' float L=dot(col,vec3(.2126,.7152,.0722));\n' +
-    ' col=mix(vec3(L),col,1.25); col=mix(col,vec3(1.),veil);\n' +
+    ' col=mix(vec3(L),col,1.35); col=mix(col,vec3(1.),veil);\n' +
     ' float F0=pow((ior-1.)/(ior+1.),2.); float F=F0+(1.-F0)*pow(1.-n.z,5.);\n' +
-    ' col+=F*.7;\n' +
+    ' col+=F*.85;\n' +
     ' float band=pow(u,7.); float f=dot(g,normalize(vec2(-.6,.8)));\n' +
-    ' col+=band*(max(f,0.)*.55+max(-f,0.)*.2);\n' +
+    ' col+=band*(max(f,0.)*.6+max(-f,0.)*.22);\n' +
     ' vec3 H=normalize(normalize(vec3(-.5,.7,.9))+vec3(0.,0.,1.));\n' +
-    ' col+=pow(max(dot(n,H),0.),80.)*.5;\n' +
+    ' col+=pow(max(dot(n,H),0.),80.)*.8;\n' +
     ' float cov=clamp(.5-d,0.,1.);\n' +
     ' o=vec4(clamp(col,0.,1.)*cov,cov);\n' +
     '}';
