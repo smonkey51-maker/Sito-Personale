@@ -20,8 +20,8 @@
 .admin a:focus-visible,.admin button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .admin-quiet{background:none;padding:0 4px;color:var(--ink-soft)}
 .admin-primary{display:inline-flex;align-items:center;padding:0 20px;margin-top:20px;background:var(--accent);color:var(--on-accent);font-weight:500}
-.admin-period{display:flex;gap:2px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:2px}
-.admin-period button{background:none;padding:0 14px;border-radius:6px;color:var(--ink-soft);font-size:.8125rem;font-weight:500}
+.admin-period{display:flex;gap:2px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:2px}
+.admin-period button{background:none;padding:0 14px;border-radius:999px;color:var(--ink-soft);font-size:.8125rem;font-weight:500}
 .admin-period button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 @media (hover:hover) and (pointer:fine){
   .admin-quiet:hover,.admin-home:hover,.admin-period button:not([aria-pressed="true"]):hover{color:var(--ink)}
@@ -30,11 +30,11 @@
 }
 
 /* Carte */
-.admin-card,.admin-kpi{background:var(--bg-2);border:1px solid var(--line);border-radius:8px}
+.admin-card,.admin-kpi{background:var(--bg-2);border:1px solid var(--line);border-radius:24px}
 .admin-card{padding:16px}
 .admin-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:28px;margin-bottom:8px}
 .admin-sub{margin:0 0 12px}
-.admin-chip{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:2px 10px;border-radius:6px;font-variant-numeric:tabular-nums;min-height:24px;display:inline-flex;align-items:center}
+.admin-chip{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:2px 10px;border-radius:999px;font-variant-numeric:tabular-nums;min-height:24px;display:inline-flex;align-items:center}
 .admin-chip:empty{visibility:hidden}
 
 /* KPI */
@@ -73,7 +73,7 @@
 .admin-week text.value{fill:var(--ink)}
 
 /* Tabella di dettaglio, chiusa di default */
-.admin-table{margin-top:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px}
+.admin-table{margin-top:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:24px}
 .admin-table summary{display:flex;align-items:center;min-height:48px;padding:0 16px;cursor:pointer}
 .admin-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .admin-table th,.admin-table td{text-align:left;padding:8px 16px}
