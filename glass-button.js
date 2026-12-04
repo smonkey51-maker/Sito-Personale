@@ -4,8 +4,8 @@
 // trasparenza, resta il bottone pieno di prima. Si disegna solo quando
 // qualcosa cambia (misure, hover, puntatore sopra il bottone), mai in ciclo.
 (function () {
-  // Tutti i link di testo, tranne le email e le tessere delle foto.
-  var SEL = 'a.cta-button, button.cta-button, .home-text-link, .home-collab-text a, .footer-note a, .page-back, .page-block-body a, .item-title a, .nf-contact, .contact-note a, .contact-alt a, .nt-sources a';
+  // Tutti i link di testo, email comprese, tranne le tessere delle foto.
+  var SEL = 'a.cta-button, button.cta-button, .home-text-link, .home-collab-text a, .home-email a, .footer-note a, .page-back, .page-block-body a, .item-title a, .nf-contact, .contact-note a, .contact-alt a, .nt-sources a';
 
   var VS = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}';
   var FS = '#version 300 es\nprecision highp float;\n' +
@@ -84,9 +84,13 @@
     });
     return true;
   }
+  function glassBack(rgb) {
+    var m = /(\d+),\s*(\d+),\s*(\d+)/.exec(rgb);
+    if (!m || (+m[1] * 299 + +m[2] * 587 + +m[3] * 114) / 1000 < 140) return rgb;
+    return 'rgb(' + Math.round(m[1] * 0.86) + ',' + Math.round(m[2] * 0.86) + ',' + Math.round(m[3] * 0.86) + ')';
+  }
   function setup(btn) {
     if (btn.classList.contains('cta-glass') || btn.classList.contains('ig-tile')) return;
-    if (/^mailto:/i.test(btn.getAttribute('href') || '')) return;
     if (window.matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
     if (!shared()) return;
     var tex = gl.createTexture();
@@ -108,7 +112,8 @@
       // Dietro al vetro: il fondo della pagina. Il vetro è trasparente, senza colore proprio.
       src.width = tw; src.height = th;
       var x = src.getContext('2d');
-      x.fillStyle = pageBg(btn); x.fillRect(0, 0, tw, th);
+      // Sul fondo chiaro il vetro trasparente non si vedrebbe: dietro ha un tono più scuro del fondo.
+      x.fillStyle = glassBack(pageBg(btn)); x.fillRect(0, 0, tw, th);
 
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, tex);

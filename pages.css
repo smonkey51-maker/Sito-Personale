@@ -419,10 +419,10 @@
   body[data-page="projects"] .page-grid > .page-block:last-child { margin-bottom: 0; }
 }
 
-/* Link di testo in vetro liquido (glass-button.js): pillole senza sottolineatura. Le email restano link sottolineati.
+/* Link di testo in vetro liquido (glass-button.js): pillole senza sottolineatura. Email comprese.
    Senza WebGL2 resta il link sottolineato di prima. */
-.page-back,.page-block-body a:not(.ig-tile):not([href^="mailto:"]),.item-title a,.nf-contact,.contact-note a,.contact-alt a:not([href^="mailto:"]),.nt-sources a{padding-inline:18px;border-radius:999px}
-.page-block-body a:not(.ig-tile):not([href^="mailto:"]),.nf-contact,.contact-note a,.contact-alt a:not([href^="mailto:"]){display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+.page-back,.page-block-body a:not(.ig-tile),.item-title a,.nf-contact,.contact-note a,.contact-alt a,.nt-sources a{padding-inline:18px;border-radius:999px}
+.page-block-body a:not(.ig-tile),.nf-contact,.contact-note a,.contact-alt a{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
 .page-back{margin-left:-18px}
 .page-back.is-glass > span:last-child{text-decoration:none}
 .page-block-body a.is-glass,.item-title a.is-glass,.nf-contact.is-glass,.contact-note a.is-glass,.contact-alt a.is-glass,.nt-sources a.is-glass{text-decoration:none}
