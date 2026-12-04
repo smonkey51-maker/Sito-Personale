@@ -138,3 +138,6 @@ html{scroll-padding-top:var(--nav-offset,80px)}
 html:lang(zh){--serif:"Bricolage Grotesque","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;--sans:"Instrument Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
 html:lang(zh) body *{letter-spacing:normal}
 html:lang(zh) body{line-height:1.75}
+
+/* Niente parola sola sull'ultima riga dei paragrafi. */
+p, li, dd { text-wrap: pretty; }
