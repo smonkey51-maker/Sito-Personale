@@ -211,16 +211,14 @@ body[data-page="home"] .colophon{padding-bottom:24px}
 .home-email a{padding-inline:28px}
 .home-text-link.is-glass,.home-collab-text a.is-glass,.home-email a.is-glass,.footer-note a.is-glass{text-decoration:none}
 
-/* Sezioni con il titolo fisso a sinistra mentre le voci scorrono a destra (da 901 px, solo CSS). */
-@media(min-width:901px){
+/* Sezioni con il titolo fisso a sinistra mentre le voci scorrono a destra (da 1100 px, solo CSS). */
+@media(min-width:1100px){
  .home-recog > .wrap,.home-areas > .wrap,.home-notes > .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(32px,4vw,64px);align-items:start}
  .home-recog h2,.home-areas h2,.home-notes h2{grid-column:1;grid-row:1 / span 2;position:sticky;top:32px;margin:0 0 0 -0.06em}
  .home-recog .home-project-list,.home-areas .home-project-list,.home-notes .home-project-list{grid-column:2;grid-row:1}
  .home-areas > .wrap > .home-text-link,.home-notes > .wrap > .home-text-link{grid-column:2;grid-row:2;justify-self:start}
- /* Dove lavoriamo insieme: le voci a zig zag, una a sinistra e una a destra. */
- .home-areas .home-project-list{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:clamp(64px,8vw,112px)}
- .home-areas .home-project:nth-child(odd){grid-column:1 / 10}
- .home-areas .home-project:nth-child(even){grid-column:4 / 13}
+ /* Dove lavoriamo insieme: le voci in colonna, tutte allineate. */
+ .home-areas .home-project-list{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(64px,8vw,112px)}
  /* Note: la prima a tutta larghezza, le altre due affiancate. */
  .home-notes .home-project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,48px);row-gap:clamp(40px,5vw,64px)}
  .home-notes .home-project{max-width:none}

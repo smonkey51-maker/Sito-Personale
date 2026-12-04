@@ -265,3 +265,4 @@ Fino al 15 novembre 2026 la home su mobile si apriva con una prima schermata a t
 - Deroga voluta da Nicolò (4 dicembre 2026): sesta dimensione di testo `--t6` (numeri e parete di nomi) e conteggio dei numeri in 700ms, una sola volta, saltato con prefers-reduced-motion (oltre i 300ms e oltre transform/opacity).
 - 4 dicembre 2026: testo dell'evento del 22 dicembre 2026 riscritto: partecipo come ospite, a cura di Filippo Martini, Faculty Member presso Bologna Business School e docente a contratto all'Università di Ferrara. Chiave `home_clients` sostituita da `home_clients_pre` («Ho lavorato con»).
 - 4 dicembre 2026 (scelta di Nicolò): nel testo dell'evento «storie, macchine e negoziazione» diventa «AI, storytelling e negoziazione».
+- 4 dicembre 2026 (scelta di Nicolò): le voci di «Dove lavoriamo insieme» non vanno più a zig zag (risultava disordinato); titolo fisso e colonne affiancate solo da 1100px.
