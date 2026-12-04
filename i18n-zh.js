@@ -159,7 +159,7 @@ window.NF_I18N.zh = {
   stat4_v: "88%",
   stat4_k: "借助 RAG，问题处理与分析的时间缩短",
   home_clients_pre: "我曾与以下机构合作：",
-  collab_title:"可承接与公共机构和企业的 AI 项目。",
+  collab_title:"可承接与公共机构和企业的 AI 项目",
   collab_ask:"告诉我你们做什么工作，每天在哪里浪费时间。",
   faq_title:"常见问题",
   faq1_q:"你只和公共部门合作吗？",
