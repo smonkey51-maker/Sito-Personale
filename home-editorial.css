@@ -101,7 +101,7 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .home-areas .home-project > div > .home-text-link{order:3}
 /* Note: un indice a una colonna, titolo sopra e sintesi sotto, diverso dalle righe a due colonne e dai tre passi che seguono. */
 .home-notes .home-project-list{gap:clamp(40px,5vw,64px)}
-.home-notes .home-project{grid-template-columns:minmax(0,1fr);gap:10px;max-width:46rem}
+.home-notes .home-project{grid-template-columns:minmax(0,1fr);gap:10px;max-width:46rem;align-items:start;align-content:start}
 /* La prima nota è in evidenza, grande; le altre due sono piccole. */
 .home-notes .home-project:first-child h3{font-family:var(--serif);font-size:var(--t4);font-weight:600;line-height:1.1;letter-spacing:-0.03em}
 .home-notes .home-project:first-child p{font-size:var(--t3);line-height:1.35;max-width:24em}
@@ -228,4 +228,16 @@ body[data-page="home"] .colophon{padding-bottom:24px}
  .home-stats-list li:nth-child(3){margin-top:clamp(64px,8vw,128px)}
  /* Parete di nomi: uno per riga, alternati. */
  .home-wall li:nth-child(even){padding-left:clamp(32px,10vw,160px)}
+}
+
+/* Voci degli elenchi: entrano una sola volta, sfalsate di 50ms. */
+.list-anim .home-project-list > *,.list-anim .home-how-steps > *{opacity:0}
+.list-anim .is-in > *{opacity:1;transition:opacity 240ms ease-out}
+.list-anim .is-in > :nth-child(2){transition-delay:50ms}
+.list-anim .is-in > :nth-child(3){transition-delay:100ms}
+.list-anim .is-in > :nth-child(4){transition-delay:150ms}
+.list-anim .is-in > :nth-child(5){transition-delay:200ms}
+@media(prefers-reduced-motion:no-preference){
+ .list-anim .home-project-list > *,.list-anim .home-how-steps > *{transform:translateY(12px)}
+ .list-anim .is-in > *{transform:none;transition:opacity 240ms ease-out,transform 240ms cubic-bezier(.2,.8,.2,1)}
 }
