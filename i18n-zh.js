@@ -159,8 +159,6 @@ window.NF_I18N.zh = {
   stat2_k: "本地 AI 模型答对的比例",
   stat4_v: "88%",
   stat4_k: "借助 RAG，问题处理与分析的时间缩短",
-  stat3_v: "1",
-  stat3_k: "位 CEO 获得咨询（DABO）",
   home_clients: "我曾与 InfoCamere、DABO、IdeaGrip 和 Assicurazioni Generali 合作。",
   collab_title:"可承接与公共机构和企业的 AI 项目。",
   collab_ask:"告诉我你们做什么工作，每天在哪里浪费时间。",
