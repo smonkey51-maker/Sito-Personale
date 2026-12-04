@@ -197,12 +197,12 @@ for(const viewport of sizes){
     await expect(page.locator('.lang-toggle')).toHaveCount(0);
    });
   }
-  test('the name is written in full at every width: in the bar on small screens, under the button on wide ones',async({page})=>{
+  test('the name is written in full at every width, under the photo on small screens and under the button on wide ones',async({page})=>{
    await page.goto('/');
-   const name=page.locator(viewport.width>900?'.hero-signature':'.site-name');
+   const name=page.locator('.hero-signature');
    await expect(name).toBeVisible();
    await expect(name).toHaveText('Nicolò Forcolin');
-   await expect(page.locator(viewport.width>900?'.site-name':'.hero-signature')).toBeHidden();
+   await expect(page.locator('.site-name')).toHaveCount(0);
   });
   if(viewport.width<=700){
    test('on mobile the first screen shows the bar with the languages, the portrait and the introduction',async({page})=>{
