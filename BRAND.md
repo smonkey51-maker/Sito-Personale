@@ -217,3 +217,12 @@ Fino al 15 novembre 2026 la home su mobile si apriva con una prima schermata a t
 - Tolto il quarto numero "1 CEO affiancato (DABO)" dalla striscia sotto il ritratto (4 dicembre 2026, scelta di Nicolò): il tema resta nei riconoscimenti. Restano tre numeri, in tre colonne su desktop e in colonna sotto gli 820px.
 - Versione desktop su telefono (4 dicembre 2026): con "sito desktop" il browser mobile ha larghezza ~980px ma altezza oltre 2000px, e la hero (alta quanto lo schermo) lasciava un vuoto enorme sopra il titolo. Ora l’altezza della hero su desktop è limitata a 920px (la stessa del ritratto).
 - Allineamento delle pagine interne su desktop (4 dicembre 2026): i blocchi a tutta larghezza (primo blocco e ultimo blocco solitario, es. "Altre iniziative" e "Musica Hi-Fi") dividevano la riga 5/7, quindi il testo partiva più a sinistra della colonna destra dei blocchi a coppie. Ora usano la stessa griglia 1/1 con lo stesso spazio, e il testo cade sulla stessa verticale.
+- Modernizzazione (4 dicembre 2026, richiesta di Nicolò "fa tutto"):
+  - Immagini di anteprima (og-*.jpg) rifatte con Bricolage Grotesque, Instrument Sans e la firma; nuove `og-note.jpg` e `og-contatti.jpg` al posto dell’anteprima della privacy, che diceva "nessun modulo" anche su Contatti e Note. Testo della privacy corretto: "Statistiche aggregate sulle visite, senza cookie di tracciamento. Dati personali solo dal modulo di contatto."
+  - Transizione tra pagine: oltre alla dissolvenza, la pagina nuova sale di 8px in 200ms (solo senza movimento ridotto).
+  - `text-wrap: pretty` su paragrafi, voci di elenco e definizioni.
+  - Home, "Dove lavoriamo insieme": la cifra di ogni risultato in grande (Bricolage, come gli h3) sopra la spiegazione.
+  - Home, "Note": indice a una colonna, titolo sopra e sintesi sotto, per distinguersi dalle righe a due colonne e dai tre passi di "Come lavoro".
+  - Righe con un link (aree e note): tutta la riga porta alla pagina; al passaggio del mouse il link diventa arancione.
+  - Numeri sotto il ritratto: entrano una sola volta quando arrivano a schermo (IntersectionObserver), sfalsati di 50ms, 240ms; con movimento ridotto solo opacità.
+  - AVIF provato e scartato: il ritratto ha lo sfondo trasparente e gli strumenti disponibili non scrivono AVIF con trasparenza; le foto Instagram non guadagnavano peso. Restano in WebP.

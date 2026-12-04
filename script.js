@@ -1010,3 +1010,16 @@
 
   setLang(lang);
 })();
+
+// Numeri della home: entrano una sola volta quando arrivano a schermo, sfalsati di 50ms.
+(function () {
+  var list = document.querySelector(".home-stats-list");
+  if (!list || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("stats-anim");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { list.classList.add("is-in"); io.disconnect(); }
+    });
+  }, { threshold: 0.3 });
+  io.observe(list);
+})();

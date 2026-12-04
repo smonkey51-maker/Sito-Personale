@@ -78,13 +78,14 @@ body,.hero,.colophon{background:var(--bg)}
 
 /* Motion: the portrait is revealed once when the page loads, and browsers that
    support cross-document view transitions fade between pages while the top bar
-   stays in place. With reduced motion the portrait only fades in and pages
+   stays in place; the new page rises 8px as it appears. With reduced motion the portrait only fades in and pages
    change without a transition. */
 @media(prefers-reduced-motion:no-preference){
  @view-transition{navigation:auto}
  .topbar{view-transition-name:topbar}
  ::view-transition-old(root){animation-duration:120ms;animation-timing-function:ease-out}
- ::view-transition-new(root){animation-duration:200ms;animation-timing-function:ease-out}
+ ::view-transition-new(root){animation:200ms cubic-bezier(.2,.8,.2,1) both vt-rise}
+ @keyframes vt-rise{from{opacity:0;transform:translateY(8px)}}
 }
 
 /* Home: <main> is the editorial column, without the extra bottom space
