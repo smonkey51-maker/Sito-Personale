@@ -39,7 +39,7 @@ body[data-page="home"] .site-name{font-size:2rem}
 
 /* Desktop: testo a sinistra e ritratto intero a destra, così la foto sta tutta nella prima schermata. */
 @media(min-width:901px){
- .hero-inner{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,4vw,64px);align-items:end;text-align:left;height:calc(100svh - 79px);min-height:560px;padding-block:0}
+ .hero-inner{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,4vw,64px);align-items:end;text-align:left;height:min(calc(100svh - 79px),920px);min-height:560px;padding-block:0}
  .hero-overlay{align-self:center;padding-block:clamp(24px,4vw,64px)}
  .hero-intro{align-items:flex-start}
  .hero-intro p:first-child{font-size:clamp(2.5rem,4.2vw,3.75rem)}
