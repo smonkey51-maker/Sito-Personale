@@ -154,7 +154,7 @@ for(const viewport of sizes){
   });
   test('home lists who I worked with and shows the email under the numbers',async({page})=>{
    await page.goto('/');
-   await expect(page.locator('.home-stats')).toContainText('InfoCamere, DABO, IdeaGrip');
+   await expect(page.locator('.home-reach')).toContainText('InfoCamere, DABO, IdeaGrip');
    await expect(page.locator('#homeEmail a').first()).toHaveAttribute('href','mailto:nic.forcolin@gmail.com');
    await page.locator('.home-collab-faq > summary').click();
    await expect(page.locator('.faq-list .faq-item')).toHaveCount(3);
