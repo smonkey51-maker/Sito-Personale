@@ -42,22 +42,3 @@
 }
 @media(max-width:820px){.rag-figure .iso-svg{margin-inline:auto}}
 
-/* Esempio di domanda (pagina RAG): domande a sinistra, risposta e fonti a destra; sotto gli 821px in colonna.
-   La domanda scelta si distingue per un passo di tono. La risposta nuova entra con una dissolvenza breve. */
-.rag-demo{margin-top:clamp(56px,8vw,96px)}
-.rag-demo-lead{max-width:40em;margin:0 0 32px;font-size:var(--t2);line-height:1.5;color:var(--ink-soft)}
-.rag-demo-body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:48px;row-gap:28px;align-items:start}
-.rag-demo-qs{display:grid;gap:8px}
-.rag-demo-q{min-height:44px;padding:14px 18px;border:0;border-radius:6px;background:transparent;color:var(--ink-soft);font:inherit;font-size:1rem;line-height:1.4;text-align:left;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out,transform 120ms ease-out}
-.rag-demo-q[aria-pressed="true"]{background:var(--bg2);color:var(--ink)}
-.rag-demo-q:active{transform:scale(.97)}
-.rag-demo-q:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media(hover:hover) and (pointer:fine){.rag-demo-q:hover{color:var(--ink)}}
-.rag-demo-a p{margin:0;max-width:34em;font-size:var(--t2);line-height:1.6;color:var(--ink)}
-.rag-demo-a p.rag-demo-src-label{margin:24px 0 8px;font-size:1rem;font-weight:500;color:var(--ink-soft)}
-.rag-demo-src{margin:0;padding:0 0 0 1.1em;font-size:1rem;line-height:1.5;color:var(--ink)}
-.rag-demo-src li+li{margin-top:6px}
-.rag-demo-a:not([hidden]){animation:demo-in 180ms ease-out both}
-@keyframes demo-in{from{opacity:0}}
-@media(prefers-reduced-motion:no-preference){@keyframes demo-in{from{opacity:0;transform:translateY(4px)}}}
-@media(max-width:820px){.rag-demo-body{grid-template-columns:minmax(0,1fr)}}

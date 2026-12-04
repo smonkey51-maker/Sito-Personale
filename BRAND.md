@@ -234,3 +234,4 @@ Fino al 15 novembre 2026 la home su mobile si apriva con una prima schermata a t
   - Titolo della hero legato allo scroll: scendendo arretra (scala .95, -16px) e si alleggerisce (opacità .35) entro 70vh; solo dove `animation-timeline` è supportato e senza movimento ridotto.
   - Pagina RAG, "Un esempio di domanda": tre domande d’esempio, risposta e fonti citate, dichiarate come inventate. Testi in italiano, inglese e cinese.
   - Pagina 404: titolo "Questa pagina è andata in ferie", sottotitolo "Non ha avvisato nessuno, ma il bello del sito è ancora qui.", bottone di vetro "Torna alla home". Tolto l’elenco di link con le linee.
+- Tolto l’esempio di domande nella pagina RAG (4 dicembre 2026, scelta di Nicolò), con testi, script e stili.
