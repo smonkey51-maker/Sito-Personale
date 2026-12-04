@@ -104,7 +104,13 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .home-notes .home-project{grid-template-columns:minmax(0,1fr);gap:10px;max-width:46rem;align-items:start;align-content:start}
 /* La prima nota è in evidenza, grande; le altre due sono piccole. */
 .home-notes .home-project:first-child h3{font-family:var(--serif);font-size:var(--t4);font-weight:600;line-height:1.1;letter-spacing:-0.03em}
-.home-notes .home-project:first-child p{font-size:var(--t3);line-height:1.35;max-width:24em}
+.home-notes .home-project:first-child p:not(.home-note-meta){font-size:var(--t3);line-height:1.35;max-width:24em}
+/* Note: il titolo è il link e tutta la riga è toccabile; data e durata stanno sotto la sintesi, senza un pulsante per ogni nota. */
+.home-notes .home-project{position:relative}
+.home-note-link{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:6px}
+.home-note-link::after{content:"";position:absolute;inset:0}
+.home-note-link:active{color:var(--accent)}
+.home-notes .home-project .home-note-meta{margin:6px 0 0;font-size:var(--t1);line-height:1.5;color:var(--ink-soft)}
 /* Righe con un link: tutta la riga porta alla pagina. */
 .home-project:has(> div > .home-text-link){position:relative}
 .home-project > div > .home-text-link::after{content:"";position:absolute;inset:0}
@@ -146,6 +152,7 @@ body[data-page="home"] .footer-note{font-size:1rem;line-height:1.5;padding-top:0
 body[data-page="home"] .colophon{padding-bottom:24px}
 @media(hover:hover) and (pointer:fine){
  .home-text-link:hover,.home-collab-faq summary:hover{color:var(--accent)}
+ .home-notes .home-project:hover .home-note-link{color:var(--accent)}
  .home-project:has(> div > .home-text-link):hover .home-text-link{color:var(--accent)}
  .home-reach .home-text-link:hover{color:var(--bg);text-decoration-thickness:2px}
  body[data-page="home"] .footer-note a:hover{color:var(--bg)}

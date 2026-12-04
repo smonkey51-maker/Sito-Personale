@@ -339,7 +339,6 @@ window.NF_I18N.zh = {
   note_title: "笔记",
   note_lead: "我对组织中 AI 的看法，从我看到有效和无效的地方出发。",
   note_all: "全部笔记",
-  note_read: "阅读笔记",
   recog_title: "演讲与认可",
   rec1_t: "受邀嘉宾",
   rec1_d: "我作为嘉宾参加“AI and Beyond”公开课，主题为 AI、叙事与谈判，2026 年 12 月 22 日在罗维戈举行，由 Filippo Martini 策划，他是博洛尼亚商学院的教员（Faculty Member），也是费拉拉大学的合同制教师。",
