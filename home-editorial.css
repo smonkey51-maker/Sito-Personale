@@ -21,7 +21,7 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .editorial-shell{width:100%;max-width:none;margin:0;padding:0}
 .editorial-content{padding:0}
 .editorial-content > section > .wrap{width:100%;max-width:var(--shell);padding-inline:var(--shell-pad);margin-inline:auto}
-body[data-page="home"] .site-name{font-size:2rem}
+body[data-page="home"] .topbar-inner{justify-content:flex-end}
 
 /* Apertura: titolo grande al centro, invito, ritratto che sfuma verso la sezione successiva. */
 .hero{position:relative;padding:0;background:var(--bg)}
@@ -33,6 +33,8 @@ body[data-page="home"] .site-name{font-size:2rem}
 .hero-intro p:nth-child(2){font-size:var(--t2);line-height:1.45;color:var(--ink-soft);max-width:30em;margin:0 auto 36px}
 :lang(zh-Hans) .hero-intro p:first-child{font-size:clamp(2rem,5vw,4.5rem)}
 .hero-intro strong{font-weight:500;color:inherit}
+.hero-signature{margin:clamp(28px,4vw,48px) 0 0;font-family:var(--signature);font-weight:400;font-size:clamp(2.5rem,11vw,3.5rem);line-height:1.25;color:var(--accent);white-space:nowrap}
+@media(min-width:901px){.hero-signature{font-size:clamp(4rem,6vw,5.5rem);-webkit-text-stroke:.35px currentColor}}
 .hero-intro .cta-button{min-height:52px;padding:12px 28px;font-size:var(--t1);text-align:center}
 .hero-photo-frame{position:relative;flex:1 1 auto;width:min(540px,86vw);min-height:300px;margin-top:clamp(40px,5vw,64px);overflow:hidden;pointer-events:none}
 .hero-portrait{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
@@ -141,7 +143,6 @@ body[data-page="home"] .colophon{padding-bottom:24px}
 }
 @media(max-width:700px){
  body[data-page="home"] .topbar-inner{padding-block:8px;min-height:68px}
- body[data-page="home"] .site-name{font-size:1.75rem}
  .hero-inner{min-height:calc(100svh - 68px);padding-block:20px 0}
  .hero-intro p:first-child{margin-bottom:20px}
  .hero-intro p:nth-child(2){margin-bottom:28px}
@@ -155,9 +156,6 @@ body[data-page="home"] .colophon{padding-bottom:24px}
  .home-collab .home-email .copy-btn{margin-left:4px;flex:none}
  .home-collab h2{font-size:1.5rem}
 }
-@media(max-width:360px){
- body[data-page="home"] .site-name{font-size:1.4rem}
-}
 
 /* Mobile: la barra resta sempre visibile. */
 @media(max-width:700px){
@@ -166,8 +164,6 @@ body[data-page="home"] .colophon{padding-bottom:24px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
-/* Firma da desktop come nelle altre pagine (vedi portfolio-redesign.css). */
-@media(min-width:901px){body[data-page="home"] .site-name{font-size:2.75rem}}
 /* Numeri: entrata unica allo scroll (vedi script.js). Con movimento ridotto resta la sola opacità. */
 .stats-anim .home-stats-list li{opacity:0}
 .stats-anim .home-stats-list.is-in li{opacity:1;transition:opacity 240ms ease-out}
