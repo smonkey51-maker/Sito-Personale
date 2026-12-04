@@ -149,7 +149,8 @@ body[data-page="home"] .colophon{padding-bottom:24px}
  body[data-page="home"] .topbar-inner{padding-block:8px;min-height:68px}
  .hero-inner{min-height:calc(100svh - 68px);padding-block:20px 0}
  .hero-intro p:first-child{margin-bottom:20px}
- .hero-intro p:nth-child(2){margin-bottom:28px}
+ .hero-intro p:nth-child(2){margin-bottom:clamp(28px,5svh,52px)}
+ .hero-intro .cta-button{min-height:46px;padding:10px 22px;font-size:.9375rem}
  body[data-page="home"]{--t2:1.125rem;--sect:64px}
  .home-stats-list{grid-template-columns:1fr;gap:20px}
  .home-stats-list li{display:grid;grid-template-columns:4rem minmax(0,1fr);column-gap:12px;align-items:baseline}
