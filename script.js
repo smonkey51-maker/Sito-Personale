@@ -558,7 +558,7 @@
       hero_intro:[
         [{t:"I know people, I talk about things, I get them done."}],
         [{t:"IT specialist for public administrations and companies, I talk about AI and bring it into business processes."}],
-        [{t:"Let’s get to know each other over a coffee",href:"contatti.html",cta:true}]
+        [{t:"Let’s grab a coffee",href:"contatti.html",cta:true}]
       ],
       stats_label:"In numbers",
       stat1_v:"36",
