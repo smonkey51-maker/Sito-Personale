@@ -1,6 +1,6 @@
 // Bottoni principali di vetro liquido: uno shader WebGL2 per bottone, con forma e profondità
-// proporzionate alla sua altezza. Dietro il vetro c'è il bottone pieno su fondo piatto, ed è lì
-// che la luce si piega ai bordi. Senza WebGL2 resta il bottone normale. Si disegna solo quando
+// proporzionate alla sua altezza. Il vetro è trasparente e dietro ha il fondo della pagina.
+// Senza WebGL2 resta il bottone pieno di prima. Si disegna solo quando
 // qualcosa cambia (misure, hover), mai in ciclo.
 (function () {
   var buttons = document.querySelectorAll('a.cta-button, button.cta-button');
@@ -8,7 +8,7 @@
 
   var VS = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}';
   var FS = '#version 300 es\nprecision highp float;\n' +
-    'uniform sampler2D bg; uniform vec2 box, tex; uniform float mar, r, bevel, thick, ior, disp, frost;\n' +
+    'uniform sampler2D bg; uniform vec2 box, tex; uniform float mar, r, bevel, thick, ior, disp, frost, veil;\n' +
     'out vec4 o;\n' +
     'float sd(vec2 p){vec2 q=abs(p)-box*.5+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}\n' +
     'vec3 tap(vec2 px,float lod){vec2 s=exp2(lod)/tex;vec2 uv=px/tex;\n' +
@@ -26,7 +26,7 @@
     ' for(int i=0;i<3;i++){vec3 rf=refract(vec3(0.,0.,-1.),n,1./iors[i]);\n' +
     '  vec2 off=rf.xy/max(-rf.z,.2)*thick; col[i]=tap(fc+vec2(mar)+off,frost)[i];}\n' +
     ' float L=dot(col,vec3(.2126,.7152,.0722));\n' +
-    ' col=mix(vec3(L),col,1.25); col=mix(col,vec3(1.),.05);\n' +
+    ' col=mix(vec3(L),col,1.25); col=mix(col,vec3(1.),veil);\n' +
     ' float F0=pow((ior-1.)/(ior+1.),2.); float F=F0+(1.-F0)*pow(1.-n.z,5.);\n' +
     ' col+=F*.7;\n' +
     ' float band=pow(u,7.); float f=dot(g,normalize(vec2(-.6,.8)));\n' +
@@ -48,11 +48,6 @@
     }
     return 'rgb(14,14,15)';
   }
-  function token(name, fallback) {
-    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    return /^#[0-9a-f]{6}$/i.test(v) ? v : fallback;
-  }
-
   function setup(btn) {
     var cv = document.createElement('canvas');
     var gl = cv.getContext('webgl2', { antialias: false });
@@ -75,7 +70,7 @@
     gl.useProgram(prog);
     gl.bindVertexArray(gl.createVertexArray());
     var U = {};
-    ['bg', 'box', 'tex', 'mar', 'r', 'bevel', 'thick', 'ior', 'disp', 'frost'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    ['bg', 'box', 'tex', 'mar', 'r', 'bevel', 'thick', 'ior', 'disp', 'frost', 'veil'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     var tex = gl.createTexture();
     var src = document.createElement('canvas');
     var hovered = false;
@@ -91,15 +86,10 @@
       var mar = Math.round(h * 0.6), tw = w + 2 * mar, th = h + 2 * mar;
       cv.width = w; cv.height = h;
 
-      // Dietro al vetro: fondo della pagina e bottone pieno, un po' più piccolo della lente.
+      // Dietro al vetro: il fondo della pagina. Il vetro è trasparente, senza colore proprio.
       src.width = tw; src.height = th;
       var x = src.getContext('2d');
       x.fillStyle = pageBg(btn); x.fillRect(0, 0, tw, th);
-      var inset = h * 0.1;
-      x.fillStyle = hovered ? token('--accent-hover', '#FF5C4A') : token('--accent', '#F9311C');
-      x.beginPath();
-      x.roundRect(mar + inset, mar + inset, w - 2 * inset, h - 2 * inset, (h - 2 * inset) / 2);
-      x.fill();
 
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -124,6 +114,7 @@
       gl.uniform1f(U.ior, 1.5);
       gl.uniform1f(U.disp, 0.035);
       gl.uniform1f(U.frost, 0.6);
+      gl.uniform1f(U.veil, hovered ? 0.2 : 0.12);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       btn.classList.add('is-glass');
     }
