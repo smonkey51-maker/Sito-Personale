@@ -3,8 +3,7 @@
 // Senza WebGL2 resta il bottone pieno di prima. Si disegna solo quando
 // qualcosa cambia (misure, hover), mai in ciclo.
 (function () {
-  var buttons = document.querySelectorAll('a.cta-button, button.cta-button');
-  if (!buttons.length) return;
+  var SEL = 'a.cta-button, button.cta-button';
 
   var VS = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}';
   var FS = '#version 300 es\nprecision highp float;\n' +
@@ -49,6 +48,7 @@
     return 'rgb(14,14,15)';
   }
   function setup(btn) {
+    if (btn.classList.contains('cta-glass')) return;
     var cv = document.createElement('canvas');
     var gl = cv.getContext('webgl2', { antialias: false });
     if (!gl) return;
@@ -75,9 +75,9 @@
     var src = document.createElement('canvas');
     var hovered = false;
 
-    cv.setAttribute('aria-hidden', 'true');
+    // Il vetro è lo sfondo del bottone, non un figlio: cambiando lingua il testo viene riscritto
+    // e un figlio sparirebbe, lo sfondo resta.
     btn.classList.add('cta-glass');
-    btn.insertBefore(cv, btn.firstChild);
 
     function draw() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -116,6 +116,7 @@
       gl.uniform1f(U.frost, 0.6);
       gl.uniform1f(U.veil, hovered ? 0.2 : 0.12);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      btn.style.backgroundImage = 'url(' + cv.toDataURL('image/png') + ')';
       btn.classList.add('is-glass');
     }
 
@@ -128,5 +129,12 @@
     draw();
   }
 
-  buttons.forEach(setup);
+  function scan() { document.querySelectorAll(SEL).forEach(setup); }
+  scan();
+  // La home riscrive l'introduzione al cambio di lingua: i bottoni nuovi si agganciano da soli.
+  if (window.MutationObserver) {
+    new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) if (list[i].addedNodes.length) { scan(); return; }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
 })();
