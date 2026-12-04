@@ -54,11 +54,11 @@ body[data-page="home"] .topbar-inner{justify-content:flex-end}
 .home-stats,.home-section,.home-collab{padding:var(--sect) 0}
 
 /* Tre numeri sull'unico blocco chiaro della pagina. */
-.home-stats{background:var(--ink);color:var(--bg)}
+.home-stats{background:var(--bg);color:var(--ink)}
 .home-stats-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,64px);list-style:none;margin:0;padding:0}
 .home-stats-list li{display:block;min-width:0}
-.home-stats-list strong{display:block;margin:0 0 20px -0.04em;font-family:var(--serif);font-size:var(--t5);font-weight:600;line-height:.98;letter-spacing:-0.04em;color:var(--bg)}
-.home-stats-list span{display:block;max-width:13em;font-size:var(--t2);line-height:1.4;color:#4A474D}
+.home-stats-list strong{display:block;margin:0 0 20px -0.04em;font-family:var(--serif);font-size:var(--t5);font-weight:600;line-height:.98;letter-spacing:-0.04em;color:var(--ink)}
+.home-stats-list span{display:block;max-width:13em;font-size:var(--t2);line-height:1.4;color:var(--ink-soft)}
 
 /* Sezioni aperte, senza card o numerazioni decorative; i toni si alternano. */
 .home-areas,.home-notes,.home-collab{background:var(--bg2)}
@@ -74,8 +74,8 @@ body[data-page="home"] .topbar-inner{justify-content:flex-end}
 .home-recog .home-project-list{gap:clamp(32px,4vw,56px);margin:0}
 .home-recog h3{color:var(--bg);font-family:var(--serif);font-size:var(--t4);line-height:1.1;letter-spacing:-0.03em}
 .home-recog .home-project p{font-size:var(--t2)}
-/* Riconoscimenti sul fondo chiaro, uniti al blocco dei numeri: i due si leggono come un'unica fascia. */
-.home-recog{background:var(--ink);padding-top:0}
+/* Riconoscimenti sul fondo chiaro, sotto i numeri su fondo nero. */
+.home-recog{background:var(--ink)}
 .home-recog .home-project p{color:#4A474D}
 .home-stats{padding-top:clamp(40px,4.5vw,64px);padding-bottom:clamp(64px,8vw,112px)}
 .home-project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,5vw,72px);align-items:baseline}
