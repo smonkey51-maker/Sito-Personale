@@ -88,7 +88,9 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .home-project .home-text-link{margin-top:10px}
 /* Dove lavoriamo insieme: il risultato è il protagonista, la cifra in grande sopra la sua spiegazione. */
 .home-areas .home-project-res b{display:block;margin:0 0 2px;font-family:var(--serif);font-size:var(--t3);font-weight:600;line-height:1.15;letter-spacing:-0.03em}
-.home-section.home-areas .home-project p.home-project-res{margin-top:24px}
+.home-section.home-areas .home-project > div > p:first-child{color:var(--ink)}
+.home-areas .home-project-list{gap:clamp(56px,7vw,104px);margin-bottom:clamp(40px,4vw,56px)}
+.home-section.home-areas .home-project p.home-project-res{margin-top:28px}
 .home-section.home-areas .home-project p.home-project-res + p.home-project-res{margin-top:16px}
 /* Note: un indice a una colonna, titolo sopra e sintesi sotto, diverso dalle righe a due colonne e dai tre passi che seguono. */
 .home-notes .home-project-list{gap:clamp(40px,5vw,64px)}
