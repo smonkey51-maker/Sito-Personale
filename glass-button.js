@@ -89,6 +89,8 @@
     });
     return true;
   }
+  // Bottoni uguali (stessa misura, stesso fondo, stessa luce) condividono la stessa immagine.
+  var cache = {};
   function glassBack(rgb) {
     var m = /(\d+),\s*(\d+),\s*(\d+)/.exec(rgb);
     if (!m || (+m[1] * 299 + +m[2] * 587 + +m[3] * 114) / 1000 < 140) return rgb;
@@ -140,6 +142,8 @@
       cv.width = w; cv.height = h;
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, tex);
+      var key = w + 'x' + h + '|' + epoch + '|' + (hovered ? 1 : 0) + '|' + lx + ',' + ly + '|' + pageBg(btn);
+      if (cache[key]) { btn.style.backgroundImage = cache[key]; btn.classList.add('is-glass'); return; }
       gl.viewport(0, 0, w, h);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -156,7 +160,7 @@
       gl.uniform1f(U.veil, hovered ? 0.2 : 0.12);
       gl.uniform2f(U.lp, lx, ly);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      btn.style.backgroundImage = 'url(' + cv.toDataURL('image/png') + ')';
+      btn.style.backgroundImage = cache[key] = 'url(' + cv.toDataURL('image/png') + ')';
       btn.classList.add('is-glass');
     }
 
@@ -173,7 +177,9 @@
           var dy = -(ev.clientY - (b.top + b.height / 2)) / (b.height / 2);
           var l = Math.hypot(dx, dy);
           if (l < 0.05) return;
-          lx = dx / l; ly = dy / l;
+          var qx = Math.round(dx / l * 4) / 4, qy = Math.round(dy / l * 4) / 4;
+          if (qx === lx && qy === ly) return;
+          lx = qx; ly = qy;
           if (!raf) raf = requestAnimationFrame(function () { raf = 0; render(); });
         });
       }
@@ -182,7 +188,23 @@
     draw();
   }
 
-  function scan() { document.querySelectorAll(SEL).forEach(setup); }
+  // Solo il bottone principale si disegna subito; gli altri quando si avvicinano allo schermo, a tempo libero.
+  var io = window.IntersectionObserver ? new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var run = function () { setup(e.target); };
+      if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 600 }); else setTimeout(run, 0);
+    });
+  }, { rootMargin: '400px 0px' }) : null;
+  function scan() {
+    document.querySelectorAll(SEL).forEach(function (b) {
+      if (b.classList.contains('cta-glass') || b.__glassQueued) return;
+      if (!io || b.classList.contains('cta-button')) { setup(b); return; }
+      b.__glassQueued = true;
+      io.observe(b);
+    });
+  }
   scan();
   // La home riscrive l'introduzione al cambio di lingua: i bottoni nuovi si agganciano da soli.
   if (window.MutationObserver) {
