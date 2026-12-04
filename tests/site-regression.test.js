@@ -108,7 +108,7 @@ for (const file of [...pages, 'script.js']) assert(!internalData.test(read(file)
 const contact = read('contatti.html');
 assert(contact.includes('id="contactForm"') && contact.includes('action="/api/contact/send"'), 'Contact form missing');
 assert(contact.includes('name="website"') && contact.includes('class="field-trap"'), 'Contact form honeypot missing');
-assert(contact.includes('href="privacy.html#modulo"') && read('privacy.html').includes('id="modulo"'), 'Contact form must link to its privacy section');
+assert(contact.includes('href="privacy.html#modulo"') && read('privacy.html').includes('id="modulo"'), 'Contact page must link to the privacy section of the form (footer link)');
 for (const f of ['send', 'list', 'delete']) assert(fs.existsSync(path.join(root, 'api/contact/' + f + '.js')), 'api/contact/' + f + '.js missing');
 assert(read('index.html').includes('<a href="contatti.html" data-i18n="collab_coffee">'), 'The coffee line must link to the contact page');
 for (const file of ['rag-aziendale.html', 'ai-in-locale.html', 'percorso.html', 'progetti.html', 'fuori-dal-lavoro.html']) {

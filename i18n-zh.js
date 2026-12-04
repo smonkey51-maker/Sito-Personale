@@ -270,7 +270,6 @@ window.NF_I18N.zh = {
   contact_err_phone: "请检查电话号码。",
   contact_err_message: "请至少写几行。",
   contact_privacy_pre: "这些数据只用于回复你，12 个月后删除。",
-  contact_privacy_link: "隐私声明",
   contact_send: "发送请求",
   contact_status_sending: "正在发送……",
   contact_status_ok: "消息已收到。我会回复到你填写的地址。",
