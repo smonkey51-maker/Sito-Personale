@@ -25,11 +25,11 @@ for(const viewport of sizes){
    }
    expect(errors).toEqual([]);
   });
-  test('home lists talks and recognition, with the Bologna Business School event first',async({page})=>{
+  test('home lists talks and recognition, with the University of Ferrara open lesson first',async({page})=>{
    await page.goto('/');
    await expect(page.locator('.home-recog .home-project')).toHaveCount(5);
    await expect(page.locator('.home-recog .home-project h3').first()).toHaveText('Invitato');
-   await expect(page.locator('.home-recog .home-project').first()).toContainText('Bologna Business School');
+   await expect(page.locator('.home-recog .home-project').first()).toContainText('Università di Ferrara');
    await expect(page.locator('.home-recog')).not.toContainText('Da inserire');
   });
   test('home leads to the Note list and each article',async({page})=>{
