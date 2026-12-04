@@ -35,7 +35,7 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .hero-intro strong{font-weight:500;color:inherit}
 /* Firma: su telefono e tablet sta in fondo all'apertura, sotto la foto; da 901 px sopra il bottone. */
 .hero-intro .hero-signature{position:absolute;left:0;right:0;bottom:clamp(32px,9svh,80px);z-index:1;margin:0;text-align:center;font-family:var(--signature);font-weight:400;font-size:clamp(3rem,13vw,4.5rem);line-height:1.25;color:var(--accent);white-space:nowrap}
-@media(min-width:901px){.hero-intro .hero-signature{position:relative;inset:auto;margin:-8px 0 clamp(24px,3vw,36px);text-align:left;font-size:clamp(4.5rem,6vw,6rem);-webkit-text-stroke:.35px currentColor}}
+@media(min-width:901px){.hero-intro .hero-signature{position:relative;inset:auto;margin:-8px 0 clamp(40px,4.5vw,64px);text-align:left;font-size:clamp(4.5rem,6vw,6rem);-webkit-text-stroke:.35px currentColor}}
 .hero-intro .cta-button{min-height:52px;padding:12px 28px;font-size:var(--t1);text-align:center}
 /* La foto è lo sfondo dell'apertura: sul telefono occupa la parte bassa a tutta larghezza, da 901 px il lato destro. Le sfumature la fondono con il nero della pagina. */
 .hero-photo-frame{position:absolute;left:0;right:0;bottom:15%;height:64%;overflow:hidden;pointer-events:none}
