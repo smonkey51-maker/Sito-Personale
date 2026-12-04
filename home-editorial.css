@@ -122,36 +122,21 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .home-how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,64px)}
 .home-how-steps li{display:grid;gap:12px;align-content:start}
 .home-how-steps h3{margin:0}
-.home-reach,.home-how,.home-contact{background:var(--ink)}
+.home-reach,.home-how{background:var(--ink)}
 .home-reach p.home-career-lead,.home-how h3,.home-reach .home-text-link{color:var(--bg)}
 .home-how p{color:#4A474D}
 body[data-page="home"] .colophon{background:var(--ink);padding-top:32px}
 body[data-page="home"] .footer-note,body[data-page="home"] .footer-note a{color:#4A474D}
 
-/* Domande frequenti e contatti. */
-.home-faq{padding:clamp(40px,5vw,64px) 0}
-.home-contact{padding-bottom:clamp(32px,4vw,56px)}
-.home-contact .home-email{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;margin:0;font-family:var(--serif);font-size:var(--t3);font-weight:600;line-height:1.2;letter-spacing:-0.03em;overflow-wrap:anywhere}
-.home-email a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;color:var(--bg);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:6px}
-.home-email a:active{color:var(--accent)}
-.home-email .copy-btn{align-items:center;justify-content:center;color:var(--bg)}
-@media(min-width:901px){.home-contact .home-email{font-size:var(--t4)}}
-@media(min-width:1100px){.home-contact > .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(32px,4vw,64px);align-items:center}.home-contact h2{margin:0 0 0 -0.06em}}
-.home-faq-details{max-width:820px}
-.home-faq-details summary{display:flex;align-items:center;justify-content:flex-start;gap:20px;min-height:68px;font-family:var(--serif);font-size:var(--t4);font-weight:600;letter-spacing:-0.03em;line-height:1.2;color:var(--accent);cursor:pointer;list-style:none}
-.home-faq-details summary::-webkit-details-marker{display:none}
-.home-faq-details summary::after{content:"+";flex:none;font-family:var(--sans);font-size:2rem;font-weight:400;line-height:1;color:var(--ink)}
-.home-faq-details[open] > summary::after{content:"\2212"}
-.home-faq-details summary:active{color:var(--accent-hover,var(--accent))}
-.faq-list{margin-top:24px}
-.faq-item{padding:18px 0}
+/* Domande frequenti: sempre aperte, titolo fisso a sinistra da 1100 px come nelle altre sezioni. */
+.faq-list{display:grid;gap:clamp(24px,3vw,40px);max-width:46rem}
 .faq-item h3{margin:0 0 10px;font-family:var(--sans);font-size:var(--t2);font-weight:500;line-height:1.4;letter-spacing:0;color:var(--ink)}
 .faq-item p{margin:0;font-size:var(--t2);line-height:1.5;color:var(--ink-soft);max-width:46ch}
 body[data-page="home"] .colophon-inner{display:block}
 body[data-page="home"] .footer-note{font-size:1rem;line-height:1.5;padding-top:0;row-gap:16px}
 body[data-page="home"] .colophon{padding-bottom:24px}
 @media(hover:hover) and (pointer:fine){
- .home-text-link:hover,.home-faq-details summary:hover{color:var(--accent)}
+ .home-text-link:hover{color:var(--accent)}
  .home-notes .home-project:hover .home-note-link{color:var(--accent)}
  .home-project:has(> div > .home-text-link):hover .home-text-link{color:var(--accent)}
  .home-reach .home-text-link:hover{color:var(--bg);text-decoration-thickness:2px}
@@ -215,9 +200,9 @@ body[data-page="home"] .colophon{padding-bottom:24px}
 
 /* Sezioni con il titolo fisso a sinistra mentre le voci scorrono a destra (da 1100 px, solo CSS). */
 @media(min-width:1100px){
- .home-recog > .wrap,.home-areas > .wrap,.home-notes > .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(32px,4vw,64px);align-items:start}
- .home-recog h2,.home-areas h2,.home-notes h2{grid-column:1;grid-row:1 / span 2;position:sticky;top:32px;margin:0 0 0 -0.06em}
- .home-recog .home-project-list,.home-areas .home-project-list,.home-notes .home-project-list{grid-column:2;grid-row:1}
+ .home-recog > .wrap,.home-areas > .wrap,.home-notes > .wrap,.home-faq > .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(32px,4vw,64px);align-items:start}
+ .home-recog h2,.home-areas h2,.home-notes h2,.home-faq h2{grid-column:1;grid-row:1 / span 2;position:sticky;top:32px;margin:0 0 0 -0.06em}
+ .home-recog .home-project-list,.home-areas .home-project-list,.home-notes .home-project-list,.home-faq .faq-list{grid-column:2;grid-row:1}
  .home-areas > .wrap > .home-text-link,.home-notes > .wrap > .home-text-link{grid-column:2;grid-row:2;justify-self:start}
  /* Dove lavoriamo insieme: le voci in colonna, tutte allineate. */
  .home-areas .home-project-list{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(64px,8vw,112px)}

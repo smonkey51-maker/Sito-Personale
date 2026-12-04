@@ -301,7 +301,6 @@
    inline allarga l'area senza spostare il testo. */
 @media (pointer: coarse), (max-width: 820px) {
   .footer-note a, .item-link a, .nf-contact { padding-block: 13px; }
-  .home-email a { padding-block: 9px; }
 }
 
 /* Pagina contatti: modulo a una colonna, campi distinti dal fondo con un passo di tono. */
@@ -326,7 +325,7 @@
 .contact-form .cta-button { justify-self: start; border: 0; cursor: pointer; }
 .contact-form .cta-button[disabled] { opacity: .6; cursor: progress; }
 .contact-status { margin: 0; min-height: 1.5em; font-size: var(--t2); line-height: 1.5; color: var(--ink); max-width: 62ch; }
-.contact-alt { margin: 56px 0 0; font-size: 1rem; color: var(--ink-soft); }
+.contact-alt { display: flex; align-items: center; margin: 56px 0 0; font-size: 1rem; color: var(--ink-soft); }
 .contact-alt .copy-btn { vertical-align: middle; }
 @media (pointer: coarse), (max-width: 820px) { .contact-alt a { padding-block: 13px; } }
 
@@ -421,11 +420,11 @@
 
 /* Link di testo in vetro liquido (glass-button.js): pillole senza sottolineatura. Email comprese.
    Senza WebGL2 resta il link sottolineato di prima. */
-.page-back,.page-block-body a:not(.ig-tile),.nf-contact,.contact-alt a,.nt-sources a{padding-inline:18px;border-radius:999px}
-.page-block-body a:not(.ig-tile),.nf-contact,.contact-alt a{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+.page-back,.page-block-body a:not(.ig-tile),.nf-contact,.nt-sources a{padding-inline:18px;border-radius:999px}
+.page-block-body a:not(.ig-tile),.nf-contact{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
 @media(min-width:901px){.page-back{margin-left:-18px}}
 .page-back.is-glass > span:last-child{text-decoration:none}
-.page-block-body a.is-glass,.nf-contact.is-glass,.contact-alt a.is-glass,.nt-sources a.is-glass{text-decoration:none}
+.page-block-body a.is-glass,.nf-contact.is-glass,.nt-sources a.is-glass{text-decoration:none}
 .inner .footer-note a{display:inline-flex;align-items:center;min-height:44px;padding-inline:18px;border-radius:999px}
 .inner .footer-note a.is-glass{text-decoration:none}
 

@@ -5,7 +5,7 @@
 // qualcosa cambia (misure, hover, puntatore sopra il bottone), mai in ciclo.
 (function () {
   // Tutti i link di testo, email comprese, tranne le tessere delle foto.
-  var SEL = 'a.cta-button, button.cta-button, .home-text-link, .footer-note a, .page-back, .page-block-body a, .nf-contact, .contact-alt a, .nt-sources a';
+  var SEL = 'a.cta-button, button.cta-button, .home-text-link, .footer-note a, .page-back, .page-block-body a, .nf-contact, .nt-sources a';
 
   var VS = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}';
   var FS = '#version 300 es\nprecision highp float;\n' +
