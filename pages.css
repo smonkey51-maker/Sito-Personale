@@ -23,11 +23,11 @@
   --t5: clamp(2.125rem, 5.2vw, 4.5rem);
   --bg2: #151517;
   --pad: clamp(20px, 5vw, 72px);
-  --blk: clamp(64px, 8vw, 112px);
-  --head: clamp(40px, 5vw, 72px);
+  --blk: clamp(80px, 10vw, 144px);
+  --head: clamp(48px, 6vw, 88px);
 }
 @media (max-width: 700px) {
-  .inner { --t2: 1.125rem; --t5: 2.25rem; --blk: 48px; --head: 24px; }
+  .inner { --t2: 1.125rem; --t5: 2.25rem; --blk: 64px; --head: 32px; }
 }
 .inner .topbar-inner, .inner .colophon-inner { max-width: 1240px; padding-inline: var(--pad); }
 
@@ -35,7 +35,7 @@
 .page {
   max-width: 1240px;
   margin: 0 auto;
-  padding: clamp(40px, 6vw, 88px) var(--pad) 0;
+  padding: clamp(48px, 7vw, 104px) var(--pad) 0;
 }
 .page-head { max-width: none; margin-bottom: var(--head); }
 .page-back {
@@ -85,7 +85,7 @@
 }
 .page-body > :first-child { padding-top: 0; }
 .page-block-body { max-width: 34em; }
-.page-block-body p { font-size: var(--t2); line-height: 1.6; color: var(--ink); margin: 0 0 14px; }
+.page-block-body p { font-size: var(--t2); line-height: 1.6; color: var(--ink); margin: 0 0 18px; }
 .page-block-body p:last-child { margin-bottom: 0; }
 .page-block-body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .page-block-body a:active { color: var(--accent); }
@@ -201,7 +201,7 @@
 }
 
 /* Le voci si separano solo con lo spazio: niente blocchi, linee né ombre. */
-.page-block-body .item + .item { margin-top: 40px; }
+.page-block-body .item + .item { margin-top: 56px; }
 .page-block-body .item + p { margin-top: 32px; }
 .page-block-body .item-link { margin-top: 12px; }
 @media(hover:hover) and (pointer:fine){ .page-block-body a:hover { text-decoration-color: var(--accent-hover); } }
@@ -213,7 +213,7 @@
 
 .inner .page-cta { margin-top: var(--blk); padding: clamp(48px, 6vw, 88px) 0; background: var(--bg2); box-shadow: 0 0 0 100vmax var(--bg2); clip-path: inset(0 -100vmax); }
 .inner .page-cta p { font-family: var(--serif); font-weight: 600; font-size: var(--t4); line-height: 1.15; letter-spacing: -0.03em; max-width: 16em; text-wrap: balance; color: var(--ink); }
-.inner .colophon { margin-top: clamp(48px, 6vw, 80px); }
+.inner .colophon { margin-top: clamp(64px, 8vw, 112px); }
 /* Padova skyline above the footer of inner pages, where the footer names the
    city. Lighten drops the drawing's near-black background into the page's. */
 .inner .colophon::before { content: ""; display: block; width: min(100%, 1100px); margin: 0 auto; aspect-ratio: 1482 / 355; background: url("padova-skyline.webp") center bottom / contain no-repeat; background-image: image-set(url("padova-skyline.avif") type("image/avif"), url("padova-skyline.webp") type("image/webp")); mix-blend-mode: lighten; opacity: .75; }
@@ -418,3 +418,13 @@
   body[data-page="projects"] .page:has(#per-chi:target) .page-grid > .for-whom-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 0; margin-bottom: 72px; }
   body[data-page="projects"] .page-grid > .page-block:last-child { margin-bottom: 0; }
 }
+
+/* Link di testo in vetro liquido (glass-button.js): pillole senza sottolineatura. Le email restano link sottolineati.
+   Senza WebGL2 resta il link sottolineato di prima. */
+.page-back,.page-block-body a:not(.ig-tile):not([href^="mailto:"]),.item-title a,.nf-contact,.contact-note a,.contact-alt a:not([href^="mailto:"]),.nt-sources a{padding-inline:18px;border-radius:999px}
+.page-block-body a:not(.ig-tile):not([href^="mailto:"]),.nf-contact,.contact-note a,.contact-alt a:not([href^="mailto:"]){display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+.page-back{margin-left:-18px}
+.page-back.is-glass > span:last-child{text-decoration:none}
+.page-block-body a.is-glass,.item-title a.is-glass,.nf-contact.is-glass,.contact-note a.is-glass,.contact-alt a.is-glass,.nt-sources a.is-glass{text-decoration:none}
+.inner .footer-note a{display:inline-flex;align-items:center;min-height:44px;padding-inline:18px;border-radius:999px}
+.inner .footer-note a.is-glass{text-decoration:none}

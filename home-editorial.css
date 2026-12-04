@@ -12,8 +12,8 @@ body[data-page="home"]{
  --t3:1.75rem;
  --t4:clamp(1.75rem,4.2vw,3rem);
  --t5:clamp(2.125rem,5.2vw,4.5rem);
- --sect:clamp(88px,11vw,160px);
- --head:clamp(40px,5vw,72px);
+ --sect:clamp(104px,13vw,184px);
+ --head:clamp(48px,6vw,88px);
 }
 body[data-page="home"] .topbar{position:relative;background:var(--bg);border:0}
 body[data-page="home"] .topbar-inner,
@@ -153,7 +153,7 @@ body[data-page="home"] .colophon{padding-bottom:24px}
  .hero-intro p:first-child{margin-bottom:20px}
  .hero-intro p:nth-child(2){margin-bottom:clamp(28px,5svh,52px)}
  .hero-intro .cta-button{min-height:46px;padding:10px 22px;font-size:.9375rem}
- body[data-page="home"]{--t2:1.125rem;--sect:64px}
+ body[data-page="home"]{--t2:1.125rem;--sect:80px}
  .home-stats-list{grid-template-columns:1fr;gap:20px}
  .home-stats-list li{display:grid;grid-template-columns:4rem minmax(0,1fr);column-gap:12px;align-items:baseline}
  .home-stats-list strong{display:block;margin:0;font-size:var(--t4);line-height:1}
@@ -191,10 +191,9 @@ body[data-page="home"] .colophon{padding-bottom:24px}
 
 /* Link in vetro liquido (glass-button.js): ogni testo cliccabile è un bottone a pillola, senza sottolineatura.
    Senza WebGL2 resta il link sottolineato di prima. */
-.home-text-link,.home-collab-text a,.home-email a,.footer-note a{padding-inline:22px;border-radius:999px}
+.home-text-link,.home-collab-text a,.footer-note a{padding-inline:22px;border-radius:999px}
 .home-collab-text a{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
 .home-project .home-text-link{margin-top:16px}
 .footer-note a{display:inline-flex;align-items:center;min-height:44px}
-.home-email a{padding-inline:28px}
-@media(min-width:901px){.home-text-link{margin-left:-22px}.home-email a{margin-left:-28px}}
-.home-text-link.is-glass,.home-collab-text a.is-glass,.home-email a.is-glass,.footer-note a.is-glass{text-decoration:none}
+@media(min-width:901px){.home-text-link{margin-left:-22px}}
+.home-text-link.is-glass,.home-collab-text a.is-glass,.footer-note a.is-glass{text-decoration:none}
