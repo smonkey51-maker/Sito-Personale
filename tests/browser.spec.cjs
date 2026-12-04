@@ -28,7 +28,7 @@ for(const viewport of sizes){
   test('home lists talks and recognition, with the Bologna Business School event first',async({page})=>{
    await page.goto('/');
    await expect(page.locator('.home-recog .home-project')).toHaveCount(5);
-   await expect(page.locator('.home-recog .home-project h3').first()).toHaveText('Partecipante');
+   await expect(page.locator('.home-recog .home-project h3').first()).toHaveText('Invitato');
    await expect(page.locator('.home-recog .home-project').first()).toContainText('Bologna Business School');
    await expect(page.locator('.home-recog')).not.toContainText('Da inserire');
   });

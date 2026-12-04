@@ -130,7 +130,7 @@ for (const note of ['note-prima-i-dati-poi-il-rag.html', 'note-ai-locale-e-cloud
 }
 assert(read('index.html').includes('href="note.html"') && read('sitemap.xml').includes('https://nforcolin.eu/note.html'), 'Home and sitemap must reach the Note list');
 assert(!read('index.html').includes('home-how-n') && !read('home-editorial.css').includes('home-how-n'), 'The three steps of "Come lavoro" carry no decorative numerals');
-assert(read('index.html').includes('data-i18n="rec1_t">Partecipante</h3>') && !/\\[Da inserire\\]/.test(read('index.html')), 'Home lists the Bologna Business School event and no placeholder rows');
+assert(read('index.html').includes('data-i18n="rec1_t">Invitato</h3>') && !/\\[Da inserire\\]/.test(read('index.html')), 'Home lists the Bologna Business School event and no placeholder rows');
 console.log('Site regression checks passed');
 
 /* Cinese: stesse chiavi dell'inglese, stessi segnaposto, nessuno strumento interno. */
