@@ -26,11 +26,12 @@ tool di terze parti: basta leggere il codice):
 - **Tipografia**: niente Inter/Roboto/Geist su tutto senza un titolo
   con carattere distintivo; corpo testo leggibile ≥16px, nessun testo
   sotto i 13px. Massimo due famiglie e cinque dimensioni. Eccezione
-  voluta da Nicolò: tre famiglie. IBM Plex Mono (medium) per i
-  titoli, IBM Plex Sans (regular e semibold) per tutto il resto, Destiny
+  voluta da Nicolò: tre famiglie. Bricolage Grotesque (semibold) per i
+  titoli, Instrument Sans (regular e semibold) per tutto il resto, Destiny
   Signature solo per la firma (il nome nella barra in alto). Scelta del
-  25 novembre 2026: Plex Sans sostituisce Courier Prime per leggibilità;
-  il carattere a spaziatura fissa resta solo nei titoli. Montserrat resta
+  4 dicembre 2026: Bricolage Grotesque e Instrument Sans sostituiscono
+  IBM Plex Mono e Plex Sans, che risultavano datati; nessun carattere a
+  spaziatura fissa nel sito. Montserrat resta
   solo nella pagina privata delle statistiche. Bodoni Moda, Special Elite,
   Punk Typewriter e Courier Prime sono stati usati o provati e tolti.
   Niente etichette piccole in
