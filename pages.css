@@ -215,7 +215,7 @@
 .inner .colophon { margin-top: clamp(48px, 6vw, 80px); }
 /* Padova skyline above the footer of inner pages, where the footer names the
    city. Lighten drops the drawing's near-black background into the page's. */
-.inner .colophon::before { content: ""; display: block; width: min(100%, 1100px); margin: 0 auto; aspect-ratio: 1482 / 355; background: url("padova-skyline.webp") center bottom / contain no-repeat; mix-blend-mode: lighten; opacity: .75; }
+.inner .colophon::before { content: ""; display: block; width: min(100%, 1100px); margin: 0 auto; aspect-ratio: 1482 / 355; background: url("padova-skyline.webp") center bottom / contain no-repeat; background-image: image-set(url("padova-skyline.avif") type("image/avif"), url("padova-skyline.webp") type("image/webp")); mix-blend-mode: lighten; opacity: .75; }
 .footer-note { font-size: 1rem; }
 
 /* Griglia a due colonne (solo desktop): il primo blocco e un eventuale ultimo blocco solitario occupano
@@ -340,6 +340,7 @@
 .ig-grid{margin-top:20px}
 .ig-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 .ig-tile,.page-block-body a.ig-tile{display:block;color:var(--ink);text-decoration:none}
+.ig-tile picture{display:block}
 .ig-tile img{display:block;width:100%;height:auto;background:var(--line)}
 .ig-views{display:block;margin-top:10px;font-size:1rem;line-height:1.5;color:var(--ink-soft)}
 .ig-views b{font-weight:500;color:var(--ink)}
