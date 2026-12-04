@@ -219,12 +219,12 @@
 .footer-note { font-size: 1rem; }
 
 /* Griglia a due colonne (solo desktop): il primo blocco e un eventuale ultimo blocco solitario occupano
-   tutta la riga con il titolo a sinistra; gli altri blocchi stanno a coppie. Su mobile resta una colonna. */
+   tutta la riga con il titolo a sinistra e il testo allineato alla colonna destra; gli altri blocchi stanno a coppie. Su mobile resta una colonna. */
 @media (min-width: 821px) {
   .page-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 6vw, 96px); }
   .page-grid > .page-block { align-content: start; }
   .page-grid > .page-block:first-child,
-  .page-grid > .page-block:last-child:nth-child(even) { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(20px, 5vw, 72px); align-items: baseline; }
+  .page-grid > .page-block:last-child:nth-child(even) { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 6vw, 96px); align-items: baseline; }
   .page-grid > .page-block:first-child .page-block-body,
   .page-grid > .page-block:last-child:nth-child(even) .page-block-body { max-width: 34em; }
   .page-grid > :not(.page-block) { grid-column: 1 / -1; }
