@@ -75,12 +75,3 @@ say();
 draw();
 })();
 
-// Esempio di domanda: un bottone per domanda, si vede una risposta alla volta.
-(() => {
-  const qs = [...document.querySelectorAll("[data-demo]")];
-  const answers = [...document.querySelectorAll("[data-demo-a]")];
-  qs.forEach((q) => q.addEventListener("click", () => {
-    qs.forEach((b) => b.setAttribute("aria-pressed", String(b === q)));
-    answers.forEach((a) => { a.hidden = a.dataset.demoA !== q.dataset.demo; });
-  }));
-})();
