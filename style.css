@@ -141,3 +141,21 @@ html:lang(zh) body{line-height:1.75}
 
 /* Niente parola sola sull'ultima riga dei paragrafi. */
 p, li, dd { text-wrap: pretty; }
+
+/* Link isolati (fuori dalle righe cliccabili): al passaggio del mouse una seconda linea arancione
+   più spessa si disegna da sinistra sopra la sottolineatura. Entra in 220ms, esce in 120ms. */
+@media (hover: hover) and (pointer: fine) {
+  .home-text-link:not(.home-project .home-text-link), .item-link a { position: relative; }
+  .home-text-link:not(.home-project .home-text-link)::before, .item-link a::before {
+    content: ""; position: absolute; left: 0; right: 0; height: 2px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left center; transition: transform 120ms ease-out; pointer-events: none;
+  }
+  .home-text-link:not(.home-project .home-text-link)::before { bottom: 10px; }
+  .item-link a::before { bottom: -1px; }
+  .home-text-link:not(.home-project .home-text-link):hover::before, .item-link a:hover::before {
+    transform: scaleX(1); transition-duration: 220ms; transition-timing-function: cubic-bezier(.2,.8,.2,1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-text-link::before, .item-link a::before { transition: none; }
+}

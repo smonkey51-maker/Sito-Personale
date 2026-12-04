@@ -218,6 +218,34 @@
       </div>
     </section>
   </div>
+  <section class="rag-demo" aria-labelledby="demoTitle">
+    <h2 class="lab-heading" id="demoTitle" data-i18n="demo_title">Un esempio di domanda</h2>
+    <p class="rag-demo-lead" data-i18n="demo_lead">Scegli una domanda: vedi come risponde l’assistente e quali fonti cita. Domande, risposte e fonti sono inventate e non vengono dal sistema reale.</p>
+    <div class="rag-demo-body">
+      <div class="rag-demo-qs" role="group" aria-labelledby="demoTitle">
+      <button type="button" class="rag-demo-q" data-demo="0" aria-pressed="true" aria-controls="demoA0" data-i18n="demo_q1">Il servizio di firma non risponde: cosa controllo per primo?</button>
+      <button type="button" class="rag-demo-q" data-demo="1" aria-pressed="false" aria-controls="demoA1" data-i18n="demo_q2">Chi si occupa del rinnovo delle licenze?</button>
+      <button type="button" class="rag-demo-q" data-demo="2" aria-pressed="false" aria-controls="demoA2" data-i18n="demo_q3">Come si è risolto l’ultimo blocco della posta?</button>
+      </div>
+      <div class="rag-demo-answers" aria-live="polite">
+      <div class="rag-demo-a" id="demoA0" data-demo-a="0">
+        <p data-i18n="demo_a1">Prima verifica se il problema riguarda tutti gli utenti o uno solo. Se riguarda tutti, controlla lo stato del servizio e gli avvisi aperti; se riguarda un solo utente, la causa più frequente è il certificato scaduto. Nei casi simili degli ultimi mesi il riavvio non è servito.</p>
+        <p class="rag-demo-src-label" data-i18n="demo_src_label">Fonti citate</p>
+        <ul class="rag-demo-src"><li data-i18n="demo_s1a">Procedura: verifica del servizio di firma</li><li data-i18n="demo_s1b">Ticket simile: firma non disponibile per un utente</li><li data-i18n="demo_s1c">Guida: rinnovo del certificato</li></ul>
+      </div>
+      <div class="rag-demo-a" id="demoA1" data-demo-a="1" hidden>
+        <p data-i18n="demo_a2">Il rinnovo lo gestisce l’ufficio acquisti, su richiesta del responsabile del servizio, con 60 giorni di anticipo. L’elenco delle licenze e delle scadenze è nell’inventario.</p>
+        <p class="rag-demo-src-label" data-i18n="demo_src_label">Fonti citate</p>
+        <ul class="rag-demo-src"><li data-i18n="demo_s2a">Procedura: rinnovo delle licenze</li><li data-i18n="demo_s2b">Inventario: licenze in scadenza</li></ul>
+      </div>
+      <div class="rag-demo-a" id="demoA2" data-demo-a="2" hidden>
+        <p data-i18n="demo_a3">L’ultimo blocco simile si è risolto liberando spazio sul server di posta e riavviando la coda dei messaggi. Il ticket spiega anche come evitare che si ripeta.</p>
+        <p class="rag-demo-src-label" data-i18n="demo_src_label">Fonti citate</p>
+        <ul class="rag-demo-src"><li data-i18n="demo_s3a">Ticket simile: posta bloccata in uscita</li><li data-i18n="demo_s3b">Documento: limiti di spazio della posta</li></ul>
+      </div>
+      </div>
+    </div>
+  </section>
   <section class="glossary" aria-labelledby="glossaryTitle">
     <h2 class="lab-heading" id="glossaryTitle" data-i18n="gl_title">Parole tecniche</h2>
     <dl class="glossary-list">

@@ -189,3 +189,12 @@ body[data-page="home"] .colophon{padding-bottom:24px}
  .stats-anim .home-stats-list li{transform:translateY(12px)}
  .stats-anim .home-stats-list.is-in li{transform:none;transition:opacity 240ms ease-out,transform 240ms cubic-bezier(.2,.8,.2,1)}
 }
+/* Titolo della hero: scendendo con la pagina si alleggerisce e arretra un poco, legato allo scroll reale
+   (nessun tempo, nessun dirottamento). Solo dove il browser lo supporta e senza movimento ridotto. */
+@supports (animation-timeline: scroll()) {
+ @media(prefers-reduced-motion:no-preference){
+  .hero-intro p:first-child{animation:hero-recede linear both;animation-timeline:scroll(root);animation-range:0 70vh;transform-origin:50% 100%}
+  @keyframes hero-recede{to{opacity:.35;transform:translateY(-16px) scale(.95)}}
+ }
+}
+@media(min-width:901px){.hero-intro p:first-child{transform-origin:0 100%}}

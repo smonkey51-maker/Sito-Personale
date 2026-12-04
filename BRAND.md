@@ -227,3 +227,10 @@ Fino al 15 novembre 2026 la home su mobile si apriva con una prima schermata a t
   - Numeri sotto il ritratto: entrano una sola volta quando arrivano a schermo (IntersectionObserver), sfalsati di 50ms, 240ms; con movimento ridotto solo opacità.
   - AVIF (stesso giorno, richiesta di Nicolò): ritratto della home (con trasparenza, canale alfa codificato come flusso separato), foto Instagram e skyline di Padova in AVIF, con il WebP come riserva (`<picture>` e `image-set()`). Risparmio tra il 20 e il 40% a qualità equivalente. Nessuna luce dietro il ritratto (scelta di Nicolò).
 - Percorso senza linee (4 dicembre 2026, scelta di Nicolò): tolte le linee sottili tra le esperienze, la separazione è data solo dallo spazio. Lo stacco prima di "Fuori dal lavoro" è stato allargato (72–120px) perché resti più ampio di quello tra le voci.
+- Seconda tornata di modernizzazione (4 dicembre 2026, scelta di Nicolò, esclusa la barra di avanzamento nelle Note):
+  - Vetro dei bottoni: il riflesso segue il puntatore sopra il bottone (luce dalla direzione del mouse), solo con mouse e senza movimento ridotto; si ridisegna solo il vetro, non lo sfondo. Corretto anche un difetto: al passaggio del mouse la regola del bottone arancione azzerava le dimensioni dello sfondo e il vetro appariva tagliato.
+  - Percorso e Progetti da 1100px: titolo e introduzione agganciati a sinistra, voci in una colonna a destra.
+  - Link isolati (non nelle righe cliccabili): al passaggio del mouse una linea arancione di 2px si disegna da sinistra (220ms, uscita 120ms, solo transform).
+  - Titolo della hero legato allo scroll: scendendo arretra (scala .95, -16px) e si alleggerisce (opacità .35) entro 70vh; solo dove `animation-timeline` è supportato e senza movimento ridotto.
+  - Pagina RAG, "Un esempio di domanda": tre domande d’esempio, risposta e fonti citate, dichiarate come inventate. Testi in italiano, inglese e cinese.
+  - Pagina 404: titolo "Questa pagina è andata in ferie", sottotitolo "Non ha avvisato nessuno, ma il bello del sito è ancora qui.", bottone di vetro "Torna alla home". Tolto l’elenco di link con le linee.
