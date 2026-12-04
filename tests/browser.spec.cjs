@@ -132,8 +132,9 @@ for(const viewport of sizes){
    await page.goto('/');
    await expect(page.locator('.home-proof')).toHaveCount(0);
    await expect(page.locator('.home-areas')).toHaveCount(1);
-   await expect(page.locator('.home-areas .home-project')).toHaveCount(4);
-   await expect(page.locator('.home-areas .home-project h3')).toHaveText(['Consulenza AI','Sistemi AI','Formazione','Governance']);
+   await expect(page.locator('.home-areas .home-project')).toHaveCount(3);
+   await expect(page.locator('.home-areas .home-project h3')).toHaveText(['Consulenza AI','Sistemi AI','Governance']);
+   await expect(page.locator('.home-training h2')).toHaveText('Formazione');
    await expect(page.locator('.home-project a[href="rag-aziendale.html"]')).toBeVisible();
    await expect(page.locator('.home-project a[href="ai-in-locale.html"]')).toBeVisible();
    await expect(page.locator('.home-services')).toHaveCount(0);
