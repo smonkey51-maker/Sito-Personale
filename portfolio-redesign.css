@@ -132,5 +132,5 @@ main.editorial-content{padding-bottom:0}
 /* Bottone con bordo di vetro (glass-button.js): la tela sta dietro l'etichetta, il colore pieno resta come ripiego. */
 .cta-glass{position:relative;isolation:isolate;overflow:hidden;border-radius:999px}
 .cta-glass canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.cta-glass.is-glass{background:transparent}
+.cta-glass.is-glass{background:transparent;color:var(--ink)}
 @media(hover:hover) and (pointer:fine){.cta-glass.is-glass:hover{background:transparent}}
