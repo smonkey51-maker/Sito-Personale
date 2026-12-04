@@ -241,3 +241,9 @@ body[data-page="home"] .colophon{padding-bottom:24px}
  .list-anim .home-project-list > *,.list-anim .home-how-steps > *{transform:translateY(12px)}
  .list-anim .is-in > *{transform:none;transition:opacity 240ms ease-out,transform 240ms cubic-bezier(.2,.8,.2,1)}
 }
+
+/* Foto dagli eventi: sotto l'elenco, a larghezza contenuta, con gli angoli come i pulsanti. */
+.home-recog-photo{margin:clamp(48px,6vw,80px) 0 0;max-width:22rem}
+.home-recog-photo img{display:block;width:100%;height:auto;border-radius:28px;background:color-mix(in srgb,var(--bg) 12%,var(--ink))}
+.home-recog-photo figcaption{margin-top:14px;font-size:var(--t1);line-height:1.5;color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+@media(min-width:1100px){.home-recog > .wrap > .home-recog-photo{grid-column:2;grid-row:2}}

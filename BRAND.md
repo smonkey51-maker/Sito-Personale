@@ -267,3 +267,4 @@ Fino al 15 novembre 2026 la home su mobile si apriva con una prima schermata a t
 - 4 dicembre 2026 (scelta di Nicolò): nel testo dell'evento «storie, macchine e negoziazione» diventa «AI, storytelling e negoziazione».
 - 4 dicembre 2026 (scelta di Nicolò): le voci di «Dove lavoriamo insieme» non vanno più a zig zag (risultava disordinato); titolo fisso e colonne affiancate solo da 1100px.
 - 4 dicembre 2026 (scelta di Nicolò): home più viva ma ordinata. Le voci degli elenchi (riconoscimenti, aree, note, come lavoro) entrano una sola volta quando la sezione arriva a schermo, sfalsate di 50ms, con solo opacità e transform (con movimento ridotto solo opacità). Le due note piccole sono allineate in alto.
+- 4 dicembre 2026 (scelta di Nicolò): prima foto nella sezione degli interventi, in ufficio prima della presentazione a clienti esterni. Didascalia IT/EN/ZH.
