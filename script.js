@@ -1034,3 +1034,17 @@
   }, { threshold: 0.3 });
   io.observe(list);
 })();
+
+// Elenchi della home: le voci entrano una sola volta quando la sezione arriva a schermo,
+// sfalsate di 50ms (solo opacità e un piccolo scarto verticale; con movimento ridotto solo opacità).
+(function () {
+  var lists = document.querySelectorAll(".home-recog .home-project-list, .home-areas .home-project-list, .home-notes .home-project-list, .home-how-steps");
+  if (!lists.length || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("list-anim");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  lists.forEach(function (l) { io.observe(l); });
+})();
