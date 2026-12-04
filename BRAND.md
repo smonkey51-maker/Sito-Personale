@@ -237,3 +237,4 @@ Fino al 15 novembre 2026 la home su mobile si apriva con una prima schermata a t
 - Tolto l’esempio di domande nella pagina RAG (4 dicembre 2026, scelta di Nicolò), con testi, script e stili.
 - Tolte le linee nella pagina RAG (sopra "Stato" e "Chi lo usa") e tra le voci della privacy; al loro posto spazio (4 dicembre 2026).
 - Bottone di vetro più robusto (4 dicembre 2026): resta pieno se il sistema chiede meno trasparenza o se la scheda grafica si resetta; test nel browser su forma, bordo illuminato e i due ripieghi.
+- Voce Bologna Business School (4 dicembre 2026, Nicolò è stato invitato): titolo "Invitato" al posto di "Partecipante", EN "Invited guest", ZH 受邀嘉宾; testo invariato.
