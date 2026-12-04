@@ -254,3 +254,43 @@ test.describe('contact form',()=>{
   expect(sent.website).toBe('');
  });
 });
+
+// Bottone di vetro (glass-button.js): forma, ripiego senza trasparenza e dopo un reset della scheda grafica.
+test.describe('glass button',()=>{
+ const cta='#heroIntro .cta-button';
+ test('draws a transparent pill with a lit rim',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator(cta)).toHaveClass(/is-glass/);
+  const px=await page.locator(cta).evaluate(async el=>{
+   const src=getComputedStyle(el).backgroundImage.slice(5,-2);
+   const img=new Image();img.src=src;await img.decode();
+   const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+   const x=c.getContext('2d');x.drawImage(img,0,0);
+   const at=(u,v)=>Array.from(x.getImageData(Math.round(u*(img.width-1)),Math.round(v*(img.height-1)),1,1).data);
+   return {corner:at(0,0),center:at(.5,.5),rim:at(.5,.03)};
+  });
+  expect(px.corner[3]).toBe(0);
+  expect(px.center[3]).toBe(255);
+  expect(px.rim[0]+px.rim[1]+px.rim[2]).toBeGreaterThan(px.center[0]+px.center[1]+px.center[2]);
+ });
+ test('stays a plain button when the system asks for less transparency',async({page})=>{
+  await page.addInitScript(()=>{
+   const mm=window.matchMedia.bind(window);
+   window.matchMedia=q=>/reduced-transparency/.test(q)?{matches:true,media:q,addEventListener(){},removeEventListener(){}}:mm(q);
+  });
+  await page.goto('/');
+  await expect(page.locator(cta)).toBeVisible();
+  await expect(page.locator(cta)).not.toHaveClass(/cta-glass/);
+ });
+ test('falls back to the plain button when the GPU context is lost',async({page})=>{
+  await page.addInitScript(()=>{
+   const get=HTMLCanvasElement.prototype.getContext;window.__gl=[];
+   HTMLCanvasElement.prototype.getContext=function(t,o){const c=get.call(this,t,o);if(t==='webgl2'&&c)window.__gl.push(c);return c;};
+  });
+  await page.goto('/');
+  await expect(page.locator(cta)).toHaveClass(/is-glass/);
+  await page.evaluate(()=>window.__gl.forEach(g=>g.getExtension('WEBGL_lose_context').loseContext()));
+  await expect(page.locator(cta)).not.toHaveClass(/is-glass/);
+  expect(await page.locator(cta).evaluate(el=>getComputedStyle(el).backgroundImage)).toBe('none');
+ });
+});

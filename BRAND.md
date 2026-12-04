@@ -235,3 +235,5 @@ Fino al 15 novembre 2026 la home su mobile si apriva con una prima schermata a t
   - Pagina RAG, "Un esempio di domanda": tre domande d’esempio, risposta e fonti citate, dichiarate come inventate. Testi in italiano, inglese e cinese.
   - Pagina 404: titolo "Questa pagina è andata in ferie", sottotitolo "Non ha avvisato nessuno, ma il bello del sito è ancora qui.", bottone di vetro "Torna alla home". Tolto l’elenco di link con le linee.
 - Tolto l’esempio di domande nella pagina RAG (4 dicembre 2026, scelta di Nicolò), con testi, script e stili.
+- Tolte le linee nella pagina RAG (sopra "Stato" e "Chi lo usa") e tra le voci della privacy; al loro posto spazio (4 dicembre 2026).
+- Bottone di vetro più robusto (4 dicembre 2026): resta pieno se il sistema chiede meno trasparenza o se la scheda grafica si resetta; test nel browser su forma, bordo illuminato e i due ripieghi.
