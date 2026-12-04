@@ -26,16 +26,16 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .hero{position:relative;padding:0;overflow:hidden;background:var(--bg)}
 .hero-inner{position:static;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100svh - 96px);padding-block:clamp(24px,5vw,72px) 0}
 .hero-overlay{width:100%;max-width:none;padding:0}
-.hero-intro{position:relative;z-index:1}
+.hero-intro p{position:relative;z-index:1}
 .hero-intro{display:flex;flex-direction:column;align-items:center;margin:0;font-size:var(--t2);line-height:1.45;max-width:none}
 .hero-intro p{margin:0;max-width:none}
 .hero-intro p:first-child{font-family:var(--serif);font-weight:600;font-size:var(--t5);line-height:1.03;letter-spacing:-0.025em;max-width:11.5em;margin:0 auto 28px;color:var(--ink);text-wrap:balance}
 .hero-intro p:nth-child(2){font-size:var(--t2);line-height:1.45;color:var(--ink-soft);max-width:30em;margin:0 auto 36px}
 :lang(zh-Hans) .hero-intro p:first-child{font-size:clamp(2rem,5vw,4.5rem)}
 .hero-intro strong{font-weight:500;color:inherit}
-/* Firma: su telefono e tablet sta in fondo all'apertura, sotto la foto; da 901 px sotto il bottone. */
-.hero-signature{position:absolute;left:0;right:0;bottom:clamp(16px,3svh,28px);z-index:1;margin:0;text-align:center;font-family:var(--signature);font-weight:400;font-size:clamp(2.5rem,11vw,3.5rem);line-height:1.25;color:var(--accent);white-space:nowrap}
-@media(min-width:901px){.hero-signature{position:relative;inset:auto;margin:clamp(28px,4vw,48px) 0 0;text-align:left;font-size:clamp(4rem,6vw,5.5rem);-webkit-text-stroke:.35px currentColor}}
+/* Firma: su telefono e tablet sta in fondo all'apertura, sotto la foto; da 901 px sopra il bottone. */
+.hero-intro .hero-signature{position:absolute;left:0;right:0;bottom:clamp(32px,9svh,80px);z-index:1;margin:0;text-align:center;font-family:var(--signature);font-weight:400;font-size:clamp(3rem,13vw,4.5rem);line-height:1.25;color:var(--accent);white-space:nowrap}
+@media(min-width:901px){.hero-intro .hero-signature{position:relative;inset:auto;margin:-8px 0 clamp(24px,3vw,36px);text-align:left;font-size:clamp(4.5rem,6vw,6rem);-webkit-text-stroke:.35px currentColor}}
 .hero-intro .cta-button{min-height:52px;padding:12px 28px;font-size:var(--t1);text-align:center}
 /* La foto è lo sfondo dell'apertura: sul telefono occupa la parte bassa a tutta larghezza, da 901 px il lato destro. Le sfumature la fondono con il nero della pagina. */
 .hero-photo-frame{position:absolute;left:0;right:0;bottom:15%;height:64%;overflow:hidden;pointer-events:none}

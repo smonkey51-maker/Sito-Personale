@@ -928,6 +928,8 @@
 
   /* ---- paragrafo di presentazione nella home ---- */
   var introEl = document.getElementById("heroIntro");
+  /* La firma sta nel blocco di presentazione, tra il sottotitolo e il bottone: la si tiene da parte e la si rimette dopo il rendering. */
+  var signatureEl = introEl ? introEl.querySelector(".hero-signature") : null;
   function renderIntro(){
     if(!introEl) return;
     introEl.textContent = "";
@@ -956,6 +958,7 @@
       });
       introEl.appendChild(para);
     });
+    if(signatureEl && introEl.children.length > 2) introEl.insertBefore(signatureEl, introEl.children[2]);
   }
 
   /* ---- lingua ---- */
