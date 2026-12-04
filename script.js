@@ -151,7 +151,7 @@
       hero_intro:[
         [{t:"Conosco persone, parlo di cose, le faccio."}],
         [{t:"Informatico per PA e imprese, racconto l’AI e la porto nei processi aziendali."}],
-        [{t:"Conosciamoci con un caffè",href:"contatti.html",cta:true}]
+        [{t:"Prendiamoci un caffè",href:"contatti.html",cta:true}]
       ],
       stats_label:"In numeri",
       stat1_v:"36",
