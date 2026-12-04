@@ -38,7 +38,7 @@ body[data-page="home"] .site-name{font-size:2rem}
 @media(min-width:901px){.hero-signature{display:block;font-size:clamp(4rem,6vw,5.5rem);-webkit-text-stroke:.35px currentColor}body[data-page="home"] .site-name{display:none!important}}
 .hero-intro .cta-button{min-height:52px;padding:12px 28px;font-size:var(--t1);text-align:center}
 /* La foto è lo sfondo dell'apertura: sul telefono occupa la parte bassa a tutta larghezza, da 901 px il lato destro. Le sfumature la fondono con il nero della pagina. */
-.hero-photo-frame{position:absolute;left:0;right:0;bottom:0;height:62%;overflow:hidden;pointer-events:none}
+.hero-photo-frame{position:absolute;left:0;right:0;bottom:6%;height:68%;overflow:hidden;pointer-events:none}
 .hero-portrait{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:67% 50%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%,#000 76%,transparent 100%)}
 
 /* Desktop: testo a sinistra, foto di sfondo a destra che sfuma verso il testo. */
@@ -48,7 +48,7 @@ body[data-page="home"] .site-name{font-size:2rem}
  .hero-intro{align-items:flex-start}
  .hero-intro p:first-child{font-size:clamp(2.5rem,4.2vw,3.75rem)}
  .hero-intro p:first-child,.hero-intro p:nth-child(2){margin-inline:0}
- .hero-photo-frame{left:30%;height:100%}
+ .hero-photo-frame{left:30%;bottom:0;height:100%}
  .hero-portrait{object-position:50% 40%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 38%),linear-gradient(to bottom,transparent 0,#000 14%,#000 72%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 38%),linear-gradient(to bottom,transparent 0,#000 14%,#000 72%,transparent 100%);mask-composite:intersect}
 }
 
