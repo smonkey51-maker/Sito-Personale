@@ -175,7 +175,7 @@ for(const viewport of sizes){
    await expect(page.locator('#heroIntro')).not.toContainText('Ho il vizio');
    await expect(page.locator('#heroIntro')).not.toContainText('InfoCamere');
    await expect(page.locator('#hero-name')).toHaveText('Nicolò Forcolin');
-   await expect(page.locator('#collabTitle')).toHaveText('Disponibile per progetti AI con PA e imprese.');
+   await expect(page.locator('#collabTitle')).toHaveText('Disponibile per progetti AI con PA e imprese');
    await expect(page.locator('.colophon a[href*="linkedin"]')).toHaveCount(1);
    await pickLang(page,'en');
    await expect(page.locator('#heroIntro')).toContainText('IT specialist for public administrations and companies');
