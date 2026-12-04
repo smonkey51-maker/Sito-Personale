@@ -25,9 +25,9 @@ body[data-page="home"] .site-name{font-size:2rem}
 .hero-signature{display:none}
 
 /* Apertura: titolo grande al centro, invito, ritratto che sfuma verso la sezione successiva. */
-.hero{position:relative;padding:0;background:var(--bg)}
+.hero{position:relative;padding:0;overflow:hidden;background:var(--bg)}
 .hero-inner{position:static;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100svh - 96px);padding-block:clamp(24px,5vw,72px) 0}
-.hero-overlay{width:100%;max-width:none;padding:0}
+.hero-overlay{position:relative;z-index:1;width:100%;max-width:none;padding:0}
 .hero-intro{display:flex;flex-direction:column;align-items:center;margin:0;font-size:var(--t2);line-height:1.45;max-width:none}
 .hero-intro p{margin:0;max-width:none}
 .hero-intro p:first-child{font-family:var(--serif);font-weight:600;font-size:var(--t5);line-height:1.03;letter-spacing:-0.025em;max-width:11.5em;margin:0 auto 28px;color:var(--ink);text-wrap:balance}
@@ -37,18 +37,19 @@ body[data-page="home"] .site-name{font-size:2rem}
 .hero-signature{margin:clamp(28px,4vw,48px) 0 0;font-family:var(--signature);font-weight:400;font-size:clamp(2.5rem,11vw,3.5rem);line-height:1.25;color:var(--accent);white-space:nowrap}
 @media(min-width:901px){.hero-signature{display:block;font-size:clamp(4rem,6vw,5.5rem);-webkit-text-stroke:.35px currentColor}body[data-page="home"] .site-name{display:none!important}}
 .hero-intro .cta-button{min-height:52px;padding:12px 28px;font-size:var(--t1);text-align:center}
-.hero-photo-frame{position:relative;flex:1 1 auto;width:min(540px,86vw);min-height:300px;margin-top:clamp(40px,5vw,64px);overflow:hidden;pointer-events:none}
-.hero-portrait{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%),linear-gradient(to right,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 62%,transparent 100%),linear-gradient(to right,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+/* La foto è lo sfondo dell'apertura: sul telefono occupa la parte bassa a tutta larghezza, da 901 px il lato destro. Le sfumature la fondono con il nero della pagina. */
+.hero-photo-frame{position:absolute;left:0;right:0;bottom:0;height:62%;overflow:hidden;pointer-events:none}
+.hero-portrait{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:67% 50%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%,#000 76%,transparent 100%)}
 
-/* Desktop: testo a sinistra e ritratto intero a destra, così la foto sta tutta nella prima schermata. */
+/* Desktop: testo a sinistra, foto di sfondo a destra che sfuma verso il testo. */
 @media(min-width:901px){
  .hero-inner{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,4vw,64px);align-items:end;text-align:left;height:min(calc(100svh - 279px),920px);min-height:520px;padding-block:0}
  .hero-overlay{align-self:center;padding-block:clamp(24px,4vw,64px)}
  .hero-intro{align-items:flex-start}
  .hero-intro p:first-child{font-size:clamp(2.5rem,4.2vw,3.75rem)}
  .hero-intro p:first-child,.hero-intro p:nth-child(2){margin-inline:0}
- .hero-photo-frame{width:100%;height:calc(100svh - 279px);min-height:420px;max-height:920px;margin:0;justify-self:end}
- .hero-portrait{object-position:50% 35%}
+ .hero-photo-frame{left:30%;height:100%}
+ .hero-portrait{object-position:50% 40%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 38%),linear-gradient(to bottom,transparent 0,#000 14%,#000 72%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 38%),linear-gradient(to bottom,transparent 0,#000 14%,#000 72%,transparent 100%);mask-composite:intersect}
 }
 
 /* Sezioni: spazio generoso tra l'una e l'altra, molto più piccolo all'interno. */
@@ -150,7 +151,6 @@ body[data-page="home"] .colophon{padding-bottom:24px}
  .hero-inner{min-height:calc(100svh - 68px);padding-block:20px 0}
  .hero-intro p:first-child{margin-bottom:20px}
  .hero-intro p:nth-child(2){margin-bottom:28px}
- .hero-photo-frame{min-height:260px;margin-top:36px}
  body[data-page="home"]{--t2:1.125rem;--sect:64px}
  .home-stats-list{grid-template-columns:1fr;gap:20px}
  .home-stats-list li{display:grid;grid-template-columns:4rem minmax(0,1fr);column-gap:12px;align-items:baseline}
