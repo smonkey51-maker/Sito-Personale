@@ -102,10 +102,10 @@ main.editorial-content{padding-bottom:0}
 }
 
 /* Invito a contattarmi: un solo invito per schermata, nel carattere dei titoli con sottolineatura arancione. */
-.cta-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:1rem;font-weight:500;text-decoration:none;transition:transform 120ms ease-out,background-color 120ms ease-out}
+.cta-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:#2E2E30;background:color-mix(in srgb,var(--ink) 16%,var(--bg));color:var(--ink);font-family:var(--sans);font-size:1rem;font-weight:500;text-decoration:none;transition:transform 120ms ease-out,background-color 120ms ease-out}
 .cta-button:active{transform:scale(.97)}
 .cta-button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media(hover:hover) and (pointer:fine){.cta-button:hover{background:var(--accent-hover)}}
+@media(hover:hover) and (pointer:fine){.cta-button:hover{background:#3A3A3C;background:color-mix(in srgb,var(--ink) 22%,var(--bg))}}
 @media(prefers-reduced-motion:reduce){.cta-button{transition:background-color 120ms ease-out}.cta-button:active{transform:none}}
 .page-cta{margin-top:clamp(72px,9vw,120px)}
 .page-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
