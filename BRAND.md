@@ -225,4 +225,4 @@ Fino al 15 novembre 2026 la home su mobile si apriva con una prima schermata a t
   - Home, "Note": indice a una colonna, titolo sopra e sintesi sotto, per distinguersi dalle righe a due colonne e dai tre passi di "Come lavoro".
   - Righe con un link (aree e note): tutta la riga porta alla pagina; al passaggio del mouse il link diventa arancione.
   - Numeri sotto il ritratto: entrano una sola volta quando arrivano a schermo (IntersectionObserver), sfalsati di 50ms, 240ms; con movimento ridotto solo opacità.
-  - AVIF provato e scartato: il ritratto ha lo sfondo trasparente e gli strumenti disponibili non scrivono AVIF con trasparenza; le foto Instagram non guadagnavano peso. Restano in WebP.
+  - AVIF (stesso giorno, richiesta di Nicolò): ritratto della home (con trasparenza, canale alfa codificato come flusso separato), foto Instagram e skyline di Padova in AVIF, con il WebP come riserva (`<picture>` e `image-set()`). Risparmio tra il 20 e il 40% a qualità equivalente. Nessuna luce dietro il ritratto (scelta di Nicolò).
