@@ -270,3 +270,4 @@ Fino al 15 novembre 2026 la home su mobile si apriva con una prima schermata a t
 - 4 dicembre 2026 (scelta di Nicolò): prima foto nella sezione degli interventi, in ufficio prima della presentazione a clienti esterni. Didascalia IT/EN/ZH.
 - 4 dicembre 2026 (scelta di Nicolò): seconda foto nella sezione degli interventi, da Social Ambassador alla giornata contro la violenza sulle donne (25 novembre 2026). Didascalia IT/EN/ZH.
 - 4 dicembre 2026 (scelta di Nicolò): terza foto nella sezione degli interventi, evento Italia Viva a Firenze (2–4 ottobre 2026, gruppo Meritare l'Europa), con Maria Elena Boschi come indicato da Nicolò. Le due foto verticali stanno affiancate sotto quella larga. Didascalia IT/EN/ZH.
+- 4 dicembre 2026 (scelta di Nicolò): la voce «Relatore» specifica InfoCamere: «Incontri interni a InfoCamere sull’AI, per condividere l’esperienza sul campo.»
