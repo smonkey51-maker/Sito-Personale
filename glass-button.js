@@ -4,7 +4,8 @@
 // trasparenza, resta il bottone pieno di prima. Si disegna solo quando
 // qualcosa cambia (misure, hover, puntatore sopra il bottone), mai in ciclo.
 (function () {
-  var SEL = 'a.cta-button, button.cta-button, .home-text-link, .home-collab-text a, .home-email a, body[data-page="home"] .footer-note a';
+  // Tutti i link di testo, tranne le email e le tessere delle foto.
+  var SEL = 'a.cta-button, button.cta-button, .home-text-link, .home-collab-text a, .footer-note a, .page-back, .page-block-body a, .item-title a, .nf-contact, .contact-note a, .contact-alt a, .nt-sources a';
 
   var VS = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}';
   var FS = '#version 300 es\nprecision highp float;\n' +
@@ -84,7 +85,8 @@
     return true;
   }
   function setup(btn) {
-    if (btn.classList.contains('cta-glass')) return;
+    if (btn.classList.contains('cta-glass') || btn.classList.contains('ig-tile')) return;
+    if (/^mailto:/i.test(btn.getAttribute('href') || '')) return;
     if (window.matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
     if (!shared()) return;
     var tex = gl.createTexture();
