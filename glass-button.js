@@ -1,6 +1,7 @@
 // Bottoni principali di vetro liquido: uno shader WebGL2 per bottone, con forma e profondità
 // proporzionate alla sua altezza. Il vetro è trasparente e dietro ha il fondo della pagina.
-// Senza WebGL2 resta il bottone pieno di prima. Si disegna solo quando
+// Senza WebGL2, se la scheda grafica si resetta o se il sistema chiede meno
+// trasparenza, resta il bottone pieno di prima. Si disegna solo quando
 // qualcosa cambia (misure, hover, puntatore sopra il bottone), mai in ciclo.
 (function () {
   var SEL = 'a.cta-button, button.cta-button';
@@ -49,6 +50,7 @@
   }
   function setup(btn) {
     if (btn.classList.contains('cta-glass')) return;
+    if (window.matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
     var cv = document.createElement('canvas');
     var gl = cv.getContext('webgl2', { antialias: false });
     if (!gl) return;
@@ -74,13 +76,22 @@
     var tex = gl.createTexture();
     var src = document.createElement('canvas');
     var hovered = false;
-    var LX = -0.6, LY = 0.8, lx = LX, ly = LY, w = 0, h = 0, raf = 0;
+    var LX = -0.6, LY = 0.8, lx = LX, ly = LY, w = 0, h = 0, raf = 0, lost = false;
+
+    // Scheda grafica resettata (succede sui telefoni con la scheda in background): un nuovo
+    // disegno uscirebbe vuoto, quindi si torna al bottone pieno e non si ridisegna più.
+    cv.addEventListener('webglcontextlost', function () {
+      lost = true;
+      btn.style.backgroundImage = '';
+      btn.classList.remove('is-glass');
+    });
 
     // Il vetro è lo sfondo del bottone, non un figlio: cambiando lingua il testo viene riscritto
     // e un figlio sparirebbe, lo sfondo resta.
     btn.classList.add('cta-glass');
 
     function draw() {
+      if (lost) return;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = Math.round(btn.offsetWidth * dpr); h = Math.round(btn.offsetHeight * dpr);
       if (!w || !h) return;
@@ -106,7 +117,7 @@
 
     // Solo la luce: lo sfondo è già caricato, si ridisegna il vetro.
     function render() {
-      if (!w || !h) return;
+      if (lost || !w || !h) return;
       var mar = Math.round(h * 0.6), tw = w + 2 * mar, th = h + 2 * mar;
       gl.viewport(0, 0, w, h);
       gl.clearColor(0, 0, 0, 0);
