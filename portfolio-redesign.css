@@ -133,4 +133,4 @@ main.editorial-content{padding-bottom:0}
 /* Bottone di vetro (glass-button.js): il disegno è lo sfondo del bottone, il colore pieno resta come ripiego. */
 .cta-glass{border-radius:999px;background-size:100% 100%;background-repeat:no-repeat}
 .cta-glass.is-glass{background-color:transparent;color:var(--ink)}
-@media(hover:hover) and (pointer:fine){.cta-glass.is-glass:hover{background-color:transparent}}
+@media(hover:hover) and (pointer:fine){.cta-glass.is-glass:hover{background-color:transparent;background-size:100% 100%;background-repeat:no-repeat}}

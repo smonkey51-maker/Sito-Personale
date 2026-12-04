@@ -1,13 +1,13 @@
 // Bottoni principali di vetro liquido: uno shader WebGL2 per bottone, con forma e profondità
 // proporzionate alla sua altezza. Il vetro è trasparente e dietro ha il fondo della pagina.
 // Senza WebGL2 resta il bottone pieno di prima. Si disegna solo quando
-// qualcosa cambia (misure, hover), mai in ciclo.
+// qualcosa cambia (misure, hover, puntatore sopra il bottone), mai in ciclo.
 (function () {
   var SEL = 'a.cta-button, button.cta-button';
 
   var VS = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}';
   var FS = '#version 300 es\nprecision highp float;\n' +
-    'uniform sampler2D bg; uniform vec2 box, tex; uniform float mar, r, bevel, thick, ior, disp, frost, veil;\n' +
+    'uniform sampler2D bg; uniform vec2 box, tex; uniform float mar, r, bevel, thick, ior, disp, frost, veil; uniform vec2 lp;\n' +
     'out vec4 o;\n' +
     'float sd(vec2 p){vec2 q=abs(p)-box*.5+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}\n' +
     'vec3 tap(vec2 px,float lod){vec2 s=exp2(lod)/tex;vec2 uv=px/tex;\n' +
@@ -28,9 +28,9 @@
     ' col=mix(vec3(L),col,1.35); col=mix(col,vec3(1.),veil);\n' +
     ' float F0=pow((ior-1.)/(ior+1.),2.); float F=F0+(1.-F0)*pow(1.-n.z,5.);\n' +
     ' col+=F*.85;\n' +
-    ' float band=pow(u,7.); float f=dot(g,normalize(vec2(-.6,.8)));\n' +
+    ' float band=pow(u,7.); float f=dot(g,lp);\n' +
     ' col+=band*(max(f,0.)*.6+max(-f,0.)*.22);\n' +
-    ' vec3 H=normalize(normalize(vec3(-.5,.7,.9))+vec3(0.,0.,1.));\n' +
+    ' vec3 H=normalize(normalize(vec3(lp*.86,.9))+vec3(0.,0.,1.));\n' +
     ' col+=pow(max(dot(n,H),0.),80.)*.8;\n' +
     ' float cov=clamp(.5-d,0.,1.);\n' +
     ' o=vec4(clamp(col,0.,1.)*cov,cov);\n' +
@@ -70,10 +70,11 @@
     gl.useProgram(prog);
     gl.bindVertexArray(gl.createVertexArray());
     var U = {};
-    ['bg', 'box', 'tex', 'mar', 'r', 'bevel', 'thick', 'ior', 'disp', 'frost', 'veil'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    ['bg', 'box', 'tex', 'mar', 'r', 'bevel', 'thick', 'ior', 'disp', 'frost', 'veil', 'lp'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     var tex = gl.createTexture();
     var src = document.createElement('canvas');
     var hovered = false;
+    var LX = -0.6, LY = 0.8, lx = LX, ly = LY, w = 0, h = 0, raf = 0;
 
     // Il vetro è lo sfondo del bottone, non un figlio: cambiando lingua il testo viene riscritto
     // e un figlio sparirebbe, lo sfondo resta.
@@ -81,7 +82,7 @@
 
     function draw() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var w = Math.round(btn.offsetWidth * dpr), h = Math.round(btn.offsetHeight * dpr);
+      w = Math.round(btn.offsetWidth * dpr); h = Math.round(btn.offsetHeight * dpr);
       if (!w || !h) return;
       var mar = Math.round(h * 0.6), tw = w + 2 * mar, th = h + 2 * mar;
       cv.width = w; cv.height = h;
@@ -100,7 +101,13 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      render();
+    }
 
+    // Solo la luce: lo sfondo è già caricato, si ridisegna il vetro.
+    function render() {
+      if (!w || !h) return;
+      var mar = Math.round(h * 0.6), tw = w + 2 * mar, th = h + 2 * mar;
       gl.viewport(0, 0, w, h);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -115,6 +122,7 @@
       gl.uniform1f(U.disp, 0.035);
       gl.uniform1f(U.frost, 0.6);
       gl.uniform1f(U.veil, hovered ? 0.2 : 0.12);
+      gl.uniform2f(U.lp, lx, ly);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       btn.style.backgroundImage = 'url(' + cv.toDataURL('image/png') + ')';
       btn.classList.add('is-glass');
@@ -123,8 +131,20 @@
     if (window.ResizeObserver) new ResizeObserver(draw).observe(btn);
     window.addEventListener('resize', draw);
     if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
-      btn.addEventListener('pointerenter', function () { hovered = true; draw(); });
-      btn.addEventListener('pointerleave', function () { hovered = false; draw(); });
+      btn.addEventListener('pointerenter', function () { hovered = true; render(); });
+      btn.addEventListener('pointerleave', function () { hovered = false; lx = LX; ly = LY; render(); });
+      // La luce viene da dove sta il puntatore: il riflesso si sposta sul bordo più vicino.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        btn.addEventListener('pointermove', function (ev) {
+          var b = btn.getBoundingClientRect();
+          var dx = (ev.clientX - (b.left + b.width / 2)) / (b.width / 2);
+          var dy = -(ev.clientY - (b.top + b.height / 2)) / (b.height / 2);
+          var l = Math.hypot(dx, dy);
+          if (l < 0.05) return;
+          lx = dx / l; ly = dy / l;
+          if (!raf) raf = requestAnimationFrame(function () { raf = 0; render(); });
+        });
+      }
     }
     draw();
   }
