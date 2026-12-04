@@ -50,7 +50,7 @@
     return 'rgb(14,14,15)';
   }
   // Un solo contesto WebGL per tutti i bottoni: i browser ne concedono pochi per pagina.
-  var cv, gl, prog, U, lostAll = false, sharedTried = false;
+  var cv, gl, prog, U, lostAll = false, sharedTried = false, epoch = 0, redraws = [];
   function shared() {
     if (lostAll) return false;
     if (sharedTried) return !!gl;
@@ -76,11 +76,16 @@
     gl.bindVertexArray(gl.createVertexArray());
     U = {};
     ['bg', 'box', 'tex', 'mar', 'r', 'bevel', 'thick', 'ior', 'disp', 'frost', 'veil', 'lp'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
-    // Scheda grafica resettata (succede sui telefoni con la scheda in background): un nuovo
-    // disegno uscirebbe vuoto, quindi si torna ai bottoni pieni e non si ridisegna più.
-    cv.addEventListener('webglcontextlost', function () {
+    // Scheda grafica resettata (succede sui telefoni con la scheda in background): le immagini già
+    // disegnate restano, si smette di ridisegnare. Al ritorno si crea un contesto nuovo e si ridisegna tutto,
+    // così nessun bottone resta arancione di ripiego.
+    cv.addEventListener('webglcontextlost', function (ev) {
+      ev.preventDefault();
       lostAll = true;
-      document.querySelectorAll('.cta-glass').forEach(function (b) { b.style.backgroundImage = ''; b.classList.remove('is-glass'); });
+    });
+    cv.addEventListener('webglcontextrestored', function () {
+      lostAll = false; sharedTried = false; gl = null; epoch++;
+      if (shared()) { scan(); redraws.forEach(function (f) { f(); }); }
     });
     return true;
   }
@@ -93,7 +98,7 @@
     if (btn.classList.contains('cta-glass') || btn.classList.contains('ig-tile')) return;
     if (window.matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
     if (!shared()) return;
-    var tex = gl.createTexture();
+    var tex = null, texEpoch = -1;
     var src = document.createElement('canvas');
     var hovered = false;
     var LX = -0.6, LY = 0.8, lx = LX, ly = LY, w = 0, h = 0, raf = 0;
@@ -103,7 +108,8 @@
     btn.classList.add('cta-glass');
 
     function draw() {
-      if (lostAll) return;
+      if (lostAll || !shared()) return;
+      if (texEpoch !== epoch) { tex = gl.createTexture(); texEpoch = epoch; }
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = Math.round(btn.offsetWidth * dpr); h = Math.round(btn.offsetHeight * dpr);
       if (!w || !h) return;
@@ -172,6 +178,7 @@
         });
       }
     }
+    redraws.push(draw);
     draw();
   }
 
