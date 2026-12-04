@@ -152,16 +152,12 @@ for(const viewport of sizes){
    await pickLang(page,'en');
    await expect(page.locator('.home-stats-list li').first()).toContainText('professionals supported');
   });
-  test('home lists who I worked with and shows the email under the numbers',async({page})=>{
+  test('home lists who I worked with and lists the FAQ answers open',async({page})=>{
    await page.goto('/');
    await expect(page.locator('.home-reach')).toContainText('InfoCamere');
-   await expect(page.locator('#homeEmail a').first()).toHaveAttribute('href','mailto:nic.forcolin@gmail.com');
-   await page.locator('.home-faq-details > summary').click();
    await expect(page.locator('.faq-list .faq-item')).toHaveCount(3);
    await expect(page.locator('.faq-list details, .faq-list summary')).toHaveCount(0);
    for(const answer of await page.locator('.faq-list .faq-item p').all()) await expect(answer).toBeVisible();
-   await page.locator('.home-faq-details > summary').click();
-   await expect(page.locator('.faq-list')).toBeHidden();
   });
   test('home hero opens with the real introduction',async({page})=>{
    await page.goto('/');
@@ -175,7 +171,6 @@ for(const viewport of sizes){
    await expect(page.locator('#heroIntro')).not.toContainText('Ho il vizio');
    await expect(page.locator('#heroIntro')).not.toContainText('InfoCamere');
    await expect(page.locator('#hero-name')).toHaveText('Nicolò Forcolin');
-   await expect(page.locator('#homeEmail a')).toHaveAttribute('href',/^mailto:/);
    await expect(page.locator('.colophon a[href*="linkedin"]')).toHaveCount(1);
    await pickLang(page,'en');
    await expect(page.locator('#heroIntro')).toContainText('IT specialist for public administrations and companies');
