@@ -110,7 +110,7 @@ assert(contact.includes('id="contactForm"') && contact.includes('action="/api/co
 assert(contact.includes('name="website"') && contact.includes('class="field-trap"'), 'Contact form honeypot missing');
 assert(contact.includes('href="privacy.html#modulo"') && read('privacy.html').includes('id="modulo"'), 'Contact page must link to the privacy section of the form (footer link)');
 for (const f of ['send', 'list', 'delete']) assert(fs.existsSync(path.join(root, 'api/contact/' + f + '.js')), 'api/contact/' + f + '.js missing');
-assert(read('index.html').includes('<a href="contatti.html" data-i18n="collab_coffee">'), 'The coffee line must link to the contact page');
+assert(read('index.html').includes('class="cta-button" href="contatti.html"') || read('index.html').includes('href="contatti.html" class="cta-button"'), 'The home coffee button must link to the contact page');
 for (const file of ['rag-aziendale.html', 'ai-in-locale.html', 'percorso.html', 'progetti.html', 'fuori-dal-lavoro.html']) {
   assert(read(file).includes('class="cta-button" href="contatti.html"'), file + ': the closing button must open the contact page');
 }
