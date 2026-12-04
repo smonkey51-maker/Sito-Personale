@@ -188,3 +188,13 @@ body[data-page="home"] .colophon{padding-bottom:24px}
  }
 }
 @media(min-width:901px){.hero-intro p:first-child{transform-origin:0 100%}}
+
+/* Link in vetro liquido (glass-button.js): ogni testo cliccabile è un bottone a pillola, senza sottolineatura.
+   Senza WebGL2 resta il link sottolineato di prima. */
+.home-text-link,.home-collab-text a,.home-email a,.footer-note a{padding-inline:22px;border-radius:999px}
+.home-collab-text a{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+.home-project .home-text-link{margin-top:16px}
+.footer-note a{display:inline-flex;align-items:center;min-height:44px}
+.home-email a{padding-inline:28px}
+@media(min-width:901px){.home-text-link{margin-left:-22px}.home-email a{margin-left:-28px}}
+.home-text-link.is-glass,.home-collab-text a.is-glass,.home-email a.is-glass,.footer-note a.is-glass{text-decoration:none}

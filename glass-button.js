@@ -4,7 +4,7 @@
 // trasparenza, resta il bottone pieno di prima. Si disegna solo quando
 // qualcosa cambia (misure, hover, puntatore sopra il bottone), mai in ciclo.
 (function () {
-  var SEL = 'a.cta-button, button.cta-button';
+  var SEL = 'a.cta-button, button.cta-button, .home-text-link, .home-collab-text a, .home-email a, body[data-page="home"] .footer-note a';
 
   var VS = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}';
   var FS = '#version 300 es\nprecision highp float;\n' +
@@ -48,12 +48,15 @@
     }
     return 'rgb(14,14,15)';
   }
-  function setup(btn) {
-    if (btn.classList.contains('cta-glass')) return;
-    if (window.matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
-    var cv = document.createElement('canvas');
-    var gl = cv.getContext('webgl2', { antialias: false });
-    if (!gl) return;
+  // Un solo contesto WebGL per tutti i bottoni: i browser ne concedono pochi per pagina.
+  var cv, gl, prog, U, lostAll = false, sharedTried = false;
+  function shared() {
+    if (lostAll) return false;
+    if (sharedTried) return !!gl;
+    sharedTried = true;
+    cv = document.createElement('canvas');
+    gl = cv.getContext('webgl2', { antialias: false });
+    if (!gl) return false;
     function sh(t, s) {
       var x = gl.createShader(t);
       gl.shaderSource(x, s);
@@ -61,42 +64,44 @@
       if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error('shader');
       return x;
     }
-    var prog;
     try {
       prog = gl.createProgram();
       gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
       gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
       gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    } catch (e) { return; }
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl = null; return false; }
+    } catch (e) { gl = null; return false; }
     gl.useProgram(prog);
     gl.bindVertexArray(gl.createVertexArray());
-    var U = {};
+    U = {};
     ['bg', 'box', 'tex', 'mar', 'r', 'bevel', 'thick', 'ior', 'disp', 'frost', 'veil', 'lp'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    // Scheda grafica resettata (succede sui telefoni con la scheda in background): un nuovo
+    // disegno uscirebbe vuoto, quindi si torna ai bottoni pieni e non si ridisegna più.
+    cv.addEventListener('webglcontextlost', function () {
+      lostAll = true;
+      document.querySelectorAll('.cta-glass').forEach(function (b) { b.style.backgroundImage = ''; b.classList.remove('is-glass'); });
+    });
+    return true;
+  }
+  function setup(btn) {
+    if (btn.classList.contains('cta-glass')) return;
+    if (window.matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+    if (!shared()) return;
     var tex = gl.createTexture();
     var src = document.createElement('canvas');
     var hovered = false;
-    var LX = -0.6, LY = 0.8, lx = LX, ly = LY, w = 0, h = 0, raf = 0, lost = false;
-
-    // Scheda grafica resettata (succede sui telefoni con la scheda in background): un nuovo
-    // disegno uscirebbe vuoto, quindi si torna al bottone pieno e non si ridisegna più.
-    cv.addEventListener('webglcontextlost', function () {
-      lost = true;
-      btn.style.backgroundImage = '';
-      btn.classList.remove('is-glass');
-    });
+    var LX = -0.6, LY = 0.8, lx = LX, ly = LY, w = 0, h = 0, raf = 0;
 
     // Il vetro è lo sfondo del bottone, non un figlio: cambiando lingua il testo viene riscritto
     // e un figlio sparirebbe, lo sfondo resta.
     btn.classList.add('cta-glass');
 
     function draw() {
-      if (lost) return;
+      if (lostAll) return;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = Math.round(btn.offsetWidth * dpr); h = Math.round(btn.offsetHeight * dpr);
       if (!w || !h) return;
       var mar = Math.round(h * 0.6), tw = w + 2 * mar, th = h + 2 * mar;
-      cv.width = w; cv.height = h;
 
       // Dietro al vetro: il fondo della pagina. Il vetro è trasparente, senza colore proprio.
       src.width = tw; src.height = th;
@@ -117,8 +122,11 @@
 
     // Solo la luce: lo sfondo è già caricato, si ridisegna il vetro.
     function render() {
-      if (lost || !w || !h) return;
+      if (lostAll || !w || !h) return;
       var mar = Math.round(h * 0.6), tw = w + 2 * mar, th = h + 2 * mar;
+      cv.width = w; cv.height = h;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.viewport(0, 0, w, h);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
