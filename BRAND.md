@@ -226,3 +226,4 @@ Fino al 15 novembre 2026 la home su mobile si apriva con una prima schermata a t
   - Righe con un link (aree e note): tutta la riga porta alla pagina; al passaggio del mouse il link diventa arancione.
   - Numeri sotto il ritratto: entrano una sola volta quando arrivano a schermo (IntersectionObserver), sfalsati di 50ms, 240ms; con movimento ridotto solo opacità.
   - AVIF (stesso giorno, richiesta di Nicolò): ritratto della home (con trasparenza, canale alfa codificato come flusso separato), foto Instagram e skyline di Padova in AVIF, con il WebP come riserva (`<picture>` e `image-set()`). Risparmio tra il 20 e il 40% a qualità equivalente. Nessuna luce dietro il ritratto (scelta di Nicolò).
+- Percorso senza linee (4 dicembre 2026, scelta di Nicolò): tolte le linee sottili tra le esperienze, la separazione è data solo dallo spazio. Lo stacco prima di "Fuori dal lavoro" è stato allargato (72–120px) perché resti più ampio di quello tra le voci.
