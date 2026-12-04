@@ -159,7 +159,7 @@
       stat2_k:"di risposte corrette sul modello AI in locale",
       stat4_v:"88%",
       stat4_k:"di tempo in meno per gestione ed analisi del problema, grazie al RAG",
-      home_clients:"Ho lavorato con InfoCamere, DABO, IdeaGrip e Assicurazioni Generali.",
+      home_clients_pre:"Ho lavorato con",
       collab_title:"Disponibile per progetti AI con PA e imprese.",
       collab_ask:"Raccontami che lavoro fate e dove perdete tempo ogni giorno.",
       faq_title:"Domande frequenti",
@@ -343,7 +343,7 @@
       note_read:"Leggi la nota",
       recog_title:"Interventi e riconoscimenti",
       rec1_t:"Invitato",
-      rec1_d:"Università di Ferrara, open lesson «AI and Beyond» su storie, macchine e negoziazione, a Rovigo il 22 dicembre 2026.",
+      rec1_d:"Partecipo come ospite all’open lesson «AI and Beyond» su storie, macchine e negoziazione, a Rovigo il 22 dicembre 2026, a cura di Filippo Martini, Faculty Member presso Bologna Business School e docente a contratto all’Università di Ferrara.",
       rec2_t:"Relatore",
       rec2_d:"Incontri interni sull’AI, per condividere l’esperienza sul campo.",
       rec3_t:"Social Ambassador",
@@ -560,7 +560,7 @@
       stat2_k:"correct answers on the local AI model",
       stat4_v:"88%",
       stat4_k:"less time to handle and analyse the problem, thanks to the RAG",
-      home_clients:"I have worked with InfoCamere, DABO, IdeaGrip and Assicurazioni Generali.",
+      home_clients_pre:"I have worked with",
       collab_title:"Open to AI projects, public and private.",
       collab_ask:"Tell me what your team does and where it loses time every day.",
       faq_title:"FAQ",
@@ -744,7 +744,7 @@
       note_read:"Read the note",
       recog_title:"Talks and recognition",
       rec1_t:"Invited guest",
-      rec1_d:"University of Ferrara, open lesson “AI and Beyond” on stories, machines and negotiation, in Rovigo on 22 December 2026.",
+      rec1_d:"I am taking part as a guest in the open lesson “AI and Beyond” on stories, machines and negotiation, in Rovigo on 22 December 2026, curated by Filippo Martini, Faculty Member at Bologna Business School and adjunct professor at the University of Ferrara.",
       rec2_t:"Speaker",
       rec2_d:"Internal sessions on AI, sharing hands-on experience.",
       rec3_t:"Social Ambassador",
@@ -1006,14 +1006,30 @@
   setLang(lang);
 })();
 
-// Numeri della home: entrano una sola volta quando arrivano a schermo, sfalsati di 50ms.
+// Numeri della home: entrano una sola volta quando arrivano a schermo, sfalsati di 50ms,
+// e contano da 0 al valore (700ms, una volta sola; con movimento ridotto restano fermi).
 (function () {
+  function countUp(list) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    list.querySelectorAll("strong").forEach(function (el) {
+      var m = /^(\d+)(.*)$/.exec(el.textContent);
+      if (!m) return;
+      var end = +m[1], suffix = m[2], start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / 700, 1);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
   var list = document.querySelector(".home-stats-list");
   if (!list || !("IntersectionObserver" in window)) return;
   document.documentElement.classList.add("stats-anim");
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) { list.classList.add("is-in"); io.disconnect(); }
+      if (e.isIntersecting) { list.classList.add("is-in"); io.disconnect(); countUp(list); }
     });
   }, { threshold: 0.3 });
   io.observe(list);
