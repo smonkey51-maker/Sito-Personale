@@ -174,7 +174,7 @@ for(const viewport of sizes){
    await expect(page.locator('#heroIntro a')).not.toHaveAttribute('target','_blank');
    await expect(page.locator('#heroIntro')).not.toContainText('Ho il vizio');
    await expect(page.locator('#heroIntro')).not.toContainText('InfoCamere');
-   await expect(page.locator('.hero-signature')).toHaveText('Nicolò Forcolin');
+   await expect(page.locator('#hero-name')).toHaveText('Nicolò Forcolin');
    await expect(page.locator('#collabTitle')).toHaveText('Disponibile per progetti AI con PA e imprese.');
    await expect(page.locator('.colophon a[href*="linkedin"]')).toHaveCount(1);
    await pickLang(page,'en');
@@ -197,10 +197,12 @@ for(const viewport of sizes){
     await expect(page.locator('.lang-toggle')).toHaveCount(0);
    });
   }
-  test('the name under the button is written in full at every width',async({page})=>{
+  test('the name is written in full at every width: in the bar on small screens, under the button on wide ones',async({page})=>{
    await page.goto('/');
-   await expect(page.locator('.hero-signature')).toBeVisible();
-   await expect(page.locator('.hero-signature')).toHaveText('Nicolò Forcolin');
+   const name=page.locator(viewport.width>900?'.hero-signature':'.site-name');
+   await expect(name).toBeVisible();
+   await expect(name).toHaveText('Nicolò Forcolin');
+   await expect(page.locator(viewport.width>900?'.site-name':'.hero-signature')).toBeHidden();
   });
   if(viewport.width<=700){
    test('on mobile the first screen shows the bar with the languages, the portrait and the introduction',async({page})=>{

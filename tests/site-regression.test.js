@@ -70,7 +70,7 @@ assert(home.includes('id="heroIntro"'), 'Hero intro paragraph missing');
 for (const language of ['it', 'en']) assert(dictionaries[language].includes('hero_intro:'), language + ': hero intro missing');
 assert(home.includes('data-i18n="skip_to_content"'), 'Skip link must be translated');
 assert(!home.includes('hero-cta-row'), 'The redundant hero links were removed');
-assert(home.includes('src="photo.webp?v=43"'), 'New portrait must be displayed');
+assert(home.includes('src="photo.webp?v=44"'), 'New portrait must be displayed');
 // Home attorno a quattro ambiti (28 novembre 2026): apertura di tre righe con l'invito al caffè, quattro ambiti, niente riga sul pubblico.
 for (const area of ['area1_t', 'area2_t', 'area3_t', 'area4_t']) assert(home.includes('data-i18n="' + area + '"'), 'Home must list the area ' + area);
 assert(home.includes('id="homeAreasTitle"') && !home.includes('hero-audience') && !home.includes('home_audience_desc'), 'Home areas section replaces the projects list and the audience line');
