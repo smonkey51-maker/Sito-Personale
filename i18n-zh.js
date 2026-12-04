@@ -355,6 +355,8 @@ window.NF_I18N.zh = {
   recog_photo_cap: "在办公室，向公司的外部客户介绍办公室之前。",
   recog_photo2_alt: "Nicolò Forcolin 与同事们在 IC Talks 屏幕前展开一块红色大布",
   recog_photo2_cap: "作为社交大使，参加反对针对女性暴力日活动，2026 年 11 月 25 日。",
+  recog_photo3_alt: "Nicolò Forcolin 与 Maria Elena Boschi 在佛罗伦萨的活动上",
+  recog_photo3_cap: "Italia Viva 在佛罗伦萨举办的活动，2026 年 10 月 2 日至 4 日，与 Maria Elena Boschi 合影。我属于“Meritare l’Europa”小组：三天的会议与讨论，主题涵盖欧洲、机构、经济、工作、技术与社会。",
   nt_sources: "来源",
   nt_date: "2026 年 11 月 29 日",
   nt_min: "阅读约 2 分钟",
