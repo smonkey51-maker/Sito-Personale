@@ -251,6 +251,8 @@
       privacy_updated:"Ultimo aggiornamento: novembre 2026.",
       page_title_contact:"Contatti | Nicolò Forcolin",
       page_description_contact:"Raccontami che lavoro fate e dove perdete tempo: un modulo per scrivere a Nicolò Forcolin e fissare una chiamata o un caffè.",
+      page_title_checklist:"Checklist AI sui documenti aziendali | Nicolò Forcolin",
+      page_description_checklist:"Una checklist gratuita in tre pagine per capire se i documenti della tua azienda o PA sono pronti per un assistente AI: dati, riservatezza, test, validazione e ritorno.",
       contact_title:"Prendiamoci un caffè",
       contact_lead:"Raccontami che lavoro fate e dove perdete tempo ogni giorno. Leggo io ogni messaggio e ti rispondo per fissare una chiamata o un caffè. Se l’AI non serve, te lo dico.",
       contact_name:"Nome e cognome",
@@ -279,6 +281,27 @@
       privacy_form_h:"Modulo di contatto",
       privacy_form_p:"Se mi scrivi dalla pagina Contatti, salvo nome, email, azienda o ente, tipo di organizzazione, telefono (se lo indichi), testo del messaggio, data e lingua della pagina. Li uso solo per risponderti, su tua richiesta (art. 6, par. 1, lett. b, GDPR). Sono su Upstash Redis, li leggo solo io e non li cedo. Si cancellano dopo 12 mesi, o prima se me lo chiedi. Per limitare lo spam conto i messaggi inviati in un giorno con un identificativo pseudonimo ricavato dall’indirizzo IP, cancellato dopo 24 ore. Ogni messaggio mi arriva per intero anche su Telegram, sul mio account personale; Telegram può trattare i dati fuori dallo Spazio economico europeo, secondo la sua informativa, e cancello il messaggio inoltrato entro gli stessi 12 mesi.",
       hero_cta2:"Progetti e iniziative",
+      hero_checklist:"Scarica la checklist gratuita",
+      cl_title:"La checklist in 5 mosse per portare l’AI sui documenti aziendali",
+      cl_lead:"Per non buttare via budget e tenere i dati al sicuro. Sono i passaggi che uso nei miei progetti, raccolti in tre pagine.",
+      cl1_t:"I dati sono pronti?",
+      cl1_d:"Un assistente AI è affidabile quanto i documenti che consulta.",
+      cl2_t:"Dove finiscono i dati?",
+      cl2_d:"Cloud o modello in locale: si sceglie in base alla riservatezza.",
+      cl3_t:"Il test delle 20 domande",
+      cl3_d:"Come provare lo strumento con domande vere prima di darlo ai colleghi.",
+      cl4_t:"Chi valida le risposte?",
+      cl4_d:"L’AI propone, il professionista verifica.",
+      cl5_t:"Il calcolo del ritorno",
+      cl5_d:"Come misurare se stai davvero risparmiando tempo.",
+      lead_consent:"Accetto che Nicolò Forcolin usi la mia email solo per darmi la checklist.",
+      lead_err_consent:"Serve il consenso per scaricare la checklist.",
+      lead_note:"Salvo solo l’email e la cancello dopo 12 mesi. Nessuna newsletter.",
+      lead_send:"Scarica la checklist",
+      lead_status_sending:"Un attimo…",
+      lead_status_ok:"Grazie. La checklist è qui sotto.",
+      lead_open:"Apri la checklist (PDF)",
+      privacy_lead_p:"Se chiedi la checklist, salvo solo l’indirizzo email, la data e la lingua della pagina, con il consenso che dai spuntando la casella (art. 6, par. 1, lett. a, GDPR). Li uso solo per sapere chi l’ha scaricata. Sono nello stesso archivio dei messaggi del modulo, si cancellano dopo 12 mesi, o prima se me lo chiedi. Non ti iscrivo a nessuna newsletter.",
       sec_localai_title:"AI in locale",
       for_whom_label:"Per chi",
       for_whom_text:"Aziende, PMI, professionisti e pubbliche amministrazioni che vogliono tenere i dati sotto controllo: ho testato modelli AI in locale su domande specifiche e dataset dedicati, e ne racconto risultati e limiti.",
@@ -654,6 +677,8 @@
       privacy_updated:"Last updated: November 2026.",
       page_title_contact:"Contact | Nicolò Forcolin",
       page_description_contact:"Tell me what your team does and where it loses time: a form to write to Nicolò Forcolin and set up a call or a coffee.",
+      page_title_checklist:"AI on company documents checklist | Nicolò Forcolin",
+      page_description_checklist:"A free three-page checklist to tell whether your company’s or administration’s documents are ready for an AI assistant: data, confidentiality, testing, validation and return.",
       contact_title:"Let’s grab a coffee",
       contact_lead:"Tell me what your team does and where it loses time every day. I read every message myself and reply to set up a call or a coffee. If AI isn’t the answer, I’ll tell you.",
       contact_name:"Full name",
@@ -682,6 +707,27 @@
       privacy_form_h:"Contact form",
       privacy_form_p:"If you write to me from the Contact page, I store your name, email, company or organisation, type of organisation, phone number (if you give one), your message, and the date and page language. I use them only to reply, at your request (Art. 6(1)(b) GDPR). They are stored on Upstash Redis, only I read them and I don’t pass them on. They are deleted after 12 months, or earlier if you ask. To limit spam I count the messages sent in a day using a pseudonymous identifier derived from the IP address, deleted after 24 hours. Each message also reaches me in full on my personal Telegram account; Telegram may process the data outside the European Economic Area under its own policy, and I delete the forwarded message within the same 12 months.",
       hero_cta2:"Projects and Initiatives",
+      hero_checklist:"Download the free checklist",
+      cl_title:"The 5-step checklist for bringing AI to company documents",
+      cl_lead:"So you don’t waste budget and keep your data safe. These are the steps I use in my projects, collected in three pages.",
+      cl1_t:"Is your data ready?",
+      cl1_d:"An AI assistant is only as reliable as the documents it reads.",
+      cl2_t:"Where does the data go?",
+      cl2_d:"Cloud or local model: you choose by how confidential the documents are.",
+      cl3_t:"The 20-question test",
+      cl3_d:"How to try the tool with real questions before handing it to colleagues.",
+      cl4_t:"Who validates the answers?",
+      cl4_d:"AI proposes, the professional checks.",
+      cl5_t:"Working out the return",
+      cl5_d:"How to measure whether you are really saving time.",
+      lead_consent:"I agree that Nicolò Forcolin uses my email only to give me the checklist.",
+      lead_err_consent:"Consent is needed to download the checklist.",
+      lead_note:"I save only the email and delete it after 12 months. No newsletter.",
+      lead_send:"Download the checklist",
+      lead_status_sending:"One moment…",
+      lead_status_ok:"Thank you. The checklist is below.",
+      lead_open:"Open the checklist (PDF)",
+      privacy_lead_p:"If you ask for the checklist, I save only your email address, the date and the page language, with the consent you give by ticking the box (art. 6(1)(a) GDPR). I use them only to know who downloaded it. They are in the same store as the form messages, deleted after 12 months, or earlier if you ask. I do not subscribe you to any newsletter.",
       sec_localai_title:"Local AI",
       for_whom_label:"For whom",
       for_whom_text:"Companies, SMEs, professionals and public administrations that want to keep their data under control: I tested local AI models on specific questions and dedicated datasets, and I describe the results and limits.",
@@ -872,6 +918,51 @@
         .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(data){ return { code: r.status, data: data }; }); })
         .then(function(res){
           if(res.code === 200 && res.data.ok){ form.reset(); say("contact_status_ok"); }
+          else if(res.code === 429) say("contact_status_rate");
+          else if(res.code === 400 && res.data.errors){ res.data.errors.forEach(function(name){ mark(name, true); }); say("contact_status_invalid"); }
+          else say("contact_status_error");
+        })
+        .catch(function(){ say("contact_status_error"); })
+        .then(function(){ button.disabled = false; });
+    });
+  })();
+
+  /* Richiesta della checklist (checklist.html): email e consenso, invio a /api/contact/send, poi compare il link al PDF. */
+  (function(){
+    var form = document.getElementById("leadForm");
+    if(!form) return;
+    var status = document.getElementById("leadStatus");
+    var box = document.getElementById("leadDownload");
+    var link = document.getElementById("leadLink");
+    var button = form.querySelector('button[type="submit"]');
+    function say(key){ status.textContent = activeDict()[key] || ""; }
+    function mark(name, bad){
+      var input = form.elements[name], error = document.getElementById("lf-" + name + "-err");
+      if(input) input.setAttribute("aria-invalid", bad ? "true" : "false");
+      if(error) error.hidden = !bad;
+    }
+    function pdf(){ return "checklist-ai-documenti-aziendali-" + (document.documentElement.lang === "it" ? "it" : "en") + ".pdf"; }
+    form.addEventListener("input", function(e){
+      if(e.target.getAttribute("aria-invalid") === "true") mark(e.target.name, false);
+    });
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var email = (form.elements.email.value || "").trim();
+      var bad = [];
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad.push("email");
+      if(!form.elements.consent.checked) bad.push("consent");
+      ["email", "consent"].forEach(function(name){ mark(name, bad.indexOf(name) >= 0); });
+      if(bad.length){ say("contact_status_invalid"); form.elements[bad[0]].focus(); return; }
+      button.disabled = true;
+      say("lead_status_sending");
+      var lang = document.documentElement.lang === "zh-Hans" ? "zh" : document.documentElement.lang;
+      fetch("/api/contact/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lead: true, email: email, consent: true, lang: lang, website: form.elements.website.value }) })
+        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(data){ return { code: r.status, data: data }; }); })
+        .then(function(res){
+          if(res.code === 200 && res.data.ok){
+            form.elements.email.value = ""; form.elements.consent.checked = false;
+            link.href = pdf(); box.hidden = false; say("lead_status_ok"); link.focus();
+          }
           else if(res.code === 429) say("contact_status_rate");
           else if(res.code === 400 && res.data.errors){ res.data.errors.forEach(function(name){ mark(name, true); }); say("contact_status_invalid"); }
           else say("contact_status_error");
