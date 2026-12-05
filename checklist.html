@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0E0E0F">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<meta name="darkreader-lock">
+<title>Checklist AI sui documenti aziendali | Nicolò Forcolin</title>
+<meta name="description" content="Una checklist gratuita in tre pagine per capire se i documenti della tua azienda o PA sono pronti per un assistente AI: dati, riservatezza, test, validazione e ritorno.">
+<link rel="canonical" href="https://nforcolin.eu/checklist.html">
+
+<link rel="icon" href="favicon.svg?v=9" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=9" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16.png?v=9" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=9">
+<link rel="manifest" href="manifest.json">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nforcolin.eu/checklist.html">
+<meta property="og:site_name" content="Nicolò Forcolin">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Checklist AI sui documenti aziendali | Nicolò Forcolin">
+<meta property="og:description" content="Una checklist gratuita in tre pagine per capire se i documenti della tua azienda o PA sono pronti per un assistente AI: dati, riservatezza, test, validazione e ritorno.">
+<meta property="og:image" content="https://nforcolin.eu/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Checklist AI sui documenti aziendali | Nicolò Forcolin">
+<meta name="twitter:description" content="Una checklist gratuita in tre pagine per capire se i documenti della tua azienda o PA sono pronti per un assistente AI: dati, riservatezza, test, validazione e ritorno.">
+<meta name="twitter:image" content="https://nforcolin.eu/og-home.jpg">
+
+
+<link rel="preload" href="fonts/destiny-signature-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portfolio-redesign.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body class="inner" data-page="checklist">
+
+<a class="skip-link" href="#contenuto" data-i18n="skip_to_content">Vai al contenuto</a>
+<div class="visually-hidden" id="themeAnnouncer" role="status" aria-live="polite"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner"><a class="site-name" href="index.html" aria-label="Nicolò Forcolin, home">Nicolò Forcolin</a>
+    <div class="utilbar">
+        <div class="lang-menu"><div class="lang-list" id="langList"><button class="lang-btn on" type="button" data-lang="it" data-code="IT" aria-label="Italiano">Italiano</button><button class="lang-btn" type="button" data-lang="en" data-code="EN" aria-label="English">English</button><button class="lang-btn" type="button" data-lang="zh" lang="zh-Hans" data-code="中文" aria-label="中文（简体）">中文</button></div></div>
+    </div>
+  </div>
+</header>
+<main class="page" id="contenuto">
+  <header class="page-head">
+    <a class="page-back" href="index.html"><span aria-hidden="true">←</span> <span data-i18n="back_to_site">Torna alla home</span></a>
+    <h1 class="page-title" data-i18n="cl_title">La checklist in 5 mosse per portare l’AI sui documenti aziendali</h1>
+    <p class="page-lead" data-i18n="cl_lead">Per non buttare via budget e tenere i dati al sicuro. Sono i passaggi che uso nei miei progetti, raccolti in tre pagine.</p>
+  </header>
+  <div class="page-body">
+    <ol class="cl-steps">
+        <li><h3 data-i18n="cl1_t">I dati sono pronti?</h3><p data-i18n="cl1_d">Un assistente AI è affidabile quanto i documenti che consulta.</p></li>
+        <li><h3 data-i18n="cl2_t">Dove finiscono i dati?</h3><p data-i18n="cl2_d">Cloud o modello in locale: si sceglie in base alla riservatezza.</p></li>
+        <li><h3 data-i18n="cl3_t">Il test delle 20 domande</h3><p data-i18n="cl3_d">Come provare lo strumento con domande vere prima di darlo ai colleghi.</p></li>
+        <li><h3 data-i18n="cl4_t">Chi valida le risposte?</h3><p data-i18n="cl4_d">L’AI propone, il professionista verifica.</p></li>
+        <li><h3 data-i18n="cl5_t">Il calcolo del ritorno</h3><p data-i18n="cl5_d">Come misurare se stai davvero risparmiando tempo.</p></li>
+    </ol>
+    <form class="contact-form lead-form" id="leadForm" action="/api/contact/send" method="post" novalidate>
+      <div class="field">
+        <label for="lf-email" data-i18n="contact_email">Email</label>
+        <input id="lf-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="lf-email-err">
+        <p class="field-error" id="lf-email-err" data-i18n="contact_err_email" hidden>Serve un indirizzo email valido.</p>
+      </div>
+      <div class="field field-check">
+        <label for="lf-consent"><input id="lf-consent" name="consent" type="checkbox" required aria-describedby="lf-consent-err"><span data-i18n="lead_consent">Accetto che Nicolò Forcolin usi la mia email solo per darmi la checklist.</span></label>
+        <p class="field-error" id="lf-consent-err" data-i18n="lead_err_consent" hidden>Serve il consenso per scaricare la checklist.</p>
+      </div>
+      <div class="field-trap" aria-hidden="true">
+        <label for="lf-website">Sito web</label>
+        <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="contact-note" data-i18n="lead_note">Salvo solo l’email e la cancello dopo 12 mesi. Nessuna newsletter.</p>
+      <button class="cta-button" type="submit" data-i18n="lead_send">Scarica la checklist</button>
+      <p class="contact-status" id="leadStatus" role="status" aria-live="polite"></p>
+      <p class="contact-alt" id="leadDownload" hidden><a class="cta-button" id="leadLink" href="checklist-ai-documenti-aziendali-it.pdf" download data-i18n="lead_open">Apri la checklist (PDF)</a></p>
+    </form>
+  </div>
+</main>
+
+<footer class="colophon"><div class="wrap colophon-inner"><p class="footer-note"><span data-i18n="footer_place">© 2026 Nicolò Forcolin, Padova, Italia.</span> <span data-i18n="colophon_note">Sito personale. Le attività descritte sono presentate a titolo personale.</span> <a href="privacy.html#modulo" data-i18n="footer_privacy_link">Informativa privacy</a></p></div></footer>
+
+<script src="script.js"></script>
+<script src="glass-button.js"></script>
+</body>
+</html>

@@ -1,7 +1,9 @@
 const crypto=require('node:crypto');
 const https=require('node:https');
 const {redis,redisPipeline,noStore}=require('../_lib');
-/* Richieste dal modulo di contatti.html. Restano su Redis per 12 mesi (vedi list.js). */
+/* Richieste dal modulo di contatti.html e dalla richiesta della checklist (checklist.html, campo lead).
+   Restano su Redis per 12 mesi (vedi list.js). Per la checklist si salvano solo email, data e lingua,
+   con il consenso dato nel modulo. */
 const KINDS=['pa','pmi','pro','altro'];
 const KIND_LABEL={pa:'pubblica amministrazione',pmi:'PMI',pro:'libero professionista',altro:'altro'};
 /* Inoltro su Telegram di tutta la richiesta, come testo semplice (niente formattazione,
@@ -12,6 +14,7 @@ const KIND_LABEL={pa:'pubblica amministrazione',pmi:'PMI',pro:'libero profession
    L'invio avviene prima della risposta al browser: dopo la risposta Vercel sospende la
    funzione e la connessione restava appesa (ETIMEDOUT, 23 novembre 2026). */
 function telegramText(e){
+ if(e.lead)return ['Nuova richiesta della checklist','','Email: '+e.email,'Lingua della pagina: '+e.lang.toUpperCase()].join('\n');
  const lines=['Nuova richiesta dal modulo contatti','','Nome: '+e.name,'Email: '+e.email];
  if(e.org)lines.push('Azienda o ente: '+e.org);
  if(KIND_LABEL[e.kind])lines.push('Tipo: '+KIND_LABEL[e.kind]);
@@ -53,7 +56,8 @@ module.exports=async(req,res)=>{
  const b=req.body&&typeof req.body==='object'?req.body:{};
  // Campo trappola: le persone non lo vedono, molti bot lo compilano. Si risponde "ok" senza salvare.
  if(clean(b.website,200))return res.status(200).json({ok:true});
- const name=clean(b.name,120),email=clean(b.email,200),org=clean(b.org,160),phone=clean(b.phone,40),message=clean(b.message,4000);
+ const lead=b.lead===true;
+ const name=lead?'Checklist AI':clean(b.name,120),email=clean(b.email,200),org=lead?'':clean(b.org,160),phone=lead?'':clean(b.phone,40),message=lead?'Richiesta della checklist «AI sui documenti aziendali».':clean(b.message,4000);
  const kind=KINDS.includes(b.kind)?b.kind:'';
  const lang=['it','en','zh'].includes(b.lang)?b.lang:'it';
  const errors=[];
@@ -61,6 +65,7 @@ module.exports=async(req,res)=>{
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))errors.push('email');
  if(message.length<20)errors.push('message');
  if(phone&&!/^[+0-9 ()./-]{6,40}$/.test(phone))errors.push('phone');
+ if(lead&&b.consent!==true)errors.push('consent');
  if(errors.length)return res.status(400).json({ok:false,errors});
  const ip=(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket?.remoteAddress||'';
  const day=new Date().toISOString().slice(0,10);
@@ -68,7 +73,7 @@ module.exports=async(req,res)=>{
  try{
   // Un solo viaggio verso Redis: conta gli invii di oggi da questa rete e salva il messaggio.
   // Se il limite di 5 al giorno è superato, il messaggio appena salvato si toglie subito.
-  const entry={id:crypto.randomBytes(8).toString('hex'),at:new Date().toISOString(),name,email,org,kind,phone,message,lang};
+  const entry={id:crypto.randomBytes(8).toString('hex'),at:new Date().toISOString(),name,email,org,kind,phone,message,lang,lead};
   const item=JSON.stringify(entry),rate='nf:contact:rate:'+who;
   const [count]=await redisPipeline([['INCR',rate],['EXPIRE',rate,86400],['LPUSH','nf:contact:messages',item],['LTRIM','nf:contact:messages',0,499]]);
   if(count>5){await redis(['LREM','nf:contact:messages',1,item]);return res.status(429).json({ok:false,errors:['rate']});}
