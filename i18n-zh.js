@@ -156,7 +156,7 @@ window.NF_I18N.zh = {
   stat1_k: "位专业人员获得帮助与培训",
   stat2_v: "80%",
   stat2_k: "本地 AI 模型答对的比例",
-  stat4_v: "88%",
+  stat4_v: "75%",
   stat4_k: "借助 RAG，问题处理与分析的时间缩短",
   home_clients_pre: "我曾与以下机构合作：",
   hero_more:"继续向下浏览页面",
