@@ -129,8 +129,8 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .home-reach,.home-how{background:var(--ink)}
 .home-reach p.home-career-lead,.home-how h3,.home-reach .home-text-link{color:var(--bg)}
 .home-how p{color:#4A474D}
-body[data-page="home"] .colophon{background:var(--ink);padding-top:32px}
-body[data-page="home"] .footer-note,body[data-page="home"] .footer-note a{color:#4A474D}
+body[data-page="home"] .colophon{background:var(--bg);padding-top:32px}
+body[data-page="home"] .footer-note,body[data-page="home"] .footer-note a{color:var(--ink-soft)}
 
 /* Domande frequenti: sempre aperte, titolo fisso a sinistra da 1100 px come nelle altre sezioni. */
 .faq-list{display:grid;gap:clamp(24px,3vw,40px);max-width:46rem}
@@ -243,10 +243,8 @@ body[data-page="home"] .colophon{padding-bottom:24px}
 .home-recog-photo figcaption{margin-top:14px;font-size:var(--t1);line-height:1.5;color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
 @media(min-width:1100px){.home-recog > .wrap > .home-recog-photos{grid-column:2;grid-row:2}}
 
-/* Sezione Eventi: foto che non appartengono a una voce, su fondo scuro come le sezioni vicine. */
-.home-events{background:var(--bg)}
-.home-events .home-recog-photo img{background:color-mix(in srgb,var(--ink) 12%,var(--bg))}
-.home-events .home-recog-photo figcaption{color:color-mix(in srgb,var(--ink) 72%,var(--bg))}
+/* Sezione Eventi: foto che non appartengono a una voce. Chiara, perché le sezioni vicine (domande e piè di pagina) sono scure. */
+.home-events{background:var(--ink)}
 @media(min-width:1100px){
  .home-events > .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(32px,4vw,64px);align-items:start}
  .home-events h2{grid-column:1;position:sticky;top:32px;margin:0 0 0 -0.06em}
