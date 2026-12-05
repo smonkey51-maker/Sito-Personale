@@ -234,10 +234,21 @@ body[data-page="home"] .colophon{padding-bottom:24px}
 }
 
 /* Foto dagli eventi: sotto l'elenco, a larghezza contenuta, con gli angoli come i pulsanti. */
-.home-recog-photos{display:grid;gap:clamp(40px,5vw,64px);margin-top:clamp(48px,6vw,80px)}
+.home-recog-photos{display:grid;gap:clamp(40px,5vw,64px);margin:0}
 .home-recog-photo{margin:0}
-.home-recog-photo-wide{grid-column:1 / -1}
+.home-recog-photo-entry{grid-column:1 / -1}
+.home-project:has(> .home-recog-photo-entry){row-gap:clamp(20px,2.5vw,32px)}
 @media(min-width:700px){.home-recog-photos{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,48px)}}
 .home-recog-photo img{display:block;width:100%;height:auto;border-radius:28px;background:color-mix(in srgb,var(--bg) 12%,var(--ink))}
 .home-recog-photo figcaption{margin-top:14px;font-size:var(--t1);line-height:1.5;color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
 @media(min-width:1100px){.home-recog > .wrap > .home-recog-photos{grid-column:2;grid-row:2}}
+
+/* Sezione Eventi: foto che non appartengono a una voce, su fondo scuro come le sezioni vicine. */
+.home-events{background:var(--bg)}
+.home-events .home-recog-photo img{background:color-mix(in srgb,var(--ink) 12%,var(--bg))}
+.home-events .home-recog-photo figcaption{color:color-mix(in srgb,var(--ink) 72%,var(--bg))}
+@media(min-width:1100px){
+ .home-events > .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(32px,4vw,64px);align-items:start}
+ .home-events h2{grid-column:1;position:sticky;top:32px;margin:0 0 0 -0.06em}
+ .home-events .home-recog-photos{grid-column:2}
+}
