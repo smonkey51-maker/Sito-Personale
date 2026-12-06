@@ -61,12 +61,12 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 /* Sezioni: spazio generoso tra l'una e l'altra, molto più piccolo all'interno. */
 .home-stats,.home-section{padding:var(--sect) 0}
 
-/* Tre numeri sull'unico blocco chiaro della pagina. */
-.home-stats{background:var(--bg);color:var(--ink)}
+/* Tre numeri su fondo chiaro, tra l'apertura scura e la checklist scura. */
+.home-stats{background:var(--ink);color:var(--bg)}
 .home-stats-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,64px);list-style:none;margin:0;padding:0}
 .home-stats-list li{display:block;min-width:0}
-.home-stats-list strong{display:block;margin:0 0 20px -0.04em;font-family:var(--serif);font-size:var(--t6);font-variant-numeric:tabular-nums;font-weight:600;line-height:.98;letter-spacing:-0.04em;color:var(--ink)}
-.home-stats-list span{display:block;max-width:13em;font-size:var(--t2);line-height:1.4;color:var(--ink-soft)}
+.home-stats-list strong{display:block;margin:0 0 20px -0.04em;font-family:var(--serif);font-size:var(--t6);font-variant-numeric:tabular-nums;font-weight:600;line-height:.98;letter-spacing:-0.04em;color:var(--bg)}
+.home-stats-list span{display:block;max-width:13em;font-size:var(--t2);line-height:1.4;color:#4A474D}
 
 /* Sezioni aperte, senza card o numerazioni decorative; i toni si alternano. */
 .home-areas,.home-notes,.home-faq{background:var(--bg2)}
@@ -85,8 +85,6 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 /* Riconoscimenti sul fondo chiaro, sotto i numeri su fondo nero. */
 .home-recog{background:var(--ink)}
 .home-recog .home-project p{color:#4A474D}
-.home-stats{padding-bottom:clamp(64px,8vw,112px)}
-@media(min-width:901px){.home-stats{padding-top:clamp(40px,4.5vw,64px)}}
 .home-project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,5vw,72px);align-items:baseline}
 .home-section .home-project p.home-project-res{font-size:var(--t1);line-height:1.5;margin-top:14px}
 .home-section .home-project p.home-project-res + p.home-project-res{margin-top:6px}
@@ -255,9 +253,6 @@ body[data-page="home"] .colophon{padding-bottom:24px}
  .home-events .home-recog-photos{grid-column:2}
 }
 
-/* Blocco della checklist: chiaro, tra l'apertura scura e i numeri scuri. Titolo, testo e link in una colonna. */
-.home-checklist{background:var(--ink)}
+/* Blocco della checklist: scuro, tra i numeri chiari e Interventi e riconoscimenti. Titolo, testo e link in una colonna. */
 .home-checklist > .wrap{display:grid;gap:clamp(24px,3vw,40px)}
-.home-checklist p{color:#4A474D}
-.home-checklist .home-text-link{justify-self:start;margin-top:0;color:var(--bg);font-size:var(--t2);font-weight:600}
-@media(hover:hover) and (pointer:fine){.home-checklist .home-text-link:hover{color:var(--bg);text-decoration-thickness:2px}}
+.home-checklist .home-text-link{justify-self:start;margin-top:0;font-size:var(--t2);font-weight:600}
