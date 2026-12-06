@@ -295,7 +295,7 @@ window.NF_I18N.zh = {
   cl5_d: "如何衡量是否真的节省了时间。",
   lead_consent: "我同意 Nicolò Forcolin 仅为提供清单而使用我的电子邮件。",
   lead_err_consent: "下载清单需要你的同意。",
-  lead_note: "我只保存电子邮件，并在 12 个月后删除。没有新闻通讯。",
+  lead_note: "没有新闻通讯。",
   lead_send: "下载清单",
   lead_status_sending: "请稍候…",
   lead_status_ok: "谢谢。清单就在下方。",
