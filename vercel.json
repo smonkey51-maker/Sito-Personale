@@ -85,6 +85,11 @@
       "permanent": true
     },
     {
+      "source": "/note-prima-di-dare-la-posta-a-un-agente-ai.html",
+      "destination": "/note-prima-di-dare-accesso-a-un-agente-ai.html",
+      "permanent": true
+    },
+    {
       "source": "/ai-delegation-loop.html",
       "destination": "/",
       "permanent": true
