@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const pages = ['index.html', 'checklist.html', 'note-prima-di-dare-accesso-a-un-agente-ai.html', 'rag-aziendale.html', 'ai-in-locale.html', 'progetti.html', 'percorso.html', 'fuori-dal-lavoro.html', 'privacy.html', 'contatti.html', 'note.html', 'note-prima-i-dati-poi-il-rag.html', 'note-ai-locale-e-cloud-nella-pa.html', 'note-la-potenza-e-nulla-senza-controllo.html', '404.html'];
+const pages = ['index.html', 'checklist.html', 'note-quali-fonti-collegare-a-un-rag.html', 'note-prima-di-dare-accesso-a-un-agente-ai.html', 'rag-aziendale.html', 'ai-in-locale.html', 'progetti.html', 'percorso.html', 'fuori-dal-lavoro.html', 'privacy.html', 'contatti.html', 'note.html', 'note-prima-i-dati-poi-il-rag.html', 'note-ai-locale-e-cloud-nella-pa.html', 'note-la-potenza-e-nulla-senza-controllo.html', '404.html'];
 const js = read('script.js');
 const config = JSON.parse(read('vercel.json'));
 assert(config.headers.some(group => group.headers.some(h => h.key === 'Content-Security-Policy')), 'Missing CSP');
@@ -120,7 +120,7 @@ assert(send.includes('process.env.TELEGRAM_BOT_TOKEN') && !/\d{8,10}:[A-Za-z0-9_
 assert(!send.includes('parse_mode'), 'Telegram messages are plain text, so the sender cannot inject formatting');
 assert(read('privacy.html').includes('Telegram'), 'The privacy notice must mention the Telegram forwarding');
 // Note (29 novembre 2026): elenco, tre articoli, link dalla home e sitemap; le fonti esterne si aprono in una nuova scheda.
-for (const note of ['note-prima-i-dati-poi-il-rag.html', 'note-ai-locale-e-cloud-nella-pa.html', 'note-la-potenza-e-nulla-senza-controllo.html', 'note-prima-di-dare-accesso-a-un-agente-ai.html']) {
+for (const note of ['note-prima-i-dati-poi-il-rag.html', 'note-ai-locale-e-cloud-nella-pa.html', 'note-la-potenza-e-nulla-senza-controllo.html', 'note-prima-di-dare-accesso-a-un-agente-ai.html', 'note-quali-fonti-collegare-a-un-rag.html']) {
   assert(read('note.html').includes('href="' + note + '"'), 'Note list must link ' + note);
   assert(read('index.html').includes('href="' + note + '"'), 'Home must link ' + note);
   assert(read('sitemap.xml').includes('https://nforcolin.eu/' + note), 'Sitemap missing ' + note);

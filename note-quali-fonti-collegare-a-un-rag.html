@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0E0E0F">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<meta name="darkreader-lock">
+<title>Quali fonti collegare a un RAG | Nicolò Forcolin</title>
+<meta name="description" content="Da dove partire, quali tipi di fonte collegare e come tenerle allineate, partendo da un RAG aziendale in produzione.">
+<link rel="canonical" href="https://nforcolin.eu/note-quali-fonti-collegare-a-un-rag.html">
+
+<link rel="icon" href="favicon.svg?v=9" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=9" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16.png?v=9" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=9">
+<link rel="manifest" href="manifest.json">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nforcolin.eu/note-quali-fonti-collegare-a-un-rag.html">
+<meta property="og:site_name" content="Nicolò Forcolin">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Quali fonti collegare a un RAG | Nicolò Forcolin">
+<meta property="og:description" content="Da dove partire, quali tipi di fonte collegare e come tenerle allineate, partendo da un RAG aziendale in produzione.">
+<meta property="og:image" content="https://nforcolin.eu/og-note.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quali fonti collegare a un RAG | Nicolò Forcolin">
+<meta name="twitter:description" content="Da dove partire, quali tipi di fonte collegare e come tenerle allineate, partendo da un RAG aziendale in produzione.">
+<meta name="twitter:image" content="https://nforcolin.eu/og-note.jpg?v=1">
+
+
+<link rel="preload" href="fonts/destiny-signature-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portfolio-redesign.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body class="inner" data-page="notefonti">
+
+<a class="skip-link" href="#contenuto" data-i18n="skip_to_content">Vai al contenuto</a>
+<div class="visually-hidden" id="themeAnnouncer" role="status" aria-live="polite"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner"><a class="site-name" href="index.html" aria-label="Nicolò Forcolin, home">Nicolò Forcolin</a>
+    <div class="utilbar">
+        <div class="lang-menu"><div class="lang-list" id="langList"><button class="lang-btn on" type="button" data-lang="it" data-code="IT" aria-label="Italiano">Italiano</button><button class="lang-btn" type="button" data-lang="en" data-code="EN" aria-label="English">English</button><button class="lang-btn" type="button" data-lang="zh" lang="zh-Hans" data-code="中文" aria-label="中文（简体）">中文</button></div></div>
+    </div>
+  </div>
+</header>
+<main class="page" id="contenuto">
+  <header class="page-head">
+    <a class="page-back" href="note.html"><span aria-hidden="true">←</span> <span data-i18n="note_all">Tutte le note</span></a>
+    <h1 class="page-title nt-title" data-i18n="nt5_t">Quali fonti collegare a un RAG</h1>
+  </header>
+  <article class="page-body nt-art">
+    <p class="nt-meta"><span data-i18n="nt5_date">6 dicembre 2026</span><br><span data-i18n="nt_min">2 minuti di lettura</span></p>
+    <p class="nt-lead" data-i18n="nt5_lead">Un RAG risponde bene quanto sono buone le fonti che legge. Scegliere quali collegare, e in che ordine, è metà del lavoro. Qui racconto come l’ho fatto nel RAG aziendale.</p>
+      <h2 data-i18n="nt5_h1">Da due raccolte</h2>
+      <p data-i18n="nt5_p1">Sono partito da due raccolte consultate separatamente: la documentazione e lo storico delle criticità. Due sistemi RAG, uno per ciascuna, poi l’unificazione in un solo punto di accesso con più fonti collegate.</p>
+      <h2 data-i18n="nt5_h2">Che tipi di fonte</h2>
+      <p data-i18n="nt5_p2">Oggi l’assistente consulta quattro tipi di contenuto: ticket, inventario, documenti e procedure. Ciascuno serve a una cosa diversa: i ticket raccontano cosa è già successo, le procedure cosa fare.</p>
+      <h2 data-i18n="nt5_h3">Solo contenuti autorizzati</h2>
+      <p data-i18n="nt5_p3">L’assistente legge solo contenuti aziendali autorizzati e ogni risposta cita le fonti, così chi legge può controllare. I documenti sono divisi in porzioni per paragrafo, lunghezza e sezione. Oggi la ricerca funziona per parole; la ricerca per significato è in lavorazione.</p>
+      <h2 data-i18n="nt5_h4">Tenerle allineate</h2>
+      <p data-i18n="nt5_p4">Le fonti si aggiornano tutte insieme. Se due fonti dicono cose diverse, l’assistente cita le une e le altre con la stessa sicurezza: per questo la pulizia viene prima di collegare.</p>
+      <h2 data-i18n="nt_sources">Fonti</h2>
+      <ul class="nt-sources">
+        <li><a href="rag-aziendale.html" data-i18n="case1_title">RAG aziendale</a></li>
+        <li><a href="note-prima-i-dati-poi-il-rag.html" data-i18n="nt1_t">Prima i dati, poi il RAG</a></li>
+      </ul>
+  </article>
+</main>
+
+<footer class="colophon"><div class="wrap colophon-inner"><p class="footer-note"><span data-i18n="footer_place">© 2026 Nicolò Forcolin, Padova, Italia.</span> <span data-i18n="colophon_note">Sito personale. Le attività descritte sono presentate a titolo personale.</span> <a href="privacy.html" data-i18n="footer_privacy_link">Informativa privacy</a></p></div></footer>
+
+<script src="script.js"></script>
+<script src="glass-button.js"></script>
+</body>
+</html>
