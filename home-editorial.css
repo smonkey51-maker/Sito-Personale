@@ -255,16 +255,9 @@ body[data-page="home"] .colophon{padding-bottom:24px}
  .home-events .home-recog-photos{grid-column:2}
 }
 
-/* Blocco della checklist: chiaro, tra l'apertura scura e i numeri scuri. Titolo e testo a sinistra, le cinque domande a destra. */
+/* Blocco della checklist: chiaro, tra l'apertura scura e i numeri scuri. Titolo, testo e link in una colonna. */
 .home-checklist{background:var(--ink)}
 .home-checklist > .wrap{display:grid;gap:clamp(24px,3vw,40px)}
 .home-checklist p{color:#4A474D}
-.home-checklist-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(16px,2.4vw,28px)}
-.home-checklist-list li{margin:0;font-family:var(--serif);font-weight:600;font-size:var(--t3);line-height:1.15;letter-spacing:-0.03em;color:var(--bg)}
 .home-checklist .home-text-link{justify-self:start;margin-top:0;color:var(--bg);font-size:var(--t2);font-weight:600}
-@media(min-width:1100px){
- .home-checklist > .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(48px,6vw,96px);align-items:start;grid-template-rows:auto auto 1fr}
- .home-checklist h2,.home-checklist p,.home-checklist .home-text-link{grid-column:1}
- .home-checklist-list{grid-column:2;grid-row:1 / span 3}
-}
 @media(hover:hover) and (pointer:fine){.home-checklist .home-text-link:hover{color:var(--bg);text-decoration-thickness:2px}}
