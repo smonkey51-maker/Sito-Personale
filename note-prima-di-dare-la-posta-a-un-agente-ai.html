@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0E0E0F">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<meta name="darkreader-lock">
+<title>Prima di dare la posta a un agente AI | Nicolò Forcolin</title>
+<meta name="description" content="Cosa guardare in un agente che legge e scrive email al posto tuo: permessi, approvazioni, dove vanno i dati.">
+<link rel="canonical" href="https://nforcolin.eu/note-prima-di-dare-la-posta-a-un-agente-ai.html">
+
+<link rel="icon" href="favicon.svg?v=9" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=9" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16.png?v=9" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=9">
+<link rel="manifest" href="manifest.json">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nforcolin.eu/note-prima-di-dare-la-posta-a-un-agente-ai.html">
+<meta property="og:site_name" content="Nicolò Forcolin">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Prima di dare la posta a un agente AI | Nicolò Forcolin">
+<meta property="og:description" content="Cosa guardare in un agente che legge e scrive email al posto tuo: permessi, approvazioni, dove vanno i dati.">
+<meta property="og:image" content="https://nforcolin.eu/og-note.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prima di dare la posta a un agente AI | Nicolò Forcolin">
+<meta name="twitter:description" content="Cosa guardare in un agente che legge e scrive email al posto tuo: permessi, approvazioni, dove vanno i dati.">
+<meta name="twitter:image" content="https://nforcolin.eu/og-note.jpg?v=1">
+
+
+<link rel="preload" href="fonts/destiny-signature-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portfolio-redesign.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body class="inner" data-page="noteagenti">
+
+<a class="skip-link" href="#contenuto" data-i18n="skip_to_content">Vai al contenuto</a>
+<div class="visually-hidden" id="themeAnnouncer" role="status" aria-live="polite"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner"><a class="site-name" href="index.html" aria-label="Nicolò Forcolin, home">Nicolò Forcolin</a>
+    <div class="utilbar">
+        <div class="lang-menu"><div class="lang-list" id="langList"><button class="lang-btn on" type="button" data-lang="it" data-code="IT" aria-label="Italiano">Italiano</button><button class="lang-btn" type="button" data-lang="en" data-code="EN" aria-label="English">English</button><button class="lang-btn" type="button" data-lang="zh" lang="zh-Hans" data-code="中文" aria-label="中文（简体）">中文</button></div></div>
+    </div>
+  </div>
+</header>
+<main class="page" id="contenuto">
+  <header class="page-head">
+    <a class="page-back" href="note.html"><span aria-hidden="true">←</span> <span data-i18n="note_all">Tutte le note</span></a>
+    <h1 class="page-title nt-title" data-i18n="nt4_t">Prima di dare la posta a un agente AI</h1>
+  </header>
+  <article class="page-body nt-art">
+    <p class="nt-meta"><span data-i18n="nt4_date">6 dicembre 2026</span><br><span data-i18n="nt_min">2 minuti di lettura</span></p>
+    <p class="nt-lead" data-i18n="nt4_lead">Un agente che gestisce la posta può leggere, scrivere e a volte inviare al posto tuo. Prima di dargli accesso conviene sapere cosa può fare, chi approva e dove finiscono i dati. Come esempio uso Open Executive, un progetto open source. Questa nota si basa sul suo README, non su una prova.</p>
+      <h2 data-i18n="nt4_h1">Cosa può leggere e scrivere</h2>
+      <p data-i18n="nt4_p1">Il README dichiara una modalità «As you» che scrive email dalla casella dell’utente e ne invia alcune da sola. Prima di attivarla bisogna sapere quali cartelle legge, se può solo preparare bozze o anche inviare, e se può cancellare.</p>
+      <h2 data-i18n="nt4_h2">Chi approva</h2>
+      <p data-i18n="nt4_p2">Il progetto prevede tre livelli di approvazione, «Careful», «Balanced» e «Hands-off», e regole per importo e persona. Le azioni da approvare finiscono su una scheda «Needs you». Un livello permissivo sposta la responsabilità sull’utente: si parte dal più prudente e si allarga solo dopo aver visto cosa fa.</p>
+      <h2 data-i18n="nt4_h3">Dove vanno i dati</h2>
+      <p data-i18n="nt4_p3">Il contenuto delle email arriva al fornitore del modello come parte dei prompt. Il README avverte che i server compatibili ospitati ricevono tutti i dati elaborati. Per i dati di un’azienda o di una PA questo si decide prima, non dopo. Conta anche quanto l’agente ricorda: per le note sulle persone il README indica 90 giorni di default.</p>
+      <h2 data-i18n="nt4_h4">Come si controlla e si ferma</h2>
+      <p data-i18n="nt4_p4">Senza un segreto condiviso l’endpoint MCP del progetto resta aperto: la configurazione dell’accesso fa parte del lavoro. Serve poi poter vedere cosa ha fatto l’agente e fermarlo subito. Se manca uno di questi due passaggi, l’agente non è pronto per la tua posta.</p>
+      <h2 data-i18n="nt_sources">Fonti</h2>
+      <ul class="nt-sources">
+        <li><a href="https://github.com/ForeactLabs/OpenExecutive" target="_blank" rel="noopener noreferrer">Open Executive, repository e README (GitHub)<span class="visually-hidden" data-i18n="new_tab_hint"> (si apre in una nuova scheda)</span></a></li>
+      </ul>
+  </article>
+</main>
+
+<footer class="colophon"><div class="wrap colophon-inner"><p class="footer-note"><span data-i18n="footer_place">© 2026 Nicolò Forcolin, Padova, Italia.</span> <span data-i18n="colophon_note">Sito personale. Le attività descritte sono presentate a titolo personale.</span> <a href="privacy.html" data-i18n="footer_privacy_link">Informativa privacy</a></p></div></footer>
+
+<script src="script.js"></script>
+<script src="glass-button.js"></script>
+</body>
+</html>
