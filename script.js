@@ -1182,7 +1182,8 @@
   setLang(lang);
 })();
 
-// Numeri della home: entrano una sola volta quando arrivano a schermo, sfalsati di 50ms,
+// Numeri della home: entrano una sola volta appena la loro fascia compare a schermo (anche solo il margine in alto,
+// come quando si torna indietro da un'altra pagina), sfalsati di 50ms,
 // e contano da 0 al valore (700ms, una volta sola; con movimento ridotto restano fermi).
 (function () {
   function countUp(list) {
@@ -1207,8 +1208,8 @@
     entries.forEach(function (e) {
       if (e.isIntersecting) { list.classList.add("is-in"); io.disconnect(); countUp(list); }
     });
-  }, { threshold: 0.3 });
-  io.observe(list);
+  }, { threshold: 0 });
+  io.observe(list.closest(".home-stats") || list);
 })();
 
 // Elenchi della home: le voci entrano una sola volta quando la sezione arriva a schermo,
