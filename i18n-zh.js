@@ -307,7 +307,7 @@ window.NF_I18N.zh = {
   for_whom_label: "适合谁",
   for_whom_text: "希望掌控自身数据的企业、中小企业、专业人士和公共行政部门：我用本地 AI 模型、针对特定问题和专用数据集做了测试，并介绍结果与局限。",
   for_whom_text2: "负责数字化转型的人：在 InfoCamere，我从运营需求出发，上线了根据公司文件作答的 AI 助手，并根据用户反馈持续改进。我还协助过其他部门的同事。",
-  for_whom_text3: "初创企业和国际项目：AI 咨询以及参加海外竞赛的申请。",
+  for_whom_text3: "从事国际项目的人：为 CEO 提供 AI 咨询，并申请参加中国的一项科技竞赛。",
   for_whom_link: "本地 AI",
   for_whom_profile: "Google Developer",
   sec_lavori: "项目",
