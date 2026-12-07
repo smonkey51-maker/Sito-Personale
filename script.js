@@ -226,8 +226,11 @@
       gl_quant_d:"Ridurre la precisione dei numeri con cui un modello è scritto, così occupa meno memoria e gira su computer comuni, di solito con una lieve perdita di qualità.",
       new_tab_hint:" (si apre in una nuova scheda)",
       copy_email:"Copia indirizzo email",
+      contact_more:"Per qualsiasi altra richiesta o informazione:",
+      contact_phone_show:"Numero di telefono",
+      copy_phone:"Copia numero di telefono",
       copy_done:"Copiato negli appunti",
-      footer_place:"© 2026 Nicolò Forcolin, Padova, Italia.",
+      footer_place:"© {year} Nicolò Forcolin, Padova, Italia.",
       colophon_note:"Sito personale. Le attività descritte sono presentate a titolo personale.",
       footer_privacy_link:"Informativa privacy",
       privacy_title:"Informativa sulla privacy",
@@ -686,8 +689,11 @@
       gl_quant_d:"Reducing the precision of the numbers a model is stored in, so it takes less memory and runs on ordinary computers, usually with a slight loss of quality.",
       new_tab_hint:" (opens in a new tab)",
       copy_email:"Copy email address",
+      contact_more:"For any other request or information:",
+      contact_phone_show:"Phone number",
+      copy_phone:"Copy phone number",
       copy_done:"Copied to clipboard",
-      footer_place:"© 2026 Nicolò Forcolin, Padua, Italy.",
+      footer_place:"© {year} Nicolò Forcolin, Padua, Italy.",
       colophon_note:"Personal website. The activities described here are presented in a personal capacity.",
       footer_privacy_link:"Privacy notice",
       privacy_title:"Privacy notice",
@@ -947,6 +953,15 @@
     }
     var box = document.getElementById("contactEmail");
     if(box){ box.innerHTML = emailLink(); bindCopyButtons(box); }
+    var phoneBox = document.getElementById("contactPhone"), phoneBtn = document.getElementById("contactPhoneShow");
+    if(phoneBox && phoneBtn){
+      phoneBtn.addEventListener("click", function(){
+        var shown = ["347", "9081966"].join(" "), dial = ["+39", "3479081966"].join("");
+        phoneBox.innerHTML = '<a href="tel:' + dial + '">' + shown + "</a>" + copyBtn(shown.replace(" ", ""), "copy_phone");
+        bindCopyButtons(phoneBox);
+        phoneBox.querySelector("a").focus();
+      });
+    }
   })();
 
   /* Modulo della pagina contatti: controlli nel browser, invio a /api/contact/send, esito in una riga di stato. */
@@ -1129,7 +1144,7 @@
       var k = el.getAttribute("data-i18n");
       var alt = (el.getAttribute("data-i18n-hash") || "").split(":");
       if(alt[0] && location.hash === "#" + alt[0]) k = alt[1];
-      if(dict[k] !== undefined){ el.textContent = dict[k]; }
+      if(dict[k] !== undefined){ el.textContent = dict[k].replace("{year}", new Date().getFullYear()); }
     });
     document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
       var k = el.getAttribute("data-i18n-aria");
