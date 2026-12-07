@@ -25,7 +25,7 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 
 /* Apertura: titolo grande al centro, invito, ritratto che sfuma verso la sezione successiva. */
 .hero{position:relative;padding:0;overflow:hidden;background:var(--bg)}
-.hero-inner{position:static;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100svh - 96px);padding-block:clamp(24px,5vw,72px) 0}
+.hero-inner{position:static;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100svh - 96px);min-height:calc(100dvh - 96px);padding-block:clamp(24px,5vw,72px) 0}
 .hero-overlay{width:100%;max-width:none;padding:0}
 .hero-intro p{position:relative;z-index:1}
 .hero-intro{display:flex;flex-direction:column;align-items:center;margin:0;font-size:var(--t2);line-height:1.45;max-width:none}
@@ -156,7 +156,7 @@ body[data-page="home"] .colophon{padding-bottom:24px}
 @media(max-width:700px){
  body[data-page="home"] .topbar-inner{padding-block:8px;min-height:68px}
  body[data-page="home"] .topbar-inner{padding-block:8px;min-height:68px}
- .hero-inner{min-height:calc(100svh - 68px);padding-block:20px 0}
+ .hero-inner{min-height:calc(100svh - 68px);min-height:calc(100dvh - 68px);padding-block:20px 0}
  .hero-intro p:first-child{margin-bottom:20px}
  .hero-intro p:nth-child(2){margin-bottom:clamp(28px,5svh,52px)}
  .hero-intro .cta-button{min-height:46px;padding:10px 22px;font-size:.9375rem}
