@@ -24,7 +24,7 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .editorial-content > section > .wrap{width:100%;max-width:var(--shell);padding-inline:var(--shell-pad);margin-inline:auto}
 
 /* Apertura: titolo grande al centro, invito, ritratto che sfuma verso la sezione successiva. */
-.hero{position:relative;padding:0;overflow:hidden;background:var(--bg)}
+.hero{position:relative;padding:0;overflow:hidden;overflow:clip;background:var(--bg)}
 .hero-inner{position:static;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100svh - 96px);min-height:calc(100dvh - 96px);padding-block:clamp(24px,5vw,72px) 0}
 .hero-overlay{width:100%;max-width:none;padding:0}
 .hero-intro p{position:relative;z-index:1}
@@ -39,11 +39,12 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 @media(min-width:901px){.hero-intro .hero-signature{position:relative;inset:auto;margin:-8px 0 clamp(40px,4.5vw,64px);text-align:left;font-size:clamp(4.5rem,6vw,6rem);-webkit-text-stroke:.35px currentColor}}
 .hero-intro .cta-button{min-height:52px;padding:12px 28px;font-size:var(--t1);text-align:center}
 .hero-checklist .home-text-link{margin-top:20px;font-size:var(--t2);font-weight:600}
-/* La foto è lo sfondo dell'apertura: sul telefono occupa la parte bassa a tutta larghezza, da 901 px il lato destro. Le sfumature la fondono con il nero della pagina. */
-.hero-more{position:absolute;left:50%;bottom:6px;z-index:2;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin-left:-24px;color:var(--accent);transition:transform .15s ease-out}
+/* La freccia resta agganciata al bordo basso dello schermo finché l'apertura è visibile, anche se l'apertura è più alta dello schermo (barre del browser). */
+.hero-more{position:sticky;bottom:6px;z-index:2;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:-54px auto 0;color:var(--accent);transition:transform .15s ease-out}
 .hero-more:active{transform:scale(.95)}
 @media(min-width:901px){.hero-more{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-more{transition:none}.hero-more:active{transform:none}}
+/* La foto è lo sfondo dell'apertura: sul telefono occupa la parte bassa a tutta larghezza, da 901 px il lato destro. Le sfumature la fondono con il nero della pagina. */
 .hero-photo-frame{position:absolute;left:0;right:0;bottom:15%;height:64%;overflow:hidden;pointer-events:none}
 .hero-portrait{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:67% 50%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%,#000 76%,transparent 100%)}
 
