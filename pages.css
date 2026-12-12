@@ -444,3 +444,7 @@
 .field-check input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .field-check span{padding-top:10px;line-height:1.5}
 .lead-form .contact-alt{margin:0}
+
+.item-shot{margin:20px 0 0}
+.item-shot img{display:block;width:100%;max-width:260px;height:auto;border-radius:20px}
+.item-shot figcaption{margin-top:10px;font-size:.875rem;line-height:1.45;color:var(--ink-soft)}
