@@ -447,3 +447,5 @@
 .item-shot{margin:20px 0 0}
 .item-shot img{display:block;width:100%;max-width:260px;height:auto;border-radius:20px}
 .item-shot figcaption{margin-top:10px;font-size:.875rem;line-height:1.45;color:var(--ink-soft)}
+.item-shots{display:flex;flex-wrap:wrap;gap:24px;margin:20px 0 0}
+.item-shots .item-shot{margin:0;flex:1 1 150px;max-width:220px}

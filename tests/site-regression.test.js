@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const pages = ['index.html', 'checklist.html', 'note-quali-fonti-collegare-a-un-rag.html', 'note-prima-di-dare-accesso-a-un-agente-ai.html', 'rag-aziendale.html', 'ai-in-locale.html', 'progetti.html', 'percorso.html', 'fuori-dal-lavoro.html', 'privacy.html', 'contatti.html', 'note.html', 'note-prima-i-dati-poi-il-rag.html', 'note-ai-locale-e-cloud-nella-pa.html', 'note-la-potenza-e-nulla-senza-controllo.html', '404.html'];
+const pages = ['index.html', 'checklist.html', 'note-quali-fonti-collegare-a-un-rag.html', 'note-prima-di-dare-accesso-a-un-agente-ai.html', 'rag-aziendale.html', 'ai-in-locale.html', 'progetti.html', 'app.html', 'percorso.html', 'fuori-dal-lavoro.html', 'privacy.html', 'contatti.html', 'note.html', 'note-prima-i-dati-poi-il-rag.html', 'note-ai-locale-e-cloud-nella-pa.html', 'note-la-potenza-e-nulla-senza-controllo.html', '404.html'];
 const js = read('script.js');
 const config = JSON.parse(read('vercel.json'));
 assert(config.headers.some(group => group.headers.some(h => h.key === 'Content-Security-Policy')), 'Missing CSP');
@@ -82,7 +82,7 @@ assert(!home.includes('class="info-dialog"'), 'Project dialogs were replaced by 
 
 assert(read('rag-aziendale.html').includes('data-i18n="c1_summary"'), 'RAG summary must remain');
 assert(read('ai-in-locale.html').includes('data-i18n="c2_summary"'), 'Local AI summary must remain');
-for (const file of ['rag-aziendale.html', 'ai-in-locale.html', 'percorso.html', 'progetti.html', 'fuori-dal-lavoro.html', 'contatti.html']) {
+for (const file of ['rag-aziendale.html', 'ai-in-locale.html', 'percorso.html', 'progetti.html', 'app.html', 'fuori-dal-lavoro.html', 'contatti.html']) {
   assert(read('sitemap.xml').includes('https://nforcolin.eu/' + file), 'Sitemap missing ' + file);
 }
 const redesign = read('portfolio-redesign.css');
@@ -111,7 +111,7 @@ assert(contact.includes('name="website"') && contact.includes('class="field-trap
 assert(contact.includes('href="privacy.html#modulo"') && read('privacy.html').includes('id="modulo"'), 'Contact page must link to the privacy section of the form (footer link)');
 for (const f of ['send', 'list', 'delete']) assert(fs.existsSync(path.join(root, 'api/contact/' + f + '.js')), 'api/contact/' + f + '.js missing');
 assert(read('index.html').includes('class="cta-button" href="contatti.html"') || read('index.html').includes('href="contatti.html" class="cta-button"'), 'The home coffee button must link to the contact page');
-for (const file of ['rag-aziendale.html', 'ai-in-locale.html', 'percorso.html', 'progetti.html', 'fuori-dal-lavoro.html']) {
+for (const file of ['rag-aziendale.html', 'ai-in-locale.html', 'percorso.html', 'progetti.html', 'app.html', 'fuori-dal-lavoro.html']) {
   assert(read(file).includes('class="cta-button" href="contatti.html"'), file + ': the closing button must open the contact page');
 }
 // Il token del bot Telegram vive solo nelle variabili d'ambiente di Vercel.
