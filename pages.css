@@ -443,7 +443,6 @@
 .field-check input{flex:0 0 auto;width:24px;height:24px;margin:10px 0 0;accent-color:var(--ink)}
 .field-check input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .field-check span{padding-top:10px;line-height:1.5}
-.lead-form .contact-alt{margin:0}
 
 .item-shot{margin:20px 0 0}
 .item-shot img{display:block;width:100%;max-width:260px;height:auto;border-radius:20px}
