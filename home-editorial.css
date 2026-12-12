@@ -40,10 +40,11 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .hero-intro .cta-button{min-height:52px;padding:12px 28px;font-size:var(--t1);text-align:center}
 .hero-checklist .home-text-link{margin-top:20px;font-size:var(--t2);font-weight:600}
 /* La freccia resta agganciata al bordo basso dello schermo finché l'apertura è visibile, anche se l'apertura è più alta dello schermo (barre del browser). */
-.hero-more{position:sticky;bottom:6px;z-index:2;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:-54px auto 0;color:var(--accent);transition:transform .15s ease-out}
+.hero-more{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:20;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin-left:-24px;color:var(--accent);opacity:0;pointer-events:none;transition:opacity .15s ease-out,transform .15s ease-out}
+.hero-more.is-on{opacity:1;pointer-events:auto}
 .hero-more:active{transform:scale(.95)}
 @media(min-width:901px){.hero-more{display:none}}
-@media(prefers-reduced-motion:reduce){.hero-more{transition:none}.hero-more:active{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-more{transition:opacity .15s linear}.hero-more:active{transform:none}}
 /* La foto è lo sfondo dell'apertura: sul telefono occupa la parte bassa a tutta larghezza, da 901 px il lato destro. Le sfumature la fondono con il nero della pagina. */
 .hero-photo-frame{position:absolute;left:0;right:0;bottom:15%;height:64%;overflow:hidden;pointer-events:none}
 .hero-portrait{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:67% 50%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%,#000 76%,transparent 100%)}
@@ -259,7 +260,7 @@ body[data-page="home"] .colophon{padding-bottom:24px}
 .home-checklist .home-text-link{justify-self:start;margin-top:0;font-size:var(--t2);font-weight:600}
 
 /* Aree di lavoro: il titolo di ogni area è più grande del testo che lo segue. */
-.home-section.home-areas .home-project h3{font-family:var(--serif);font-size:var(--t4);font-weight:600;line-height:1.1;letter-spacing:-0.03em}
+.home-section.home-areas .home-project h3{font-family:var(--serif);font-size:clamp(2.5rem,7vw,4.5rem);font-weight:600;line-height:1.1;letter-spacing:-0.03em}
 .home-areas .home-project > div > .home-app-link{order:1;margin-top:6px}
 .home-section.home-areas .home-project .home-app-link + p.home-project-res{margin-top:28px}
 .home-project > div > .home-app-link::after{content:none}
