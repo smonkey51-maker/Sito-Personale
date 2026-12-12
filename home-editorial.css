@@ -259,13 +259,11 @@ body[data-page="home"] .colophon{padding-bottom:24px}
 .home-checklist > .wrap{display:grid;gap:clamp(24px,3vw,40px)}
 .home-checklist .home-text-link{justify-self:start;margin-top:0;font-size:var(--t2);font-weight:600}
 
-/* App: tre schermate affiancate, sfalsate in altezza; sul telefono una sotto l'altra. */
+/* App: tre voci brevi affiancate; sul telefono una sotto l'altra. */
 .home-apps > .wrap{display:grid;gap:clamp(32px,4vw,56px)}
 .home-apps h2{margin-bottom:0}
 .home-apps .home-text-link{justify-self:start;margin-top:0;font-size:var(--t2);font-weight:600}
-.home-apps-list{display:flex;flex-wrap:wrap;gap:clamp(32px,4vw,64px)}
-.home-app{flex:1 1 220px;max-width:280px;display:grid;gap:8px;align-content:start}
-.home-app img{display:block;width:100%;height:auto;border-radius:20px;margin-bottom:12px}
+.home-apps-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,64px)}
+.home-app{display:grid;gap:12px;align-content:start}
 .home-app h3{margin:0}
-.home-section .home-app p.home-app-meta{font-size:var(--t1);line-height:1.5;color:var(--ink-soft)}
-@media(min-width:900px){.home-app:nth-child(2){margin-top:56px}.home-app:nth-child(3){margin-top:112px}}
+@media(max-width:900px){.home-apps-list{grid-template-columns:1fr}}
