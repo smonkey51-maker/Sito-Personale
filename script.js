@@ -1295,3 +1295,13 @@
   }, { threshold: 0.15 });
   lists.forEach(function (l) { io.observe(l); });
 })();
+
+// Freccia dell'apertura: fissa in basso, visibile solo finché l'apertura è a schermo.
+(function () {
+  var arrow = document.querySelector(".hero-more");
+  var hero = document.querySelector(".hero");
+  if (!arrow || !hero || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (entries) {
+    arrow.classList.toggle("is-on", entries[0].isIntersecting);
+  }, { threshold: 0.5 }).observe(hero);
+})();
