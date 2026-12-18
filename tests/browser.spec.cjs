@@ -34,12 +34,12 @@ for(const viewport of sizes){
   });
   test('home leads to the Note list and each article',async({page})=>{
    await page.goto('/');
-   await expect(page.locator('.home-notes .home-project')).toHaveCount(3);
+   await expect(page.locator('.home-notes .home-project')).toHaveCount(5);
    await page.locator('.home-notes > .wrap > a[href="note.html"]').click();
    await expect(page).toHaveURL(/note\.html$/);
-   await expect(page.locator('.nt-item')).toHaveCount(3);
+   await expect(page.locator('.nt-item')).toHaveCount(5);
    await page.locator('.nt-item h2 a').first().click();
-   await expect(page.locator('h1')).toHaveText('Prima i dati, poi il RAG');
+   await expect(page.locator('h1')).toHaveText('Quali fonti collegare a un RAG');
    await expect(page.locator('.nt-sources a')).toHaveCount(2);
    await page.locator('.page-back').click();
    await expect(page).toHaveURL(/note\.html$/);
@@ -128,12 +128,12 @@ for(const viewport of sizes){
    await expect(page.locator('.career article')).toHaveCount(5);
    await expect(page.locator('.career .page-block-label').first()).toHaveText('2026 – oggi');
   });
-  test('home lists the four areas, with a link to the two projects, and no redundant sections',async({page})=>{
+  test('home lists the five areas, with a link to the two projects, and no redundant sections',async({page})=>{
    await page.goto('/');
    await expect(page.locator('.home-proof')).toHaveCount(0);
    await expect(page.locator('.home-areas')).toHaveCount(1);
-   await expect(page.locator('.home-areas .home-project')).toHaveCount(4);
-   await expect(page.locator('.home-areas .home-project h3')).toHaveText(['Consulenza AI','Sistemi AI','Formazione','Governance']);
+   await expect(page.locator('.home-areas .home-project')).toHaveCount(5);
+   await expect(page.locator('.home-areas .home-project h3')).toHaveText(['Consulenza AI','Sistemi AI','App','Formazione','Governance']);
    await expect(page.locator('.home-project a[href="rag-aziendale.html"]')).toBeVisible();
    await expect(page.locator('.home-project a[href="ai-in-locale.html"]')).toBeVisible();
    await expect(page.locator('.home-services')).toHaveCount(0);
@@ -148,7 +148,7 @@ for(const viewport of sizes){
    await expect(page.locator('.home-stats-list li')).toHaveCount(3);
    await expect(page.locator('.home-stats-list li').nth(0)).toContainText('36 professionisti affiancati');
    await expect(page.locator('.home-stats-list li').nth(1)).toContainText('80%');
-   await expect(page.locator('.home-stats-list li').nth(2)).toContainText('88%');
+   await expect(page.locator('.home-stats-list li').nth(2)).toContainText('75%');
    await pickLang(page,'en');
    await expect(page.locator('.home-stats-list li').first()).toContainText('professionals supported');
   });
@@ -208,11 +208,10 @@ for(const viewport of sizes){
     await expect(page.locator('#hero-name')).toBeVisible();
     const photo=await page.locator('.hero-photo-frame').boundingBox();
     // L'h1 è nascosto alla vista (lo legge chi usa lo screen reader). Il titolo e il bottone stanno in cima, nella prima schermata,
-    // e il ritratto comincia subito sotto, già visibile in parte.
+    // e il ritratto occupa lo sfondo a tutta larghezza, già visibile sotto il testo.
     const intro=await page.locator('#heroIntro').boundingBox();
     const vh=page.viewportSize().height;
     expect(intro.y+intro.height).toBeLessThanOrEqual(vh);
-    expect(photo.y).toBeGreaterThanOrEqual(intro.y+intro.height);
     expect(photo.y).toBeLessThan(vh-120);
     expect(photo.height).toBeGreaterThanOrEqual(260);
     await expect(page.locator('.hero-cta-row')).toHaveCount(0);
@@ -278,7 +277,7 @@ test.describe('glass button',()=>{
   await expect(page.locator(cta)).toBeVisible();
   await expect(page.locator(cta)).not.toHaveClass(/cta-glass/);
  });
- test('falls back to the plain button when the GPU context is lost',async({page})=>{
+ test('keeps the drawn glass when the GPU context is lost',async({page})=>{
   await page.addInitScript(()=>{
    const get=HTMLCanvasElement.prototype.getContext;window.__gl=[];
    HTMLCanvasElement.prototype.getContext=function(t,o){const c=get.call(this,t,o);if(t==='webgl2'&&c)window.__gl.push(c);return c;};
@@ -286,7 +285,8 @@ test.describe('glass button',()=>{
   await page.goto('/');
   await expect(page.locator(cta)).toHaveClass(/is-glass/);
   await page.evaluate(()=>window.__gl.forEach(g=>g.getExtension('WEBGL_lose_context').loseContext()));
-  await expect(page.locator(cta)).not.toHaveClass(/is-glass/);
-  expect(await page.locator(cta).evaluate(el=>getComputedStyle(el).backgroundImage)).toBe('none');
+  // Le immagini già disegnate restano (vedi glass-button.js): il bottone non torna al ripiego pieno.
+  await expect(page.locator(cta)).toHaveClass(/is-glass/);
+  expect(await page.locator(cta).evaluate(el=>getComputedStyle(el).backgroundImage)).not.toBe('none');
  });
 });
