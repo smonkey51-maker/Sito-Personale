@@ -303,6 +303,51 @@
       lead_status_sending:"Un attimo…",
       lead_status_ok:"Grazie. La checklist si sta scaricando.",
       privacy_lead_p:"Se chiedi la checklist, salvo l’indirizzo email, la data e la lingua della pagina, con il consenso che dai spuntando la casella (art. 6, par. 1, lett. a, GDPR). Li uso per darti accesso alla checklist e per sapere chi l’ha scaricata. Dopo l’invio il PDF si scarica dal browser: non verifico l’indirizzo e non ti scrivo per mandartelo. Sono nello stesso archivio dei messaggi del modulo, si cancellano dopo 12 mesi, o prima se me lo chiedi. La richiesta mi arriva anche su Telegram, sul mio account personale; Telegram può trattare i dati fuori dallo Spazio economico europeo, secondo la sua informativa, e cancello la notifica entro gli stessi 12 mesi. Non ti iscrivo a nessuna newsletter.",
+      ts1_q:"Sappiamo quali strumenti AI usano le persone in azienda, anche quelli non approvati.",
+      ts1_2:"Abbastanza",
+      ts1_3:"Sì, con un elenco aggiornato",
+      ts2_q:"Esiste una regola scritta sui dati che si possono inserire negli strumenti AI.",
+      ts2_1:"Esiste ma non è nota a tutti",
+      ts2_2:"Sì, ed è nota alla maggior parte delle persone",
+      ts2_3:"Sì, e viene applicata e controllata",
+      ts3_q:"Sappiamo dove vengono elaborati i dati quando usiamo un modello AI.",
+      ts3_2:"Per la maggior parte dei casi",
+      ts3_3:"Sì, per ogni caso d’uso",
+      ts4_q:"Abbiamo valutato rischi e obblighi (GDPR, AI Act) per almeno un caso d’uso.",
+      ts4_1:"Ci stiamo pensando",
+      ts4_2:"Per un caso, in modo informale",
+      ts4_3:"Sì, con una valutazione documentata",
+      ts5_q:"Le persone sono formate sui limiti dell’AI, come gli errori plausibili ma falsi.",
+      ts5_1:"Solo alcuni",
+      ts5_2:"Sì, a una parte del team",
+      ts5_3:"Sì, con formazione periodica",
+      ts6_q:"Abbiamo almeno un caso in cui il risparmio di tempo è stato misurato.",
+      ts6_1:"Ne abbiamo una stima",
+      ts6_2:"Sì, misurato su un processo",
+      ts6_3:"Sì, misurato e confrontato con il prima",
+      ts7_q:"È chiaro chi risponde delle decisioni prese con il supporto dell’AI.",
+      ts7_2:"Sì, per la maggior parte dei casi",
+      ts7_3:"Sì, con ruoli scritti",
+      ts8_q:"Verifichiamo gli output dell’AI prima di usarli con clienti o in documenti ufficiali.",
+      ts8_1:"A volte",
+      ts8_2:"Quasi sempre",
+      ts8_3:"Sì, con una checklist di controllo",
+      page_title_test:"Quanto è pronta la tua organizzazione all’AI | Nicolò Forcolin",
+      page_description_test:"Otto affermazioni, circa due minuti: un’indicazione su strumenti, dati, regole, formazione e controlli sull’AI nella tua organizzazione.",
+      ts_title:"Quanto è pronta la tua organizzazione all’AI?",
+      ts_lead:"Otto affermazioni, circa due minuti. Rispondi pensando alla situazione reale, non a quella che vorresti.",
+      ts_no:"No",
+      ts_partly:"In parte",
+      ts_err:"Rispondi a tutte le otto affermazioni.",
+      ts_send:"Vedi il risultato",
+      ts_b1_t:"Fase iniziale",
+      ts_b1_d:"Parti da un inventario: quali strumenti usano le persone e con quali dati. Senza questo punto, le regole non hanno a cosa applicarsi.",
+      ts_b2_t:"In costruzione",
+      ts_b2_d:"Hai già alcuni tasselli. Il passo successivo è fissare regole chiare su dati e responsabilità e verificarle su un caso reale.",
+      ts_b3_t:"Avanzata",
+      ts_b3_d:"Le basi ci sono. Conviene consolidare il monitoraggio e la formazione continua, e misurare i risultati nel tempo.",
+      ts_note:"Questo test dà un’indicazione generale e non sostituisce una valutazione legale o tecnica.",
+      ts_note_link:"Se vuoi confrontarti, scrivimi",
       sec_localai_title:"AI in locale",
       for_whom_label:"Per chi",
       for_whom_text:"Aziende, PMI, professionisti e pubbliche amministrazioni che vogliono tenere i dati sotto controllo: ho testato modelli AI in locale su domande specifiche e dataset dedicati, e ne racconto risultati e limiti.",
@@ -835,6 +880,51 @@
       lead_status_sending:"One moment…",
       lead_status_ok:"Thank you. The checklist is downloading.",
       privacy_lead_p:"If you ask for the checklist, I save your email address, the date and the page language, with the consent you give by ticking the box (art. 6(1)(a) GDPR). I use them to give you access to the checklist and to know who downloaded it. After you submit, the PDF downloads in your browser: I do not verify the address and I do not write to you to send it. They are in the same store as the form messages, deleted after 12 months, or earlier if you ask. The request also reaches me on Telegram, on my personal account; Telegram may process data outside the European Economic Area, under its own policy, and I delete the notification within the same 12 months. I do not subscribe you to any newsletter.",
+      page_title_test:"How ready is your organisation for AI | Nicolò Forcolin",
+      page_description_test:"Eight statements, about two minutes: an indication of how your organisation handles AI tools, data, rules, training and checks.",
+      ts_title:"How ready is your organisation for AI?",
+      ts_lead:"Eight statements, about two minutes. Answer for the situation as it is, not as you would like it to be.",
+      ts_no:"No",
+      ts_partly:"Partly",
+      ts1_q:"We know which AI tools people use at work, including unapproved ones.",
+      ts1_2:"Fairly well",
+      ts1_3:"Yes, with an up-to-date list",
+      ts2_q:"There is a written rule on which data may be entered into AI tools.",
+      ts2_1:"It exists but not everyone knows it",
+      ts2_2:"Yes, and most people know it",
+      ts2_3:"Yes, and it is applied and checked",
+      ts3_q:"We know where data is processed when we use an AI model.",
+      ts3_2:"In most cases",
+      ts3_3:"Yes, for every use case",
+      ts4_q:"We have assessed risks and obligations (GDPR, AI Act) for at least one use case.",
+      ts4_1:"We are thinking about it",
+      ts4_2:"For one case, informally",
+      ts4_3:"Yes, with a documented assessment",
+      ts5_q:"People are trained on the limits of AI, such as plausible but false answers.",
+      ts5_1:"Only a few",
+      ts5_2:"Yes, part of the team",
+      ts5_3:"Yes, with regular training",
+      ts6_q:"We have at least one case where the time saved has been measured.",
+      ts6_1:"We have an estimate",
+      ts6_2:"Yes, measured on one process",
+      ts6_3:"Yes, measured and compared with before",
+      ts7_q:"It is clear who is accountable for decisions made with the help of AI.",
+      ts7_2:"Yes, in most cases",
+      ts7_3:"Yes, with written roles",
+      ts8_q:"We check AI output before using it with clients or in official documents.",
+      ts8_1:"Sometimes",
+      ts8_2:"Almost always",
+      ts8_3:"Yes, with a review checklist",
+      ts_err:"Answer all eight statements.",
+      ts_send:"See the result",
+      ts_b1_t:"Early stage",
+      ts_b1_d:"Start with an inventory: which tools people use and with what data. Without it, rules have nothing to apply to.",
+      ts_b2_t:"Taking shape",
+      ts_b2_d:"Some pieces are already in place. The next step is to set clear rules on data and accountability and test them on a real case.",
+      ts_b3_t:"Advanced",
+      ts_b3_d:"The foundations are there. Strengthen monitoring and ongoing training, and measure results over time.",
+      ts_note:"This test gives a general indication and does not replace a legal or technical assessment.",
+      ts_note_link:"If you want to talk it through, write to me",
       sec_localai_title:"Local AI",
       for_whom_label:"For whom",
       for_whom_text:"Companies, SMEs, professionals and public administrations that want to keep their data under control: I tested local AI models on specific questions and dedicated datasets, and I describe the results and limits.",
@@ -1188,6 +1278,46 @@
         })
         .catch(function(){ say("contact_status_error"); })
         .then(function(){ button.disabled = false; });
+    });
+  })();
+
+  /* Test di prontezza all'AI (test-ai.html): somma delle otto risposte (0–3 ciascuna) e fascia del risultato. */
+  (function(){
+    var form = document.getElementById("readinessForm");
+    if(!form) return;
+    var result = document.getElementById("tsResult");
+    var band = document.getElementById("tsBand");
+    var score = document.getElementById("tsScore");
+    var advice = document.getElementById("tsAdvice");
+    var error = document.getElementById("ts-err");
+    var bands = [{ max: 7, key: "ts_b1" }, { max: 15, key: "ts_b2" }, { max: 24, key: "ts_b3" }];
+    function setText(el, key){ el.setAttribute("data-i18n", key); el.textContent = activeDict()[key] || ""; }
+    form.addEventListener("change", function(e){
+      var group = e.target.closest(".ts-q");
+      if(group) group.removeAttribute("aria-invalid");
+      if(!form.querySelector('.ts-q[aria-invalid="true"]')) error.hidden = true;
+    });
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var total = 0, missing = [];
+      for(var i = 1; i <= 8; i++){
+        var checked = form.querySelector('input[name="q' + i + '"]:checked');
+        var group = document.getElementById("ts-q" + i);
+        if(checked){ total += Number(checked.value); group.removeAttribute("aria-invalid"); }
+        else { missing.push(i); group.setAttribute("aria-invalid", "true"); }
+      }
+      if(missing.length){
+        error.hidden = false;
+        form.querySelector('input[name="q' + missing[0] + '"]').focus();
+        return;
+      }
+      error.hidden = true;
+      var hit = bands.filter(function(b){ return total <= b.max; })[0];
+      setText(band, hit.key + "_t");
+      setText(advice, hit.key + "_d");
+      score.textContent = total + " / 24";
+      result.hidden = false;
+      band.focus();
     });
   })();
 
