@@ -465,5 +465,10 @@
 .ts-result h2:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .ts-score{margin:16px 0 8px;font-family:var(--serif);font-size:var(--t3);font-weight:600;line-height:1.2;color:var(--ink)}
 .ts-advice{margin:0;font-size:var(--t2);line-height:1.6;color:var(--ink);max-width:62ch}
+.ts-next{margin:24px 0 0;font-size:var(--t2)}
 .ts-note{margin-top:var(--blk)}
-.ts-note a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.ts-note a,.ts-next a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* Come lavoro (come-lavoro.html) */
+.cw-cta{margin:var(--blk) 0 0}
+.page-block-body .cl-steps p{font-size:var(--t2);margin:0}

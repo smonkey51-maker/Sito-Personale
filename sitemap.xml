@@ -51,6 +51,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nforcolin.eu/come-lavoro.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nforcolin.eu/come-uso-ai.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nforcolin.eu/note.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

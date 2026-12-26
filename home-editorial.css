@@ -69,6 +69,7 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .home-stats-list li{display:block;min-width:0}
 .home-stats-list strong{display:block;margin:0 0 20px -0.04em;font-family:var(--serif);font-size:var(--t6);font-variant-numeric:tabular-nums;font-weight:600;line-height:.98;letter-spacing:-0.04em;color:var(--bg)}
 .home-stats-list span{display:block;max-width:13em;font-size:var(--t2);line-height:1.4;color:#4A474D}
+.home-stats-src{margin:clamp(40px,5vw,64px) 0 0;max-width:62ch;font-size:var(--t1);line-height:1.5;color:#4A474D}
 
 /* Sezioni aperte, senza card o numerazioni decorative; i toni si alternano. */
 .home-areas,.home-notes,.home-faq{background:var(--bg2)}
