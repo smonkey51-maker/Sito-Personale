@@ -69,7 +69,6 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .home-stats-list li{display:block;min-width:0}
 .home-stats-list strong{display:block;margin:0 0 20px -0.04em;font-family:var(--serif);font-size:var(--t6);font-variant-numeric:tabular-nums;font-weight:600;line-height:.98;letter-spacing:-0.04em;color:var(--bg)}
 .home-stats-list span{display:block;max-width:13em;font-size:var(--t2);line-height:1.4;color:#4A474D}
-.home-stats-src{margin:clamp(40px,5vw,64px) 0 0;max-width:62ch;font-size:var(--t1);line-height:1.5;color:#4A474D}
 
 /* Sezioni aperte, senza card o numerazioni decorative; i toni si alternano. */
 .home-areas,.home-notes,.home-faq{background:var(--bg2)}
@@ -129,7 +128,8 @@ body[data-page="home"] .colophon-inner{width:100%;max-width:var(--shell);margin-
 .home-how-steps li{display:grid;gap:12px;align-content:start}
 .home-how-steps h3{margin:0}
 .home-reach,.home-how{background:var(--ink)}
-.home-reach p.home-career-lead,.home-how h3,.home-reach .home-text-link{color:var(--bg)}
+.home-reach p.home-career-lead,.home-how h3,.home-reach .home-text-link,.home-how .home-text-link{color:var(--bg)}
+.home-how .home-text-link{margin-top:40px}
 .home-how p{color:#4A474D}
 body[data-page="home"] .colophon{background:var(--bg);padding-top:32px}
 body[data-page="home"] .footer-note,body[data-page="home"] .footer-note a{color:var(--ink-soft)}
@@ -145,7 +145,7 @@ body[data-page="home"] .colophon{padding-bottom:24px}
  .home-text-link:hover{color:var(--accent)}
  .home-notes .home-project:hover .home-note-link{color:var(--accent)}
  .home-project:has(> div > .home-text-link):hover .home-text-link{color:var(--accent)}
- .home-reach .home-text-link:hover{color:var(--bg);text-decoration-thickness:2px}
+ .home-reach .home-text-link:hover,.home-how .home-text-link:hover{color:var(--bg);text-decoration-thickness:2px}
  body[data-page="home"] .footer-note a:hover{color:var(--bg)}
 }
 
